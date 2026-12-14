@@ -9,7 +9,7 @@
   const CFG = window.KOBO_CONFIG || {};
 
   const APPS = [
-    { id: 'bosai', name: 'ふちゅう防災クエスト', team: '防災団体', emoji: '🧯', path: 'bosai/', catch: '身近な危険を知って、クイズとカードで備えよう' },
+    { id: 'bosai', name: '府中防災クエスト', team: '防災団体', emoji: '🧯', path: 'bosai/', catch: 'ハザードマップと避難所を確かめて、身近な危険を見つけよう' },
     { id: 'unplug', name: 'アンプラグ・チャレンジ', team: 'アンプラグ', emoji: '🌿', path: 'unplug/', catch: 'スマホを置いて、ミッションに挑戦。チームで競おう' },
     { id: 'sugoroku', name: '府中すごろく', team: '府中すごろく', emoji: '🎲', path: 'sugoroku/', catch: 'サイコロをふって、府中の魅力スポットを集めよう' },
   ];
