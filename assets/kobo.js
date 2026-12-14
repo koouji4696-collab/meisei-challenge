@@ -10,8 +10,8 @@
 
   const APPS = [
     { id: 'bosai', name: '府中防災クエスト', team: '防災団体', emoji: '🧯', path: 'bosai/', catch: 'ハザードマップと避難所を確かめて、身近な危険を見つけよう' },
-    { id: 'unplug', name: 'アンプラグ・チャレンジ', team: 'アンプラグ', emoji: '🌿', path: 'unplug/', catch: 'スマホを置いて、ミッションに挑戦。チームで競おう' },
-    { id: 'sugoroku', name: '府中すごろく', team: '府中すごろく', emoji: '🎲', path: 'sugoroku/', catch: 'サイコロをふって、府中の魅力スポットを集めよう' },
+    { id: 'unplug', name: 'アンプラグ', team: 'アンプラグ', emoji: '🌿', path: 'unplug/', catch: 'スマホを置いて、府中で遊ぼう。タイマー・ミニゲーム・チーム対抗' },
+    { id: 'sugoroku', name: '府中すごろく', team: '府中すごろく', emoji: '🎲', path: 'sugoroku/', catch: '府中駅から市内をぐるっと一周。クイズとミニゲームでスポットを集めよう' },
   ];
 
   // ===== 部品 =====

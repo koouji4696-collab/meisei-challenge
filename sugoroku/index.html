@@ -2,272 +2,1034 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>府中すごろく｜明星チャレンジ</title>
-<link rel="icon" href="data:,">
+<title>府中すごろく</title>
+<meta name="claude:search" content="府中すごろくは、スマホやiPadで遊べるデジタルのすごろくゲーム。府中駅をスタートして府中市をぐるっと一周し、府中駅のゴールをめざす。止まったマスで府中の名所クイズに答え、正解ならボーナスルーレット、まちがえると罰ゲームルーレット。ミニゲームやハプニングもあるパーティーゲーム風で、1〜4人で対戦、1人ならCPUと遊べる。集めたスポットカードは図鑑で見られる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
-<link rel="stylesheet" href="../assets/kobo.css">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-.guide { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 16px; }
-.guide .face { font-size: 2.2rem; line-height: 1; }
-.guide .bubble { position: relative; background: var(--surface); border: 2px solid var(--line-strong); border-radius: 16px; padding: 8px 12px; font-weight: 700; flex: 1; }
-.status { display: flex; justify-content: space-between; font-weight: 700; margin: 0 0 10px; }
-.board { list-style: none; margin: 0; padding: 0 0 120px; position: relative; }
-.board::before { content: ""; position: absolute; left: 33px; top: 20px; bottom: 140px; border-left: 4px dotted var(--line-strong); }
-.cell { position: relative; display: grid; grid-template-columns: 70px 1fr; align-items: center; margin: 0 0 12px; }
-.cell .no { position: relative; z-index: 1; display: grid; place-items: center; width: 54px; height: 54px; margin-left: 8px; border-radius: 50%; font-size: 26px; background: var(--surface); border: 3px solid var(--line-strong); }
-.cell .box { background: var(--surface); border: 2px solid var(--line-strong); border-radius: var(--radius); padding: 8px 12px; box-shadow: var(--shadow); }
-.cell .box strong { display: block; }
-.cell.t-観光 .no { border-color: #F08C00; background: #FFF4E0; }
-.cell.t-穴場 .no { border-color: #2B8A3E; background: #E6F6EA; }
-.cell.t-クイズ .no { border-color: #6741D9; background: #F0EBFF; }
-.cell.t-スタート .no, .cell.t-ゴール .no { border-color: #E2407A; background: #FFE4EE; }
-.cell.here .box { outline: 4px solid var(--marker); }
-.cell .me { position: absolute; left: 44px; top: -12px; z-index: 2; font-size: 30px; animation: pop .35s ease-out; }
-.cell.got .box::after { content: "カードGET"; float: right; font-size: 12px; color: var(--ok); font-weight: 700; }
-.dicebar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,253,246,.96); border-top: 2px dashed var(--line-strong); }
-.dicebar .inner { max-width: 560px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
-.dice { font-size: 52px; line-height: 1; width: 64px; text-align: center; }
-.dice.roll { animation: shake .12s linear infinite; }
-@keyframes shake { 0% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } 100% { transform: rotate(-12deg); } }
-.spotcard { text-align: center; }
-.spotcard .big { font-size: 72px; line-height: 1.1; }
-.spotcard img { max-width: 100%; border-radius: 12px; margin: 8px 0; }
-.zukan { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
-.zukan .card { text-align: center; margin: 0; padding: 14px 10px; }
-.zukan .card .big { font-size: 46px; }
-.zukan .card.off { color: var(--muted); background: #F4F1E8; }
-.credit { font-size: 13px; color: var(--muted); }
+:root{color-scheme:light;--shu:#e2421f;--shu2:#a82c0c;--ki:#ffd23f;--ki2:#c79400;--ink:#1d2a24;--sub:#56625b;--paper:#fff8ec;--line:#eadfca}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink);font:500 16px/1.6 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;font-weight:800}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0}
+svg{display:block}[hidden]{display:none!important}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:999px;font-weight:800;font-size:18px;text-decoration:none;transition:transform .08s}
+.b:active{transform:translateY(3px)}.b svg{width:22px;height:22px;flex:none}
+.b-y{background:var(--ki);color:var(--ink);box-shadow:0 5px 0 var(--ki2)}
+.b-w{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 #d8ccb4}
+:focus-visible{outline:3px solid #1f78e0;outline-offset:3px}
+.sub{color:var(--sub);font-size:14px}
+.mt{font-size:30px;font-weight:800;fill:#fff;letter-spacing:.1em}.mt.dk{fill:#5f6a72;font-size:22px}.lb{font-weight:800;fill:#1d2a24}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-app="sugoroku">
-<a class="skip" href="#view">本文へ移動</a>
-<div class="topbar">
-  <a class="back" href="../">← ポータル</a>
-  <span class="title">府中すごろく</span>
-  <button class="toggle" id="furigana" type="button" aria-pressed="false">ふりがな</button>
-</div>
-<div class="wrap narrow">
-  <p id="demo" class="demo" hidden>お試しモード：試作用のサンプルデータです。マス・スポット・クイズは、すごろく班がスプレッドシートで書きかえます。</p>
-  <div class="tabs" role="tablist" aria-label="メニュー" id="tabs"></div>
-  <main id="view" aria-live="polite"></main>
+<body>
 
-  <footer class="site-foot" style="padding-bottom: 96px;">
-    <details>
-      <summary>このアプリのルール・クレジット</summary>
-      <ul>
-        <li>スポットの説明は、すごろく班が調べて確かめてから公開します（いまは試作用）。</li>
-        <li>市の地図・写真・キャラクターは、許可が出てから使います。いまは仮のイラスト（絵文字）です。</li>
-        <li>スポットに出かけるときは、家の人に伝え、交通ルールを守ろう。</li>
-        <li>困ったこと・まちがいを見つけたら、先生に直接伝えてください。</li>
-      </ul>
-      <p class="credit" id="credits"></p>
-    </details>
-    <div class="row">
-      <a class="btn small" href="../survey/?app=sugoroku">📝 アンケート</a>
-      <p class="small muted" id="ver"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-train" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M6 2.5h12a3 3 0 0 1 3 3v9.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5.5a3 3 0 0 1 3-3zM5.6 5.4v5.4h12.8V5.4zM7.6 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3zM16.4 13a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3z"/><path d="M7 18.5h2.6L7.8 22H5.2zM14.4 18.5H17l1.8 3.5h-2.6z"/></symbol>
+<symbol id="i-torii" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M1.5 4C6 5.2 18 5.2 22.5 4L22 7.3c-1 .2-2 .3-3 .4V9h2v2.2h-2V21h-2.6v-9.8H7.6V21H5v-9.8H3V9h2V7.7c-1-.1-2-.2-3-.4zM7.6 7.9V9h8.8V7.9c-2.9.2-5.9.2-8.8 0z"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="9.5" r="7.5"/><path d="M10.7 14h2.6v8h-2.6z"/></symbol>
+<symbol id="i-horse" viewBox="0 0 24 24" fill="currentColor"><path d="M4.6 3h3.4v8.6a4 4 0 0 0 8 0V3h3.4v8.6a7.4 7.4 0 0 1-14.8 0z"/><path d="M3.6 2h5.4v2.4H3.6zM15 2h5.4v2.4H15z"/></symbol>
+<symbol id="i-plum" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6.6" r="4.4"/><circle cx="17.2" cy="10.4" r="4.4"/><circle cx="15.2" cy="16.6" r="4.4"/><circle cx="8.8" cy="16.6" r="4.4"/><circle cx="6.8" cy="10.4" r="4.4"/></symbol>
+<symbol id="i-mount" viewBox="0 0 24 24" fill="currentColor"><path d="M1 20.5 8.6 7.2l3.3 5.4 3.4-4.8 7.7 12.7z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 8.5c2.5-2.2 4.5-2.2 7 0s4.5 2.2 7 0 4.4-2.2 6 0M2 15.5c2.5-2.2 4.5-2.2 7 0s4.5 2.2 7 0 4.4-2.2 6 0"/></symbol>
+<symbol id="i-temple" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 1 9.2h3.4V11h15.2V9.2H23zM5.6 12.4h12.8V21h-4.3v-5h-4.2v5H5.6z"/></symbol>
+<symbol id="i-gate" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8 1 7.4h22zM3 8.4h18v2H3zM2 13.4l10-3.5 10 3.5zM4 14.4h2.5V22H4zM17.5 14.4H20V22h-2.5zM10.7 14.4h2.6V22h-2.6z"/></symbol>
+<symbol id="i-kofun" viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 21h21v-2.8h-21zM4.8 17.4h14.4v-4.6H4.8zM6.8 12a5.2 5.2 0 0 1 10.4 0z"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2.5 2 8v13h7.2v-5.4h5.6V21H22V8zm0 3.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z"/></symbol>
+<symbol id="i-frame" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 3.5h20v17H2zM4.6 6.1v11.8h14.8V6.1z"/><path d="M5.8 16.6 10 10.4l3 4 2-2.6 3.3 4.8z"/><circle cx="15.6" cy="8.8" r="1.6"/></symbol>
+<symbol id="i-park" viewBox="0 0 24 24" fill="currentColor"><circle cx="7.6" cy="8.6" r="5.4"/><circle cx="16.6" cy="7.2" r="4.6"/><path d="M6.6 12h2v9h-2zM15.6 10h2v11h-2zM1.5 20.6h21V22h-21z"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 1.5 1.5 7h21zM3 8h18v9.2H3zM5.8 10.2h12.4v1.5H5.8zM5.8 13.2h9v1.5h-9z"/><path d="M5 17h2.2v5H5zM16.8 17H19v5h-2.2z"/></symbol>
+<symbol id="i-house" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2 1 9.4h2.6V21h16.8V9.4H23zM6.6 11.4h2.2V21H6.6zM10.9 11.4h2.2V21h-2.2zM15.2 11.4h2.2V21h-2.2z"/></symbol>
+<symbol id="i-pillars" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6 1 7.6h22zM3 8.6h18v2H3zM4.4 11.6h2.4v7.4H4.4zM8.9 11.6h2.4v7.4H8.9zM12.7 11.6h2.4v7.4h-2.4zM17.2 11.6h2.4v7.4h-2.4zM2 20h20v2.2H2z"/></symbol>
+<symbol id="i-helmet" viewBox="0 0 24 24" fill="currentColor"><path d="M3 16.4a9 9 0 0 1 18 0zM1.5 17.2h21v2.8h-21zM10.7 2h2.6l.9 5.4H9.8zM4 4.2l4.6 3.4-1.7 1.7zM20 4.2l-4.6 3.4 1.7 1.7z"/></symbol>
+<symbol id="i-rugby" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M20.6 3.4c1.4 4.6-.3 10.2-4 13.9s-9.3 5.4-13.9 4c-1.4-4.6.3-10.2 4-13.9s9.3-5.4 13.9-4zM14.6 7.6l-7 7 1.4 1.4 7-7zM12.2 8.6l1.2 1.2-1 1-1.2-1.2zM14.4 10.8l1.2 1.2-1 1-1.2-1.2zM9.6 11.2l1.2 1.2-1 1-1.2-1.2zM11.8 13.4l1.2 1.2-1 1-1.2-1.2z"/></symbol>
+<symbol id="i-note" viewBox="0 0 24 24" fill="currentColor"><path d="M9 2.5v12.9a3.6 3.6 0 1 0 2.2 3.3V8.3h8.2V2.5z"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24" fill="currentColor"><path d="M10.8 22v-8.4C5.2 13.6 2.6 10.4 2.6 4.6c5.4 0 8.2 2.6 8.2 7.4V9.8C11.8 5 15 2.6 21.4 2.6c0 5.6-3 8.6-8.4 8.8V22z"/></symbol>
+<symbol id="i-rail" viewBox="0 0 24 24" fill="currentColor"><path d="M7.2 2h2.4L8 22H5.6zM14.4 2h2.4L18.4 22H16zM5 5h14v2H5zM4.6 10.2h14.8v2H4.6zM4.2 15.4h15.6v2H4.2z"/></symbol>
+<symbol id="i-q" viewBox="0 0 24 24" fill="currentColor"><path d="M6.8 8.4A5.2 5.2 0 0 1 12 3a5.2 5.2 0 0 1 5.2 5.3c0 3.5-3.7 4-3.7 6.8v.8h-3v-1c0-4 3.7-4.4 3.7-6.6a2.2 2.2 0 0 0-4.4 0zM10.4 17.6h3.2V21h-3.2z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 1 4 13.6h6.6L9 23l11-13.6h-7.2z"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7 6.5h10a5 5 0 0 1 4.9 6.1l-1 4.6a2.6 2.6 0 0 1-4.5 1.1L14.2 15.6H9.8l-2.2 2.7a2.6 2.6 0 0 1-4.5-1.1l-1-4.6A5 5 0 0 1 7 6.5zM6 9.6V11H4.6v1.8H6v1.4h1.8v-1.4h1.4V11H7.8V9.6zM15.4 9.8a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM17.4 12.6a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 1.6 3.2 6.6 7.2 1-5.2 5.1 1.3 7.2L12 18.1l-6.5 3.4 1.3-7.2-5.2-5.1 7.2-1z"/></symbol>
+<symbol id="i-pinch" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM7.8 8h2.4v2.8H7.8zM13.8 8h2.4v2.8h-2.4zM7.2 17.3a5.6 5.6 0 0 1 9.6 0l-1.9 1.2a3.4 3.4 0 0 0-5.8 0z"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5 1.8h10.6L20 6.2v16H5zM12.5 8.6l1.3 2.7 2.9.4-2.1 2.1.5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2.1 2.9-.4z"/></symbol>
+<symbol id="i-drum" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M3 7c0-2.3 4-4 9-4s9 1.7 9 4v10c0 2.3-4 4-9 4s-9-1.7-9-4zM5.3 7c0 .9 2.6 2 6.7 2s6.7-1.1 6.7-2-2.6-2-6.7-2-6.7 1.1-6.7 2z"/></symbol>
+<symbol id="i-fish" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M1.5 12c3-5.2 9-6.8 14.2-3.2L21 4.6v14.8l-5.3-4.2C10.5 18.8 4.5 17.2 1.5 12zM6 10.6a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2.6a7.4 7.4 0 1 0 0 14.8 7.4 7.4 0 0 0 0-14.8zM10.9 7h2.2v5.3l3.6 2.2-1.1 1.8-4.7-2.9z"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M15 2a10 10 0 1 0 7 17A8.2 8.2 0 0 1 15 2z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 9h4l5-4.5v15l-5-4.5h-4zM15.3 8.4a5.2 5.2 0 0 1 0 7.2l-1.5-1.5a3 3 0 0 0 0-4.2zM18.2 5.5a9.3 9.3 0 0 1 0 13l-1.5-1.5a7.1 7.1 0 0 0 0-10z"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24" fill="currentColor"><path d="M2.5 9h4l5-4.5v15l-5-4.5h-4zM14.6 9.4 16 8l2.2 2.2L20.4 8l1.4 1.4-2.2 2.2 2.2 2.2-1.4 1.4-2.2-2.2L16 15.2l-1.4-1.4 2.2-2.2z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2.6H3zM3 10.7h18v2.6H3zM3 16.4h18V19H3z"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 5.2 8 3l8 2.8L22 3.6v15.2L16 21l-8-2.8-6 2.2zM9 5.6v10.9l6 2.1V7.7z"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M2 6.5 7 11l5-7.5 5 7.5 5-4.5-2 13H4zM4.5 20.8h15V23h-15z"/></symbol>
+<symbol id="i-hint" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8a7.2 7.2 0 0 1 4.3 13V17.4H7.7v-2.6A7.2 7.2 0 0 1 12 1.8zM8.4 18.8h7.2v1.8a1.4 1.4 0 0 1-1.4 1.4H9.8a1.4 1.4 0 0 1-1.4-1.4z"/></symbol>
+<symbol id="i-dice" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM7.6 5.6a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6zM16.4 14.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6zM12 10.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 1 0 0-3.6z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 2h2.4v20H4.5zM6.9 3H20l-3 4.6 3 4.6H6.9z"/></symbol>
+</svg>
+
+<style>
+#hdr{display:flex;align-items:center;gap:8px;flex:none;min-height:54px;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(12px + env(safe-area-inset-left));background:var(--shu);color:#fff;--claude-color:#fff;--claude-background:rgba(255,255,255,.18);--claude-height:40px;--claude-radius:999px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;margin-right:auto;white-space:nowrap}
+.brand svg{width:26px;height:26px}
+.hb{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:15px;white-space:nowrap}
+.hb svg{width:22px;height:22px}
+</style>
+<claude-header id="hdr">
+  <span class="brand"><svg><use href="#i-dice"/></svg>府中すごろく</span>
+  <button class="hb" id="btnSound" aria-label="音のオンオフ"><svg><use href="#i-sound"/></svg><span>音</span></button>
+  <button class="hb" id="btnMenu" hidden><svg><use href="#i-menu"/></svg><span>メニュー</span></button>
+</claude-header>
+
+<main style="flex:1;position:relative;min-height:0">
+
+<style>
+.scr{position:absolute;inset:0;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.scr.on{display:block}
+#title{background:var(--shu);color:#fff}
+.t-wrap{min-height:100%;max-width:1240px;margin:0 auto;display:grid;gap:16px;padding:18px 16px calc(18px + env(safe-area-inset-bottom));grid-template-rows:auto minmax(230px,1fr) auto auto;grid-template-areas:"logo" "board" "menu" "foot"}
+.t-logo{grid-area:logo}
+.t-logo small{display:block;font-weight:800;font-size:15px;opacity:.95}
+.t-logo h1{font-size:clamp(44px,12vw,72px);letter-spacing:.03em;text-shadow:0 5px 0 var(--shu2);margin:2px 0 8px}
+.t-logo p{font-size:16px;max-width:30em}
+.t-board{grid-area:board;position:relative;border:6px solid #fff;border-radius:28px;overflow:hidden;background:#dcebc4;box-shadow:0 10px 0 var(--shu2)}
+.t-board svg{position:absolute;inset:0;width:100%;height:100%}
+.t-menu{grid-area:menu;display:grid;gap:12px}
+.t-menu .big{min-height:68px;font-size:26px}
+.t-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.t-row .b{padding:10px 8px;white-space:nowrap;font-size:17px}
+.t-foot{grid-area:foot;font-size:13px;line-height:1.6;opacity:.95}
+@media (min-width:900px) and (orientation:landscape){.t-wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"board logo" "board menu" "board foot";column-gap:32px;align-items:start;height:100%}.t-board{height:100%}.t-logo{padding-top:24px}.t-foot{align-self:end}}
+</style>
+<section id="title" class="scr on">
+  <div class="t-wrap">
+    <div class="t-logo">
+      <small>府中市の魅力発見すごろく</small>
+      <h1>府中すごろく</h1>
+      <p>府中駅から しゅっぱつして、府中市を ぐるっと一周！ クイズ・ミニゲーム・ハプニングを のりこえて、いちばん早く 府中駅に もどろう。</p>
     </div>
-  </footer>
-</div>
-
-<div class="dicebar no-print" id="dicebar" hidden>
-  <div class="inner">
-    <span class="dice" id="dice" aria-hidden="true">🎲</span>
-    <button class="btn big primary" id="roll" type="button">サイコロをふる</button>
+    <div class="t-board" id="tBoard"></div>
+    <div class="t-menu">
+      <button class="b b-y big" data-nav="setup"><svg><use href="#i-dice"/></svg>あそぶ</button>
+      <button class="b b-w" id="btnResume" hidden>つづきから あそぶ</button>
+      <div class="t-row">
+        <button class="b b-w" data-nav="zukan"><svg><use href="#i-card"/></svg>スポット図鑑</button>
+        <button class="b b-w" data-nav="howto"><svg><use href="#i-q"/></svg>あそびかた</button>
+      </div>
+    </div>
+    <p class="t-foot">企画・制作：明星高校 すごろく班（MEIROKU）<br>府中市 共創トライアル・学生チャレンジ事業</p>
   </div>
-</div>
+</section>
 
-<dialog id="dlg" aria-live="polite"></dialog>
+<style>
+.pg{max-width:620px;margin:0 auto;padding:22px 16px calc(28px + env(safe-area-inset-bottom));display:grid;gap:18px}
+.pg h2{font-size:32px}
+.fld{display:grid;gap:8px}
+.fld>label,.fld>.lbl{font-weight:800;font-size:17px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.seg button{min-height:54px;border-radius:16px;background:#fff;border:3px solid var(--line);font-weight:800;font-size:18px}
+.seg button.on{background:var(--shu);border-color:var(--shu);color:#fff;box-shadow:0 4px 0 var(--shu2)}
+.nm{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:6px 12px}
+.nm svg{width:30px;height:38px;flex:none}
+.nm input{flex:1;border:0;outline:0;font-size:18px;font-weight:800;background:none;min-height:40px}
+.nm.cpu{font-weight:800;color:var(--sub)}
+#names{display:grid;gap:8px}
+.go-row{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.go-row .b-y{min-height:64px;font-size:24px}
+</style>
+<section id="setup" class="scr">
+  <div class="pg">
+    <h2>だれと あそぶ？</h2>
+    <div class="fld"><span class="lbl">あそぶ人の かず</span><div id="segH"></div></div>
+    <div class="fld"><span class="lbl">CPU（コンピューター）</span><div id="segC"></div></div>
+    <div class="fld" id="lvF"><span class="lbl">CPUの つよさ</span><div id="segL"></div></div>
+    <div class="fld"><span class="lbl">なまえ</span><div id="names"></div></div>
+    <div class="go-row"><button class="b b-w" data-nav="title">もどる</button><button class="b b-y" id="btnStart"><svg><use href="#i-flag"/></svg>スタート！</button></div>
+  </div>
+</section>
 
-<script src="../assets/config.js"></script>
-<script src="../assets/sample-data.js"></script>
-<script src="../assets/kobo.js"></script>
+<style>
+#game.on{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden}
+#vp{position:relative;overflow:hidden;background:#cfe3b0;touch-action:none;user-select:none;-webkit-user-select:none}
+#world{position:absolute;left:0;top:0;width:1000px;height:1400px;transform-origin:0 0;will-change:transform}
+#world>svg{position:absolute;left:0;top:0;width:1000px;height:1400px}
+#pieces{position:absolute;inset:0}
+.piece{position:absolute;left:0;top:0;width:44px;height:56px;margin:-50px 0 0 -22px;transition:transform .22s ease;pointer-events:none}
+.piece .hop{width:44px;height:56px;position:relative;z-index:1}
+.piece .hop svg{width:44px;height:56px}
+.piece .hop.go{animation:hop .24s ease}
+@keyframes hop{50%{transform:translateY(-20px)}}
+.piece.cur::before{content:"";position:absolute;left:50%;top:40px;width:60px;height:24px;margin-left:-30px;border-radius:50%;border:5px solid var(--c);animation:ring 1s ease-in-out infinite}
+@keyframes ring{50%{transform:scale(1.25);opacity:.35}}
+.g-round{position:absolute;top:10px;left:10px;background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.g-tools{position:absolute;top:10px;right:10px;display:flex;gap:8px}
+.tb{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18);font-weight:800}
+.tb svg{width:20px;height:20px}
+#banner{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);opacity:0;pointer-events:none;background:var(--c,#e2421f);color:#fff;font-weight:800;font-size:clamp(22px,6.4vw,34px);padding:12px 28px;border-radius:999px;border:4px solid #fff;box-shadow:0 6px 0 rgba(0,0,0,.22);white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis;z-index:5}
+#banner.on{animation:ban 1.05s ease forwards}
+@keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.07)}25%,80%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}
+#diceLayer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;background:rgba(20,32,26,.42);color:#fff;z-index:4}
+#diceLayer.on{display:flex}
+.dl-dice{display:flex;gap:14px}
+.die{width:clamp(80px,24vw,120px);height:auto;filter:drop-shadow(0 7px 0 rgba(0,0,0,.28))}
+.dl-dice:not(.stop) .die{animation:shake .16s linear infinite}
+.dl-dice.stop .die{animation:land .35s ease}
+@keyframes shake{25%{transform:rotate(-9deg) translateY(-5px)}75%{transform:rotate(9deg) translateY(3px)}}
+@keyframes land{40%{transform:scale(1.18)}}
+.dl-msg{font-weight:800;font-size:24px;background:var(--c);padding:6px 22px;border-radius:999px;border:3px solid #fff}
+.dl-cap{font-weight:800;font-size:19px;background:#1d2a24;padding:2px 16px;border-radius:999px}
+.dl-cap:empty{display:none}
+.g-panel{background:#fff;border-top:4px solid var(--ink);padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;gap:6px;align-content:start}
+.g-status{font-weight:800;font-size:16px;min-height:26px;display:flex;align-items:center;gap:8px}
+.g-status svg{width:20px;height:20px;color:var(--shu);flex:none}
+#plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.pc{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:14px;border:3px solid var(--line);background:#fffdf8}
+.pc.cur{border-color:var(--c);background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
+.pc svg{width:30px;height:38px;flex:none}
+.pc-m{display:grid;line-height:1.3}
+.pc-m b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-m small{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-b{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.pc-b i{font-style:normal;font-size:13px;font-weight:800;background:#fff1c2;border-radius:999px;padding:0 8px}
+@media (min-width:900px) and (orientation:landscape){#game.on{grid-template-columns:minmax(0,1fr) 330px;grid-template-rows:minmax(0,1fr)}.g-panel{border-top:0;border-left:4px solid var(--ink);padding:14px}#plist{grid-template-columns:1fr}.g-status{font-size:18px}}
+</style>
+<section id="game" class="scr">
+  <div id="vp">
+    <div id="world"><div id="boardHost"></div><div id="pieces"></div></div>
+    <span class="g-round" id="roundEl">ラウンド 1</span>
+    <div class="g-tools"><button class="tb" id="btnView"><svg><use href="#i-map"/></svg><span>ぜんたい</span></button></div>
+    <div id="banner"></div>
+    <button id="diceLayer" aria-label="サイコロをとめる"></button>
+  </div>
+  <aside class="g-panel">
+    <p class="g-status"><svg><use href="#i-flag"/></svg><span id="statusEl"></span></p>
+    <div id="plist"></div>
+  </aside>
+</section>
+
+<style>
+.z-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.zc{display:grid;text-align:left;border-radius:18px;overflow:hidden;background:#fff;border:3px solid var(--tc,#ccc);box-shadow:0 4px 0 color-mix(in srgb,var(--tc,#bbb) 45%,#fff)}
+.zc-art{background:var(--tc);color:#fff;display:grid;place-items:center;height:92px}
+.zc-art svg{width:54px;height:54px}
+.zc-k{font-size:13px;font-weight:800;color:var(--tc);padding:6px 12px 0}
+.zc b{padding:0 12px 10px;font-size:16px;line-height:1.35}
+.zc.lock{--tc:#b9b3a6;opacity:.75}
+.zc.lock .zc-art{background:repeating-linear-gradient(45deg,#cfc9bc 0 10px,#c3bdaf 10px 20px)}
+.z-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.z-count{font-weight:800;font-size:22px;color:var(--shu)}
+</style>
+<section id="zukan" class="scr">
+  <div class="pg" style="max-width:980px">
+    <div class="z-head"><h2>府中スポット図鑑</h2><p class="z-count" id="zCount"></p></div>
+    <p class="sub">すごろくで クイズに 正解すると、スポットカードが この図鑑に たまります（この端末に 保存）。</p>
+    <div class="z-grid" id="zGrid"></div>
+    <button class="b b-w" data-nav="title">もどる</button>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 14px}
+.st-ic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 0 0 3px var(--tc)}
+.st-ic svg{width:28px;height:28px}
+.steps b{font-size:18px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.lg{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 12px;border:2px solid var(--line)}
+.lg .st-ic{width:40px;height:40px;box-shadow:none}
+.lg .st-ic svg{width:22px;height:22px}
+.lg p{font-size:14px;line-height:1.45}
+.howto h3{font-size:22px;margin-top:4px}
+</style>
+<section id="howto" class="scr">
+  <div class="pg howto">
+    <h2>あそびかた</h2>
+    <div id="howtoBody">
+    <ol class="steps">
+      <li><span class="st-ic" style="--tc:#e2421f"><svg><use href="#i-train"/></svg></span><div><b>府中駅から しゅっぱつ</b><p>府中市を ぐるっと一周する 55マスの すごろく。いちばん早く 府中駅に もどってきた人の 勝ち！</p></div></li>
+      <li><span class="st-ic" style="--tc:#1d2a24"><svg><use href="#i-dice"/></svg></span><div><b>サイコロを タップで ストップ</b><p>まわっている サイコロを タップして とめよう。ボーナスで サイコロが 2こ・3こに ふえることも！</p></div></li>
+      <li><span class="st-ic" style="--tc:#7a4fd8"><svg><use href="#i-q"/></svg></span><div><b>とまったマスで クイズ！</b><p>スポットのマスでは 府中の名所を しょうかい。クイズに 正解すると スポットカードを ゲット！</p></div></li>
+      <li><span class="st-ic" style="--tc:#1f78e0"><svg><use href="#i-star"/></svg></span><div><b>正解なら ボーナス、まちがえたら 罰ゲーム</b><p>ボーナスルーレットには「10マス すすむ」や「サイコロ3こ」。罰ゲームルーレットには「もどる」「やすみ」や、みんなの前でやる リアル罰ゲームも…！</p></div></li>
+      <li><span class="st-ic" style="--tc:#e94e9b"><svg><use href="#i-game"/></svg></span><div><b>ミニゲームで 一発逆転</b><p>ミニゲームマスでは 全員で たいこ連打や さかなつかみ。1位は 5マス すすめる！</p></div></li>
+    </ol>
+    <h3>マスの しゅるい</h3>
+    <div class="legend" id="legend"></div>
+    <p>ヒントカード：クイズで つかうと、まちがいの こたえを 1つ けしてくれます。さいしょに 1人 3まい。</p>
+    <p>1人で あそぶときは、CPU（コンピューター）と たいせんします。</p>
+    <h3>つくった人</h3>
+    <p>明星高校 すごろく班（MEIROKU）。府中市「共創トライアル・学生チャレンジ事業」の取り組みです。</p>
+    </div>
+    <button class="b b-w" data-nav="title">もどる</button>
+  </div>
+</section>
+
+</main>
+
+<style>
+#sheet,#dlg{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(18,26,22,.52)}
+#dlg{z-index:60}
+#sheet.on,#dlg.on{display:flex}
+#sheetBody,.dlg-in{width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:24px;box-shadow:0 10px 0 rgba(0,0,0,.25);animation:pop .25s ease}
+.dlg-in{padding:18px;display:grid;gap:12px}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.mh{display:flex;align-items:center;gap:10px;background:var(--tc);color:#fff;padding:12px 18px;font-weight:800;font-size:21px;position:sticky;top:0;z-index:2}
+.mh svg{width:28px;height:28px;flex:none}
+.sc{margin:14px 16px 0;border-radius:18px;overflow:hidden;border:3px solid var(--tc)}
+.sc-art{background:var(--tc);color:#fff;display:flex;align-items:center;gap:14px;padding:14px 16px}
+.sc-art>svg{width:58px;height:58px;flex:none}
+.sc-art h3{font-size:22px}
+.sc-y{font-size:13px;opacity:.95}
+.sc-a{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;background:rgba(255,255,255,.24);padding:1px 10px;border-radius:999px}
+.sc-t{padding:12px 16px;line-height:1.75}
+.q-lead{margin:14px 16px 0;font-weight:800;color:var(--tc)}
+.qbox{padding:8px 16px 18px}
+.qq{font-size:20px;font-weight:800;line-height:1.5;margin:6px 0 12px}
+.chs{display:grid;gap:10px}
+.ch{min-height:58px;padding:10px 16px;border-radius:16px;background:#f4f1ff;border:3px solid #d9d0fb;font-weight:800;font-size:18px;line-height:1.4;text-align:left;box-shadow:0 4px 0 #cfc4f5}
+.ch:disabled{cursor:default}
+.ch.right{background:#e2f6e7;border-color:#2e9d4f;box-shadow:0 4px 0 #2e9d4f}
+.ch.wrong{background:#fde6e5;border-color:#d0342c;box-shadow:0 4px 0 #d0342c}
+.ch.gone{opacity:.35;text-decoration:line-through}
+.ch.cpu{outline:4px dashed var(--ink)}
+.hintb{margin-top:12px;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border-radius:999px;background:#fff1c2;color:#7a5200;font-weight:800}
+.hintb svg{width:20px;height:20px}
+.think{margin-top:12px;font-weight:800;color:var(--sub);animation:blink 1s ease-in-out infinite}
+@keyframes blink{50%{opacity:.4}}
+.vd{font-size:30px;font-weight:800;margin-top:14px}
+.vd.ok{color:#22914a}.vd.ng{color:#c4302b}
+.ans{font-weight:800;margin-top:2px}
+.ex{margin-top:6px;line-height:1.75}
+.get{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 14px;border-radius:14px;background:#fff1c2;font-weight:800;animation:pop .45s ease}
+.get svg{width:30px;height:30px;color:#ef8a00;flex:none}
+.qres .b,.box .b{margin-top:14px;width:100%}
+.box{padding:16px 16px 20px;display:grid;gap:10px;text-align:center}
+.who{font-weight:800;font-size:18px;color:var(--c)}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left}
+.rl li{padding:10px 14px;border-radius:12px;background:#f3f2ee;font-weight:800;font-size:17px;border:3px solid transparent}
+.rl li.on{background:var(--ki);border-color:var(--ink)}
+.rl li.hit{animation:flash .45s ease 3}
+@keyframes flash{50%{transform:scale(1.04)}}
+.out{font-size:26px;font-weight:800}
+.real{font-size:22px;font-weight:800;color:#6b3fa0}
+.task{font-size:24px;font-weight:800;background:#f2eafc;border-radius:16px;padding:14px;line-height:1.45}
+.big-ic{width:96px;height:96px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff;border:5px solid #fff;box-shadow:0 0 0 4px var(--tc)}
+.big-ic svg{width:54px;height:54px}
+.box h3{font-size:24px}
+.box p{font-size:17px}
+</style>
+<div id="sheet"><div id="sheetBody"></div></div>
+<div id="dlg"><div class="dlg-in" id="dlgIn"></div></div>
+
+<style>
+.mg-hud{display:flex;justify-content:space-between;font-weight:800;font-size:20px;padding:0 4px}
+.mg-hud b{font-size:28px;color:var(--shu)}
+.cd{font-size:44px;font-weight:800;min-height:60px;color:var(--shu)}
+.drum{width:min(72vw,280px);aspect-ratio:1;margin:0 auto;touch-action:none;border-radius:50%}
+.drum svg{width:100%;height:100%}
+.drum.hit svg{animation:boom .12s ease}
+@keyframes boom{50%{transform:scale(.92)}}
+.drum:disabled{opacity:.6}
+.pond{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#6fbbe3;padding:12px;border-radius:22px;touch-action:none}
+.hole{aspect-ratio:1;border-radius:50%;background:#3f9ccc;box-shadow:inset 0 6px 0 rgba(0,0,0,.18);display:grid;place-items:center;overflow:hidden;touch-action:none}
+.hole svg{width:70%;height:70%;color:#2a6f96;opacity:0;transform:translateY(70%);transition:transform .12s,opacity .12s}
+.hole.fish svg{opacity:1;transform:none;color:#fff}
+.hole.gold svg{color:#ffc400}
+.hole.splash{background:#bfe6fa}
+.dash{border-radius:22px;min-height:300px;display:grid;place-items:center;align-content:center;gap:8px;touch-action:none;color:#fff;font-weight:800;user-select:none;-webkit-user-select:none}
+.dash svg{width:90px;height:90px}
+.dash.wait{background:#c4302b}.dash.go{background:#22914a}.dash.done{background:#47536b}
+.dash-t{font-size:44px}
+.watch{display:grid;place-items:center;gap:4px}
+.watch svg{width:72px;height:72px;color:var(--shu)}
+.w-num{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.w-btn{min-height:80px!important;font-size:28px!important;touch-action:none}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:left}
+.rank li{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:10px;background:#fff;border:3px solid var(--c);border-radius:16px;padding:6px 12px}
+.rank .rk{font-weight:800;font-size:20px;color:var(--c)}
+.rank svg{width:28px;height:36px}
+.rank b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank em{font-style:normal;font-weight:800;color:#22914a}
+.rank small{grid-column:3/5;font-size:13px;color:var(--sub);margin-top:-6px}
+.res-top{background:var(--shu);color:#fff;text-align:center;padding:22px 16px 20px;position:relative;overflow:hidden}
+.res-top>svg{width:64px;height:64px;margin:0 auto;color:var(--ki)}
+.res-top h2{font-size:30px;margin:4px 0}
+.res-k{font-size:20px;font-weight:800}
+.res-body{padding:16px;display:grid;gap:12px}
+.res-body h3{font-size:19px}
+.aw{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.aw li{display:grid;gap:0;background:#fff8e1;border-radius:12px;padding:8px 12px}
+.aw li b{color:#b36b00}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--tc);color:#fff;font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px}
+.res-btns{display:grid;gap:10px}
+.conf{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(320px) rotate(540deg)}}
+</style>
+
 <script>
-const { h, $, text, store, toast, confetti, shuffle } = KOBO;
-const FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
-const IMG_OK = /^https:\/\/[^\s"'<>]+\.(png|jpe?g|webp|gif|svg)(\?[^\s"'<>]*)?$/i;
-let DATA = null, CELLS = [], QUIZ = [];
-let tab = 'board';
-let busy = false;
-// 進み具合（この端末に保存）
-let game = store.get('sugoroku_game', null) || newGame();
-function newGame() { return { pos: 0, turns: 0, quizOk: 0, quizNg: 0, done: false }; }
-function save() { store.set('sugoroku_game', game); }
-function zukan() { return new Set(store.get('sugoroku_zukan', [])); }
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.random()*(b-a), ri=(a,b)=>Math.floor(rnd(a,b+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const wpick=l=>{let s=l.reduce((t,x)=>t+x.w,0)*Math.random();for(const x of l){if((s-=x.w)<0)return x}return l[0]};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SAVE='fuchuSugoroku.save.v1', ZK='fuchuSugoroku.zukan.v1', CK='fuchuSugoroku.cfg.v1', SK='fuchuSugoroku.sound';
 
-function render() {
-  $('#tabs').replaceChildren(
-    h('button', { class: 'btn small', type: 'button', role: 'tab', 'aria-selected': String(tab === 'board'), onclick: () => { tab = 'board'; render(); } }, '🎲 すごろく'),
-    h('button', { class: 'btn small', type: 'button', role: 'tab', 'aria-selected': String(tab === 'zukan'), onclick: () => { tab = 'zukan'; render(); } }, `📚 スポット図鑑 ${zukan().size}/${spots().length}`));
-  $('#dicebar').hidden = tab !== 'board';
-  tab === 'board' ? board() : zukanView();
-}
-function spots() { return CELLS.filter(c => c['種類'] === '観光' || c['種類'] === '穴場'); }
+/* ====== 設定（すごろく班が編集するところ） ====== */
+// アンケート（Googleフォームなど）のURLを入れると、ゴール画面にボタンが出ます
+const SURVEY_URL='';
+const COLORS=['#e53935','#1e5fd6','#17a34a','#f08c00'];
+const CPU_NAMES=['CPUケヤキ','CPUすもも','CPUうめ'];
+const CPU_ACC=[.45,.65,.85];
 
-function board() {
-  const got = zukan();
-  $('#view').replaceChildren(
-    h('div', { class: 'guide' },
-      h('span', { class: 'face', 'aria-hidden': 'true' }, '🧭'),
-      h('div', { class: 'bubble' }, game.done ? 'ゴールおめでとう！もう一度あそぶ？' : text('サイコロをふって、府中《ふちゅう》の魅力《みりょく》スポットを集めよう！'),
-        h('div', { class: 'small muted' }, '案内役（キャラクターは許可が出たら差し替え）'))),
-    h('p', { class: 'status' }, h('span', {}, `${game.turns}回目`), h('span', {}, `クイズ正解 ${game.quizOk}`), h('span', {}, `カード ${got.size}/${spots().length}`)),
-    h('ol', { class: 'board', 'aria-label': 'すごろくのマス' }, CELLS.map((c, i) =>
-      h('li', { class: `cell t-${c['種類']}` + (i === game.pos ? ' here' : '') + (got.has(c['番号']) ? ' got' : ''), id: 'cell' + i },
-        i === game.pos ? h('span', { class: 'me', 'aria-label': 'いまここ' }, '🧑‍🎓') : null,
-        h('span', { class: 'no', 'aria-hidden': 'true' }, c['絵文字'] || '・'),
-        h('div', { class: 'box' },
-          h('span', { class: 'chip' }, `${c['番号']} ${c['種類']}`),
-          h('strong', {}, text(c['名前'])))))));
-  $('#roll').disabled = busy;
-  $('#roll').textContent = game.done ? 'もう一度あそぶ' : 'サイコロをふる';
-  const here = $('#cell' + game.pos);
-  if (here) here.scrollIntoView({ block: 'center', behavior: 'smooth' });
+const KIND={
+  spot:{name:'観光スポット',color:'#ef7d00'},
+  ana:{name:'穴場スポット',color:'#0f9488'},
+  st:{name:'スタート・ゴール',color:'#e2421f'}
+};
+/* スポット：kind は spot（観光）か ana（穴場）。quiz の a[0] が正解 */
+const SPOTS=[
+{id:'rugby',kind:'ana',name:'ラグビーのまちモニュメント',short:'ラグビー像',yomi:'らぐびーのまち もにゅめんと',area:'府中駅 南口',icon:'i-rugby',
+ text:'府中市は、ラグビーのトップチーム「東芝ブレイブルーパス東京」と「東京サントリーサンゴリアス」の2チームが活動する「ラグビーのまち」。2020年、府中駅南口のペデストリアンデッキに、シンボルのモニュメントがおかれました。',
+ quiz:[{q:'府中市を活動の場にするトップチームが、2つもある スポーツは？',a:['ラグビー','野球','バスケットボール'],ex:'東芝ブレイブルーパス東京と東京サントリーサンゴリアス。府中は「ラグビーのまち」です。'},
+       {q:'「ラグビーのまち府中」のモニュメントが あるのは どこ？',a:['府中駅南口の デッキの上','多摩川の 中州','浅間山の てっぺん'],ex:'府中駅南口のペデストリアンデッキに、2020年に設置されました。'}]},
+{id:'keyaki',kind:'spot',name:'馬場大門のケヤキ並木',short:'けやき並木',yomi:'ばばだいもんの けやきなみき',area:'府中駅から すぐ',icon:'i-tree',
+ text:'府中駅のそばから大國魂神社へ続く、ケヤキの並木道。ケヤキの並木として、ただひとつの国の天然記念物です。平安時代に源頼義・義家の親子がケヤキの苗を寄進したのが始まりと伝えられ、のちに徳川家康が馬場を寄進しました。',
+ quiz:[{q:'馬場大門のケヤキ並木は、国の 何に 指定されている？',a:['天然記念物','世界遺産','国宝'],ex:'ケヤキの並木で 国の天然記念物に なっているのは、全国で ここだけです。'},
+       {q:'ケヤキの苗を 寄進したと 伝わる 親子は？',a:['源頼義・義家','織田信秀・信長','武田信玄・勝頼'],ex:'東北地方での戦い（前九年の役）に勝ったお礼として、苗木を寄進したと伝えられています。'}]},
+{id:'okunitama',kind:'spot',name:'大國魂神社',short:'大國魂神社',yomi:'おおくにたまじんじゃ',area:'府中駅から 歩いて5分',icon:'i-torii',
+ text:'約1900年前に始まったと伝わる、武蔵国の「総社」。武蔵国の おもな6つの神社の神さまも いっしょにまつられ、「六所宮」ともよばれました。毎年4月30日〜5月6日の「くらやみ祭」は、東京都の無形民俗文化財です。',
+ quiz:[{q:'大國魂神社の 本殿は、どの 方角を 向いている？',a:['北','南','東'],ex:'本殿は 南や東向きが 多いなか、ここは めずらしく 北向き。「北に にらみを きかせる」ためと 伝わります。'},
+       {q:'大國魂神社が 始まったと 伝わるのは、今から およそ 何年前？',a:['約1900年前','約190年前','約19年前'],ex:'社伝では、景行天皇41年（西暦111年）に始まったとされています。'}]},
+{id:'kokufu',kind:'spot',name:'武蔵国府跡',short:'国府跡',yomi:'むさしこくふあと',area:'大國魂神社の となり',icon:'i-pillars',
+ text:'奈良・平安時代、武蔵国（今の東京都・埼玉県と神奈川県の一部）を治める役所「国府」がおかれた場所。政治の中心「国衙」のあとが大國魂神社の東側で見つかり、国の史跡になっています。',
+ quiz:[{q:'「府中」という 地名の 由来は？',a:['国府（昔の役所）が あったから','府中さんという人が 住んでいたから','川の まん中に あるから'],ex:'国府が おかれた場所は「府中」と よばれました。府中市の名前も ここから。'},
+       {q:'国府は、今でいうと 何に あたる？',a:['県庁のような 役所','学校','病院'],ex:'国府は 国を治める役所。今の県庁のような はたらきを していました。'}]},
+{id:'kokushi',kind:'ana',name:'国司館と家康御殿史跡広場',short:'国司館',yomi:'こくしのたちと いえやすごてん しせきひろば',area:'府中本町駅前',icon:'i-house',
+ text:'武蔵国の国府のトップ「国司」が住み、仕事をした館のあと。高さ2.4mの柱で、建物の大きさが再現されています。同じ場所には、のちに徳川家康が鷹狩りのときに使った「府中御殿」もありました。',
+ quiz:[{q:'この場所に 御殿が あった、江戸幕府を 開いた人は？',a:['徳川家康','織田信長','豊臣秀吉'],ex:'家康は 鷹狩りのときに 府中御殿に 滞在したとされています。'},
+       {q:'国司館の 建物の 大きさは、何で 再現されている？',a:['柱','風船','水のカーテン'],ex:'直径30cm・高さ2.4mの柱を ならべて、建物の大きさを あらわしています。'}]},
+{id:'bubai',kind:'ana',name:'新田義貞公之像',short:'分倍河原',yomi:'にったよしさだこう のぞう',area:'分倍河原駅前',icon:'i-helmet',
+ text:'1333年、新田義貞の軍と鎌倉幕府の軍が多摩川の河原で戦った「分倍河原の戦い」。勝った新田軍は鎌倉へ進み、およそ1週間後に鎌倉幕府はほろびました。分倍河原駅前には、馬に乗って刀をふりあげる義貞の像が立っています。',
+ quiz:[{q:'分倍河原の戦いの あと、ほろびた 幕府は？',a:['鎌倉幕府','室町幕府','江戸幕府'],ex:'新田軍は そのまま 鎌倉を攻め、鎌倉幕府は ほろびました。'},
+       {q:'駅前の 新田義貞の像は、どんな すがた？',a:['馬に乗って 刀を ふりあげている','すわって 本を 読んでいる','船を こいでいる'],ex:'1988年に 府中市が建てた 騎馬像です。'}]},
+{id:'tamagawa',kind:'spot',name:'多摩川',short:'多摩川',yomi:'たまがわ',area:'府中市の 南がわ',icon:'i-wave',
+ text:'府中市の南を流れる大きな川。河原では散歩やジョギング、野鳥の観察が楽しめます。1333年の「分倍河原の戦い」の舞台も、この多摩川の河原でした。',
+ quiz:[{q:'多摩川の水は、さいごに どこの 海へ 流れこむ？',a:['東京湾','相模湾','日本海'],ex:'多摩川は 東京都と神奈川県の あいだを流れ、羽田空港の近くで 東京湾に そそぎます。'},
+       {q:'多摩川の河原が 舞台になった、1333年の 戦いは？',a:['分倍河原の戦い','関ヶ原の戦い','桶狭間の戦い'],ex:'『太平記』によると、今の府中市内の 多摩川の河原で 戦われました。'}]},
+{id:'kyodo',kind:'spot',name:'府中市郷土の森博物館',short:'郷土の森',yomi:'ふちゅうし きょうどのもり はくぶつかん',area:'南町',icon:'i-plum',
+ text:'広い敷地全体が博物館。府中の歴史や自然の展示、プラネタリウム、昔の建物を移した野外展示があります。約60種類・1100本の梅がさく梅園も有名で、2〜3月には梅まつりが開かれます。',
+ quiz:[{q:'郷土の森で 2〜3月に まつりが 開かれる、府中市の「市の花」は？',a:['梅','ひまわり','コスモス'],ex:'梅は 府中市の 市の花。約1100本の梅が さきます。'},
+       {q:'郷土の森博物館に ある、星空を 楽しめる 施設は？',a:['プラネタリウム','水族館','動物園'],ex:'大きなドームの プラネタリウムで、府中の星空を 見られます。'}]},
+{id:'keiba',kind:'spot',name:'東京競馬場',short:'東京競馬場',yomi:'とうきょうけいばじょう',area:'日吉町',icon:'i-horse',
+ text:'「日本ダービー」などの大きなレースが行われる、日本最大規模の競馬場。1933年（昭和8年）に完成しました。競馬博物館や日本庭園、ミニ新幹線が走る遊び場もあり、家族でも楽しめます。',
+ quiz:[{q:'東京競馬場で 行われる、有名な レースは？',a:['日本ダービー','箱根駅伝','甲子園'],ex:'ほかにも 天皇賞（秋）や ジャパンカップが 行われます。'},
+       {q:'東京競馬場が 完成したのは？',a:['1933年（昭和8年）','1603年（江戸時代の はじめ）','2020年（令和2年）'],ex:'完成から 90年以上、たくさんの名馬が 走ってきました。'}]},
+{id:'togoji',kind:'ana',name:'東郷寺',short:'東郷寺',yomi:'とうごうじ',area:'清水が丘（多磨霊園駅から 歩いて7分）',icon:'i-gate',
+ text:'海軍の軍人・東郷平八郎の別荘のあとに建てられたお寺。大きな山門は、黒澤明監督の映画『羅生門』のモデルになったといわれています。春には、山門の前のしだれ桜がみごとです。',
+ quiz:[{q:'東郷寺の山門が モデルになったと いわれる 映画は？',a:['羅生門','ゴジラ','男はつらいよ'],ex:'黒澤明監督の名作で、海外の映画祭でも 高く評価されました。'},
+       {q:'東郷寺で、春に さく 有名な 花は？',a:['しだれ桜','ひまわり','コスモス'],ex:'府中市の 名木百選にも えらばれた しだれ桜です。'}]},
+{id:'fmori',kind:'spot',name:'府中の森公園',short:'府中の森公園',yomi:'ふちゅうのもり こうえん',area:'浅間町',icon:'i-park',
+ text:'アメリカ軍府中基地のあと地につくられ、1991年に開園した都立公園。遊具広場や夏の水遊び場（じゃぶじゃぶ池）、桜並木があります。府中市美術館も、この公園の中です。',
+ quiz:[{q:'府中の森公園の 場所は、もともと 何だった？',a:['アメリカ軍の 基地','遊園地','大きな 湖'],ex:'戦後、アメリカ軍府中基地がおかれ、返されたあと地の一部が 公園になりました。'},
+       {q:'府中の森公園で、水遊びが できる 広場の 名前は？',a:['じゃぶじゃぶ池','ぱしゃぱしゃ湖','ざぶざぶ海'],ex:'水辺の広場（じゃぶじゃぶ池）では、大型連休や夏休みに 水遊びが できます。'}]},
+{id:'bijutsu',kind:'ana',name:'府中市美術館',short:'美術館',yomi:'ふちゅうし びじゅつかん',area:'府中の森公園の 中',icon:'i-frame',
+ text:'2000年10月に開館した美術館。江戸時代から現代までの絵画を中心に展示しています。画家が作品をつくる様子を見られる「公開制作」も行われ、1階の美術図書室は だれでも無料で使えます。',
+ quiz:[{q:'府中市美術館が あるのは どこ？',a:['府中の森公園の 中','東京競馬場の 中','多摩川の 中州'],ex:'緑ゆたかな 都立府中の森公園の中に あります。'},
+       {q:'府中市美術館が 開館したのは？',a:['2000年','1950年','1868年'],ex:'2000年10月に 開館しました。'}]},
+{id:'geki',kind:'spot',name:'府中の森芸術劇場',short:'芸術劇場',yomi:'ふちゅうのもり げいじゅつげきじょう',area:'浅間町',icon:'i-note',
+ text:'府中の森公園のとなりにある劇場。どりーむホール、ウィーンホール、ふるさとホールの3つのホールがあり、コンサートや演劇、古典芸能などが楽しめます。',
+ quiz:[{q:'府中の森芸術劇場で、いちばん 大きい ホールの 名前は？',a:['どりーむホール','ゆめのもりホール','きらきらホール'],ex:'どりーむホールは 約2000席の 大きなホールです。'},
+       {q:'府中の森芸術劇場には、ホールが いくつ ある？',a:['3つ','1つ','10こ'],ex:'どりーむ・ウィーン・ふるさとの 3つです。'}]},
+{id:'sengen',kind:'spot',name:'浅間山公園',short:'浅間山',yomi:'せんげんやま こうえん',area:'若松町・浅間町',icon:'i-mount',
+ text:'標高約80mの小高い丘で、堂山・中山・前山の3つの頂があります。4月下旬〜5月中旬には、日本でここにしか自生していない「ムサシノキスゲ」が黄色い花をさかせます。空気のすんだ日には、富士山が見えることも。',
+ quiz:[{q:'浅間山公園に だけ 自生している 花は？',a:['ムサシノキスゲ','ヒマワリ','チューリップ'],ex:'ムサシノキスゲが 自然に 生えているのは 国内で ここだけ。毎年 キスゲフェスティバルも 開かれます。'},
+       {q:'浅間山の 高さ（標高）は、およそ 何m？',a:['約80m','約800m','約3776m'],ex:'3776mは 富士山の高さ。浅間山は 約80mの 小さな山です。'}]},
+{id:'meisei',kind:'ana',name:'明星中学校・高等学校',short:'明星',yomi:'めいせい ちゅうがっこう・こうとうがっこう',area:'栄町',icon:'i-school',
+ text:'このすごろくをつくった、明星高校すごろく班の学校！ 1923年（大正12年）に児玉九十が創立しました。となりには東京農工大学があり、キャンパスには武蔵野の雑木林も残っています。',
+ quiz:[{q:'明星学苑の 校訓は？',a:['健康・真面目・努力','友情・努力・勝利','清く・正しく・美しく'],ex:'「健康・真面目・努力」。明るく、強く、正しい心と体を 育てることを めざしています。'},
+       {q:'明星学苑が 創立されたのは？',a:['1923年（大正12年）','1868年（明治元年）','1989年（平成元年）'],ex:'創立者は 児玉九十。2023年に 創立100周年を むかえました。'}]},
+{id:'noko',kind:'ana',name:'東京農工大学 府中キャンパス',short:'農工大',yomi:'とうきょう のうこう だいがく',area:'幸町',icon:'i-sprout',
+ text:'農学部がある大学のキャンパスで、広い実験農場があります。明星中学校・高等学校の おとなりです。',
+ quiz:[{q:'農工大の 府中キャンパスに ある 学部は？',a:['農学部','医学部','法学部'],ex:'府中キャンパスには 農学部、小金井キャンパスには 工学部が あります。'}]},
+{id:'shimo',kind:'ana',name:'下河原緑道',short:'下河原緑道',yomi:'しもがわら りょくどう',area:'市内を 南北に のびる 緑道',icon:'i-rail',
+ text:'昔の鉄道「国鉄下河原線」の線路あとを整えた緑道。散歩やサイクリングにぴったりです。競技かるたのマンガ『ちはやふる』の舞台にもなりました。',
+ quiz:[{q:'下河原緑道は、もともと 何だった？',a:['鉄道の 線路','運河','空港の 滑走路'],ex:'多摩川の 砂利を 運ぶためにも 使われた、鉄道の線路の あとです。'},
+       {q:'下河原緑道が 舞台に なった マンガは？',a:['ちはやふる','ドラえもん','ONE PIECE'],ex:'競技かるたを テーマにした マンガ『ちはやふる』に 登場します。'}]},
+{id:'kumano',kind:'ana',name:'武蔵府中熊野神社古墳',short:'熊野神社古墳',yomi:'むさしふちゅう くまのじんじゃ こふん',area:'西府町（西府駅から 歩いて約10分）',icon:'i-kofun',
+ text:'7世紀中ごろ（飛鳥時代）につくられた古墳。下の2段が四角、上の1段が丸い「上円下方墳」という とてもめずらしい形で、調査で確認されたものとしては国内最大・最古とされます。石でおおわれた当時の姿に復元され、国の史跡になっています。',
+ quiz:[{q:'熊野神社古墳の 形は？',a:['下が四角・上が丸（上円下方墳）','カギあなの形（前方後円墳）','星の形'],ex:'鏡もちのような形。全国でも とても めずらしい古墳です。'},
+       {q:'熊野神社古墳が つくられたのは？',a:['7世紀（飛鳥時代）','12世紀（平安時代の おわり）','19世紀（江戸時代の おわり）'],ex:'7世紀中ごろ。武蔵国府が おかれる少し前の、地域の有力者の お墓と 考えられています。'}]},
+{id:'koanji',kind:'ana',name:'高安寺',short:'高安寺',yomi:'こうあんじ',area:'片町（分倍河原駅から 歩いて7分）',icon:'i-temple',
+ text:'室町幕府を開いた足利尊氏が再興したお寺で、武蔵国の「安国寺」とされます。境内には、弁慶が経を写すための水をくんだと伝わる「弁慶硯の井戸」があります。山門は1872年（明治5年）の建物です。',
+ quiz:[{q:'高安寺に 伝わる 井戸の 名前は？',a:['弁慶硯の井戸','金太郎の井戸','桃太郎の井戸'],ex:'源義経と いっしょにいた 弁慶が、写経の墨を するのに この井戸の水を 使ったと 伝わります。'},
+       {q:'高安寺を 再興した、室町幕府を 開いた人は？',a:['足利尊氏','源頼朝','徳川家康'],ex:'尊氏は 平和を願って、全国に 安国寺を 建てました。'}]},
+{id:'kosatsu',kind:'ana',name:'府中高札場',short:'高札場',yomi:'ふちゅう こうさつば',area:'宮西町（府中本町駅から 歩いて6分）',icon:'i-board',
+ text:'江戸時代、幕府からのお知らせ（御触れ）をかかげた「昔の掲示板」。甲州街道と川越街道（今の府中街道）が交わる府中宿の中心にあり、東京都の旧跡に指定されています。',
+ quiz:[{q:'高札場は、今でいうと 何？',a:['掲示板','郵便ポスト','信号機'],ex:'法律や きまりを 板の札に書いて、人目につく 場所に かかげました。'},
+       {q:'高札場の となりにある、くらやみ祭で 神輿が 一夜を すごす 場所は？',a:['御旅所（おたびしょ）','宝物殿（ほうもつでん）','天守閣（てんしゅかく）'],ex:'5月5日の夜、8基の神輿が 御旅所に 集まります。'}]}
+];
+const STATION={id:'station',kind:'st',name:'府中駅',short:'府中駅',yomi:'ふちゅうえき',area:'京王線',icon:'i-train',
+ text:'このすごろくの スタートとゴール。京王線の駅で、1日に約8万人が乗り降りします（2023年度）。駅のまわりには、けやき並木や大國魂神社など、府中を代表するスポットが集まっています。ゴールした人だけが もらえるカードです。',quiz:[]};
+const SPOT=Object.fromEntries([...SPOTS,STATION].map(s=>[s.id,s]));
+
+/* 府中クイズ（クイズマス）。a[0] が正解 */
+const TRIVIA=[
+{id:1,q:'府中市の「市の木」は？',a:['ケヤキ','サクラ','イチョウ'],ex:'けやき並木は 府中のシンボルです。'},
+{id:2,q:'府中市の「市の花」は？',a:['梅','バラ','ツツジ'],ex:'郷土の森博物館の 梅園が 有名です。'},
+{id:3,q:'府中市の「市の鳥」は？',a:['ヒバリ','ハト','カラス'],ex:'市の木・花・鳥は、けやき・梅・ひばり です。'},
+{id:4,q:'府中町・多磨村・西府村が 合わさって「府中市」に なったのは 何年？',a:['1954年','1868年','2000年'],ex:'1954年（昭和29年）4月1日に 市になりました。'},
+{id:5,q:'府中市の 人口は、およそ 何人？',a:['約26万人','約2万6千人','約260万人'],ex:'多摩地域の 中心的な都市の ひとつです。'},
+{id:6,q:'東京都の府中市と 同じ名前の「府中市」が ある県は？',a:['広島県','北海道','沖縄県'],ex:'広島県府中市は、東京の府中市より 1日早く 市になりました。'},
+{id:7,q:'大國魂神社の「くらやみ祭」が 行われるのは いつ？',a:['4月30日〜5月6日','12月31日','8月15日'],ex:'大型連休の府中は、くらやみ祭で 大にぎわい！'},
+{id:8,q:'「くらやみ祭」という 名前の 由来は？',a:['町の明かりを消した 暗やみで 神輿をかついだから','雨の日ばかり だったから','まっ黒な 神輿を 使うから'],ex:'神さまが 人の目に ふれないよう、夜の暗やみで 神輿渡御が 行われていました。'},
+{id:9,q:'くらやみ祭で、5月5日の夜に 出る 神輿は 何基？',a:['8基','2基','30基'],ex:'花火の合図で 大太鼓が鳴り、8基の神輿が 御旅所へ 向かいます。'},
+{id:10,q:'くらやみ祭で、旧甲州街道を 馬が走る 行事は？',a:['競馬式（こまくらべ）','流鏑馬（やぶさめ）','運動会'],ex:'5月3日の夜に 行われます。国府の時代に、よい馬を えらんだことに 由来します。'},
+{id:11,q:'大國魂神社の「すもも祭」で 配られる うちわは？',a:['からす団扇','ねこ団扇','かっぱ団扇'],ex:'五穀豊穣や 厄よけの ご利益が あるとされています。'},
+{id:12,q:'大國魂神社の「すもも祭」が 行われるのは 何月？',a:['7月','1月','10月'],ex:'毎年7月20日。源頼義・義家の親子が すももを供えたことが 始まりと 伝わります。'},
+{id:13,q:'大國魂神社で 11月に 行われる、熊手が ならぶ お祭りは？',a:['酉の市','ほおずき市','朝顔市'],ex:'商売繁盛や 開運を願って、大きな熊手が 売られます。'},
+{id:14,q:'江戸時代、府中は 何という 街道の 宿場町だった？',a:['甲州街道','東海道','中山道'],ex:'府中宿は 甲州街道の宿場で、大國魂神社を中心に 栄えました。'},
+{id:15,q:'西武多摩川線の 終点で、府中市に ある駅は？',a:['是政駅','府中駅','分倍河原駅'],ex:'西武多摩川線は 武蔵境駅から 是政駅までを 結んでいます。'},
+{id:16,q:'JR南武線と 武蔵野線が 通る、府中市の 駅は？',a:['府中本町駅','東府中駅','多磨霊園駅'],ex:'府中本町駅は 大國魂神社や 国司館の 近くです。'},
+{id:17,q:'府中駅を 通る 鉄道は？',a:['京王線','東急東横線','小田急線'],ex:'府中駅は 京王線の駅。1日に 約8万人が 乗り降りします。'},
+{id:18,q:'府中市の 姉妹都市は どこ？',a:['長野県 佐久穂町','北海道 札幌市','大阪府 大阪市'],ex:'府中市と 長野県佐久穂町は 姉妹都市です。'},
+{id:19,q:'昔の「武蔵国」は、今の どのあたり？',a:['東京都・埼玉県と 神奈川県の一部','千葉県 だけ','静岡県と 愛知県'],ex:'その武蔵国の 国府が おかれたのが 府中でした。'},
+{id:20,q:'府中市は、東京都の どのあたりに ある？',a:['ほぼ まん中','いちばん 東のはし','東京湾に うかぶ 島'],ex:'府中市は 東京都の ほぼ中心に 位置しています。'},
+{id:21,q:'東京競馬場の 中にある、子どもが 乗れる 乗り物は？',a:['ミニ新幹線','ロープウェイ','潜水艦'],ex:'競馬場には 遊具広場や ミニ新幹線もあり、家族で 楽しめます。'},
+{id:22,q:'浅間山公園で 毎年 開かれる、花の イベントは？',a:['キスゲフェスティバル','チューリップまつり','ひまわりフェスタ'],ex:'ムサシノキスゲが 見ごろの時期に 開かれます。'},
+{id:23,q:'府中の森芸術劇場「どりーむホール」の 席の数は、およそ？',a:['約2000席','約200席','約2万席'],ex:'2027席の 大きな 多目的ホールです。'},
+{id:24,q:'東郷寺の 名前の 由来に なった 人物は？',a:['東郷平八郎','東郷青児','東山魁夷'],ex:'海軍の軍人・東郷平八郎の 別荘のあとに 建てられました。'}
+];
+
+const TT={
+  S:{name:'府中駅',color:'#e2421f',icon:'i-train',d:'スタートと ゴール'},
+  spot:{name:'観光スポット',color:KIND.spot.color,icon:'i-star',d:'有名な名所。クイズに正解で カードゲット'},
+  ana:{name:'穴場スポット',color:KIND.ana.color,icon:'i-star',d:'知る人ぞ知る 場所。クイズに正解で カードゲット'},
+  Q:{name:'府中クイズ',color:'#7a4fd8',icon:'i-q',d:'府中の まめちしき クイズ'},
+  M:{name:'ミニゲーム',color:'#e94e9b',icon:'i-game',d:'全員で ミニゲーム！ 1位は 5マス すすむ'},
+  H:{name:'ハプニング',color:'#47536b',icon:'i-bolt',d:'何が おこるかは お楽しみ'},
+  C:{name:'チャンス',color:'#1f78e0',icon:'i-star',d:'ボーナスルーレットを まわせる'},
+  P:{name:'ピンチ',color:'#c4302b',icon:'i-pinch',d:'罰ゲームルーレットを まわす…'}
+};
+/* マスのならび（0番＝府中駅）。スポットの id か、Q/M/H/C/P */
+const LAYOUT=['S','Q','rugby','C','keyaki','Q','H','okunitama','Q','kokufu','M','Q','kokushi','P','Q','bubai','H','Q','tamagawa','M','Q','kyodo','C','Q','keiba','H','Q','M','togoji','Q','P','fmori','Q','bijutsu','H','geki','M','Q','sengen','C','Q','meisei','H','noko','Q','M','shimo','P','kumano','Q','koanji','H','Q','kosatsu','M'];
+const TILES=LAYOUT.map(c=>SPOT[c]?{type:SPOT[c].kind,spot:c}:{type:c});
+const N=TILES.length, GOAL=N;
+
+const EVENTS=[
+{t:'けやき並木に 追い風 ビューン！',d:'風にのって 5マス すすむ！',move:5,icon:'i-tree'},
+{t:'京王線に とびのった！',d:'つぎの駅まで 4マス すすむ！',move:4,icon:'i-train'},
+{t:'くらやみ祭の 大太鼓が ドーン！',d:'びっくりして 2マス もどる…',move:-2,icon:'i-drum'},
+{t:'多摩川の河原で ひなたぼっこ',d:'ぽかぽかで ねむくなった… 1回 やすみ',skip:1,icon:'i-wave'},
+{t:'ふしぎな ワープゲート！',d:'だれかと 場所を いれかえる！',swap:true,icon:'i-bolt'},
+{t:'くらやみで みんな 道に まよった！',d:'ほかの人は 全員 2マス もどる！',others:-2,icon:'i-moon'},
+{t:'競馬場の お馬さんが おうえん！',d:'もう1回 サイコロを ふれる！',extra:true,icon:'i-horse'},
+{t:'郷土の森で 梅の お花見',d:'気分 さいこう！ つぎのターン サイコロ2こ',dice:2,icon:'i-plum'},
+{t:'ラグビー選手と ぶつかった！',d:'ふっとばされて 3マス もどる…',move:-3,icon:'i-rugby'}
+];
+const BONUS=[
+{t:'10マス すすむ！',w:1,move:10},
+{t:'3マス すすむ',w:3,move:3},
+{t:'つぎのターン サイコロ2こ',w:3,dice:2},
+{t:'つぎのターン サイコロ3こ！',w:1,dice:3},
+{t:'もう1回 サイコロを ふれる',w:2,extra:true},
+{t:'ヒントカード +1まい',w:1,hint:1}
+];
+const PEN=[
+{t:'3マス もどる',w:3,move:-3},
+{t:'5マス もどる',w:1,move:-5},
+{t:'1回 やすみ',w:2,skip:1},
+{t:'つぎは ミニサイコロ（1〜3）',w:2,dice:'mini'},
+{t:'リアル罰ゲーム！',w:3,real:true}
+];
+const BATSU=['へんがおを 5秒 キープ！','府中の いいところを 1つ 大きな声で 言う！','となりの人の いいところを 1つ ほめる！','すきな動物の モノマネを する！','お祭りの かけ声を 3回 さけぶ！','かたあしで 10秒 立つ！','お馬さんの 鳴きまねを する！','「府中すごろく さいこう！」と さけぶ！'];
+
+/* ====== 盤面の形 ====== */
+const W=1000,H=1400;
+const CTRL=[[500,600],[505,730],[470,840],[370,905],[270,985],[200,1100],[300,1230],[510,1275],[730,1215],[835,1060],[880,870],[905,660],[860,450],[750,270],[560,190],[370,250],[215,360],[100,530],[140,720],[310,650]].map(([x,y])=>[500+(x-500)*.86,y]);
+function spline(P,seg=24){const n=P.length,o=[];for(let i=0;i<n;i++){const p0=P[(i-1+n)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];for(let k=0;k<seg;k++){const t=k/seg,t2=t*t,t3=t2*t;o.push([0,1].map(j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}return o}
+const DENSE=spline(CTRL);
+function resample(pts,n){const cum=[0];for(let i=1;i<=pts.length;i++){const a=pts[i-1],b=pts[i%pts.length];cum.push(cum[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const L=cum[pts.length],r=[];let j=0;for(let k=0;k<n;k++){const d=k*L/n;while(cum[j+1]<d)j++;const a=pts[j],b=pts[(j+1)%pts.length],t=(d-cum[j])/((cum[j+1]-cum[j])||1);r.push({x:a[0]+(b[0]-a[0])*t,y:a[1]+(b[1]-a[1])*t,tx:b[0]-a[0],ty:b[1]-a[1]})}return r}
+function inside(x,y){let c=false;for(let i=0,j=DENSE.length-1;i<DENSE.length;j=i++){const[xi,yi]=DENSE[i],[xj,yj]=DENSE[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const PTS=resample(DENSE,N);
+const GEO=PTS.map(p=>{const L=Math.hypot(p.tx,p.ty)||1;let nx=-p.ty/L,ny=p.tx/L;if(inside(p.x+nx*30,p.y+ny*30)){nx=-nx;ny=-ny}return{nx,ny}});
+const ROAD='M'+DENSE.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+function anc(id,d){const i=LAYOUT.indexOf(id),p=PTS[i],g=GEO[i];return[cl(p.x-g.nx*d,60,W-60),cl(p.y-g.ny*d,60,H-60)]}
+
+function decor(){
+  let s='';
+  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  s+='<g fill="#cfe3b2">';for(let i=0;i<140;i++)s+=`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*H).toFixed(0)}" r="${(4+r()*10).toFixed(1)}"/>`;s+='</g>';
+  // 多摩川
+  const rv='M-40 1350C160 1300 330 1395 540 1362S860 1292 1040 1332';
+  s+=`<path d="${rv}" fill="none" stroke="#a7d8f1" stroke-width="104"/><path d="${rv}" fill="none" stroke="#72bde4" stroke-width="60"/><path d="M70 1336c30-9 60-9 90 0M430 1372c30-9 60-9 90 0M770 1316c30-9 60-9 90 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/><text x="120" y="1392" class="mt">多摩川</text>`;
+  // 京王線
+  s+='<path d="M-20 656L1020 545" stroke="#8b9096" stroke-width="13"/><path d="M-20 656L1020 545" stroke="#fff" stroke-width="4" stroke-dasharray="14 14"/><text x="742" y="622" class="mt dk">京王線</text>';
+  // 府中駅まわりの街
+  let [x,y]=anc('S',150);
+  s+=`<g transform="translate(${x} ${y})" fill="#efe6d0" stroke="#d6c9a8" stroke-width="3">${[[-80,-50,60,44],[-10,-64,54,60],[54,-40,46,40],[-70,8,70,48],[10,10,44,56],[60,16,40,36]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="8"/>`).join('')}</g>`;
+  // 大國魂神社の森
+  [x,y]=anc('okunitama',95);
+  s+=`<g transform="translate(${x} ${y})"><circle r="62" fill="#86bd64"/><circle cx="-26" cy="-14" r="26" fill="#74b052"/><circle cx="24" cy="18" r="24" fill="#74b052"/><use href="#i-torii" x="-18" y="-18" width="36" height="36" color="#e2421f"/></g>`;
+  // 競馬場
+  [x,y]=anc('keiba',150);
+  s+=`<g transform="translate(${x} ${y})"><ellipse rx="128" ry="70" fill="#8fca6f"/><ellipse rx="128" ry="70" fill="none" stroke="#d9b27b" stroke-width="22"/><ellipse rx="128" ry="70" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 9"/><ellipse rx="70" ry="30" fill="#a6d78a"/></g>`;
+  // 郷土の森の梅
+  [x,y]=anc('kyodo',125);
+  s+=`<g transform="translate(${x} ${y})"><rect x="-110" y="-60" width="220" height="120" rx="56" fill="#b2d98f"/>${[[-70,-22],[-30,-34],[12,-20],[54,-30],[84,4],[-84,14],[-44,20],[0,24],[44,22]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="15" fill="#f6a3c2"/><circle cx="${a}" cy="${b}" r="5" fill="#fff"/>`).join('')}</g>`;
+  // 府中の森公園
+  [x,y]=anc('fmori',120);
+  s+=`<g transform="translate(${x} ${y})"><rect x="-96" y="-80" width="192" height="160" rx="60" fill="#a7d386"/>${[[-50,-30],[0,-44],[46,-24],[-40,24],[10,20],[54,34]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="20" fill="#7cb85a"/>`).join('')}<ellipse cx="-4" cy="50" rx="30" ry="12" fill="#8dd0f0"/></g>`;
+  // 浅間山
+  [x,y]=anc('sengen',125);
+  s+=`<g transform="translate(${x} ${y})"><ellipse rx="128" ry="74" fill="#a9d17f"/><ellipse rx="92" ry="50" fill="#94c56c"/><ellipse rx="54" ry="28" fill="#80b85b"/><ellipse cx="0" cy="-6" rx="10" ry="6" fill="#ffd84d"/><ellipse cx="-30" cy="10" rx="8" ry="5" fill="#ffd84d"/><ellipse cx="34" cy="8" rx="8" ry="5" fill="#ffd84d"/></g>`;
+  // 方位
+  s+='<g transform="translate(60 70)"><circle r="34" fill="#fff" opacity=".85"/><path d="M0-26 10 6H-10z" fill="#e2421f"/><text y="24" text-anchor="middle" class="lb" font-size="18">北</text></g>';
+  s+='<text x="640" y="820" text-anchor="middle" font-size="120" font-weight="800" fill="#6c9a54" opacity=".16">府中市</text>';
+  return s;
+}
+function tileSVG(t,p){
+  const S=t.type==='S',sp=!!t.spot;
+  const rr=S?40:sp?27:22, c=S?TT.S.color:sp?KIND[t.type].color:TT[t.type].color, ic=S?'i-train':sp?SPOT[t.spot].icon:TT[t.type].icon, is=S?42:sp?30:24;
+  return `<g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><circle r="${rr+2}" cy="5" fill="rgba(0,0,0,.2)"/><circle r="${rr}" fill="${c}" stroke="#fff" stroke-width="${S||sp?5:4}"/><use href="#${ic}" x="${-is/2}" y="${-is/2}" width="${is}" height="${is}" color="#fff"/></g>`;
+}
+function labelSVG(t,i){
+  const p=PTS[i],g=GEO[i],S=t.type==='S';
+  const txt=S?'府中駅':SPOT[t.spot].short, fs=S?24:17, w=txt.length*fs+22, h=S?58:fs+14;
+  const off=(S?40:27)+h/2+8;
+  const at=k=>[p.x+k*g.nx*(off+Math.abs(g.nx)*(w-h)/2),p.y+k*g.ny*off];
+  let[x,y]=at(1);
+  if(x<w/2+6||x>W-w/2-6)[x,y]=at(-1);
+  if(S){x=p.x+40+(w+28)/2+12;y=p.y-6}
+  x=cl(x,w/2+6,W-w/2-6); y=cl(y,h/2+6,H-h/2-6);
+  const col=S?TT.S.color:KIND[t.type].color;
+  if(S) return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${-w/2-14}" y="${-h/2}" width="${w+28}" height="${h}" rx="16" fill="${col}" stroke="#fff" stroke-width="4"/><text y="-2" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#fff">${txt}</text><text y="20" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">スタート・ゴール</text></g>`;
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="#fff" stroke="${col}" stroke-width="3"/><text y="${(fs*.36).toFixed(1)}" text-anchor="middle" class="lb" font-size="${fs}">${txt}</text></g>`;
+}
+function boardSVG(par='xMidYMid meet'){
+  let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="${par}" xmlns="http://www.w3.org/2000/svg"><rect width="${W}" height="${H}" fill="#dcebc4"/>`;
+  s+=decor();
+  s+=`<path d="${ROAD}" fill="none" stroke="#c9b98c" stroke-width="56" stroke-linejoin="round"/><path d="${ROAD}" fill="none" stroke="#fbf3da" stroke-width="44" stroke-linejoin="round"/><path d="${ROAD}" fill="none" stroke="#eadcb4" stroke-width="3" stroke-dasharray="10 14"/>`;
+  TILES.forEach((t,i)=>{if(i)s+=tileSVG(t,PTS[i])});
+  s+=tileSVG(TILES[0],PTS[0]);
+  TILES.forEach((t,i)=>{if(t.spot||t.type==='S')s+=labelSVG(t,i)});
+  return s+'</svg>';
 }
 
-function zukanView() {
-  const got = zukan();
-  $('#view').replaceChildren(
-    h('h1', {}, h('span', { class: 'mark' }, 'スポット図鑑')),
-    h('p', {}, '観光・穴場のマスに止まると、カードが集まるよ。'),
-    h('div', { class: 'zukan' }, spots().map(c => got.has(c['番号'])
-      ? h('button', { class: 'card', type: 'button', onclick: () => spotDialog(c, false) }, h('div', { class: 'big' }, c['絵文字'] || '📍'), h('strong', {}, text(c['名前'])), h('div', {}, h('span', { class: 'chip' }, c['種類'])))
-      : h('div', { class: 'card off' }, h('div', { class: 'big' }, '❔'), h('strong', {}, '？？？'), h('div', {}, h('span', { class: 'chip' }, c['種類']))))));
-}
+/* ====== 音 ====== */
+let AC=null, soundOn=store.get(SK,true);
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+document.addEventListener('pointerdown',()=>{if(soundOn)ac()},{passive:true});
+function tone(f,d=.12,type='sine',v=.14,t0=0){if(!soundOn||!AC||AC.state!=='running')return;try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.03)}catch(e){}}
+const SFX={step:()=>tone(660,.07,'triangle',.12),tick:()=>tone(900,.035,'square',.05),pop:()=>tone(1100,.07,'sine',.12),drum:()=>{tone(110,.12,'triangle',.35);tone(70,.15,'sine',.25)},
+ok:()=>{tone(523,.12,'triangle',.16);tone(659,.12,'triangle',.16,.1);tone(784,.26,'triangle',.16,.2)},ng:()=>{tone(220,.22,'sawtooth',.09);tone(165,.34,'sawtooth',.09,.18)},
+card:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.13,'triangle',.13,i*.07)),fan:()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.2,'triangle',.16,i*.13))};
+function setSoundIcon(){$('#btnSound use').setAttribute('href',soundOn?'#i-sound':'#i-mute')}
 
-// ===== ダイアログ =====
-function openDialog(...nodes) {
-  return new Promise(resolve => {
-    const dlg = $('#dlg');
-    dlg.replaceChildren(...nodes, h('div', { class: 'btn-row', style: { justifyContent: 'center', marginTop: '14px' } },
-      h('button', { class: 'btn primary', type: 'button', onclick: () => dlg.close() }, 'OK')));
-    dlg.onclose = () => resolve();
-    dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
-  });
-}
-function spotDialog(c, isNew) {
-  const img = IMG_OK.test(c['画像URL'] || '') ? h('img', { src: c['画像URL'], alt: KOBO.plain(c['名前']), loading: 'lazy', referrerpolicy: 'no-referrer' }) : null;
-  return openDialog(h('div', { class: 'spotcard' },
-    isNew ? h('p', { class: 'mark', style: { fontWeight: 700 } }, '🎉 スポットカード ゲット！') : null,
-    img || h('div', { class: 'big pop' }, c['絵文字'] || '📍'),
-    h('h2', {}, text(c['名前'])),
-    h('p', {}, h('span', { class: 'chip' }, c['種類'])),
-    h('p', { style: { textAlign: 'left' } }, text(c['説明'])),
-    c['クレジット'] ? h('p', { class: 'credit' }, '画像：', c['クレジット']) : null));
-}
-function quizDialog() {
-  return new Promise(resolve => {
-    if (!QUIZ.length) QUIZ = shuffle(DATA.quiz);
-    const q = QUIZ.pop();
-    if (!q) return resolve(false);
-    const correct = Number(q['正解']);
-    const dlg = $('#dlg');
-    const choices = [1, 2, 3, 4].map(n => q['選択肢' + n]).filter(Boolean);
-    const area = h('div', {});
-    let result = false;
-    const draw = (pick) => {
-      KOBO.mount(area,
-        h('h2', {}, '❓ 府中クイズ'),
-        h('p', { style: { fontWeight: 700 } }, text(q['問題'])),
-        choices.map((c, k) => h('button', {
-          class: 'choice' + (pick ? (k + 1 === correct ? ' correct' : (k + 1 === pick ? ' wrong' : '')) : ''), type: 'button', disabled: !!pick,
-          onclick: () => { result = k + 1 === correct; draw(k + 1); } }, h('span', { class: 'num' }, k + 1), text(c))),
-        pick ? h('div', { class: 'result-box ' + (result ? 'ok' : 'ng') },
-          h('div', { class: 'head' }, result ? '⭕ 正解！1マスすすむ' : `❌ 正解は ${correct}`),
-          h('p', {}, text(q['解説'])), q['出典'] ? h('p', { class: 'credit' }, '出典：', q['出典']) : null) : null,
-        pick ? h('div', { class: 'center' }, h('button', { class: 'btn primary', type: 'button', onclick: () => dlg.close() }, 'つづける')) : null);
-    };
-    draw(0);
-    dlg.replaceChildren(area);
-    dlg.onclose = () => resolve(result);
-    dlg.showModal ? dlg.showModal() : dlg.setAttribute('open', '');
-  });
-}
+/* ====== 非同期のしくみ ====== */
+const ABORT={abort:1};
+let RUN=0, waiters=[];
+const sleep=ms=>{const r=RUN;return new Promise((ok,ng)=>setTimeout(()=>r===RUN?ok():ng(ABORT),ms*(window.SUGO_SPEED||1)))};
+const sheet=$('#sheet'), sheetBody=$('#sheetBody');
+function flushWaiters(){const w=waiters;waiters=[];w.forEach(f=>f())}
+function modal(html,cls=''){flushWaiters();sheetBody.innerHTML=html;sheet.className='on '+cls;sheetBody.scrollTop=0;return sheetBody}
+function closeModal(){flushWaiters();sheet.className='';sheetBody.innerHTML=''}
+function waitFor(sel,root=sheetBody){const r=RUN;return new Promise((ok,ng)=>{const h=e=>{const t=e.target.closest(sel);if(!t||!root.contains(t)||t.disabled)return;done();r===RUN?ok(t):ng(ABORT)};const cancel=()=>{root.removeEventListener('click',h);ng(ABORT)};const done=()=>{root.removeEventListener('click',h);waiters=waiters.filter(x=>x!==cancel)};root.addEventListener('click',h);waiters.push(cancel)})}
+async function waitOrTime(sel,ms){const w=waitFor(sel);w.catch(()=>{});await Promise.race([w,sleep(ms)]);flushWaiters()}
+const head=(t,c,ic)=>`<div class="mh" style="--tc:${c}"><svg><use href="#${ic}"/></svg><span>${t}</span></div>`;
 
-// ===== 動き =====
-const wait = ms => new Promise(r => setTimeout(r, ms));
-async function moveBy(n) {
-  const last = CELLS.length - 1;
-  const step = n > 0 ? 1 : -1;
-  for (let k = 0; k < Math.abs(n); k++) {
-    const nextPos = Math.min(last, Math.max(0, game.pos + step));
-    if (nextPos === game.pos) break;
-    game.pos = nextPos;
-    board();
-    await wait(260);
-  }
-  save();
+/* ====== 画面 ====== */
+function go(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));$('#btnMenu').hidden=id!=='game';if(id==='title')refreshTitle();if(id==='zukan')renderZukan();if(id==='setup')renderSetup();const sc=$('#'+id);if(sc)sc.scrollTop=0}
+function refreshTitle(){const g=store.get(SAVE,null);$('#btnResume').hidden=!validSave(g)}
+const validSave=g=>!!(g&&g.v===1&&Array.isArray(g.players)&&g.players.length&&!g.over);
+function quitGame(){RUN++;flushWaiters();closeModal();closeDlg();$('#diceLayer').classList.remove('on');go('title')}
+
+/* ====== 準備画面 ====== */
+const cfg=Object.assign({h:1,c:1,lv:1,names:['','','','']},store.get(CK,{}));
+const pawnRaw=(color,label)=>`<svg viewBox="0 0 44 56" aria-hidden="true"><ellipse cx="22" cy="51" rx="15" ry="4.5" fill="rgba(0,0,0,.25)"/><path d="M22 3a9 9 0 0 1 5.6 16c3.8 2 5.7 5.3 5.7 9.4 0 1.4-.3 2.7-.9 3.9L37 45.5c.6 1.9-.7 3.5-2.6 3.5H9.6C7.7 49 6.4 47.4 7 45.5l4.6-13.2c-.6-1.2-.9-2.5-.9-3.9 0-4.1 1.9-7.4 5.7-9.4A9 9 0 0 1 22 3z" fill="${color}" stroke="#fff" stroke-width="3"/><circle cx="18.5" cy="9.5" r="2.6" fill="#fff" opacity=".55"/><text x="22" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${label}</text></svg>`;
+const pawn=p=>pawnRaw(p.color,p.cpu?'C':p.i+1);
+function seg(k,opts){return `<div class="seg" role="group">${opts.map(([v,l])=>`<button data-seg="${k}" data-v="${v}" class="${cfg[k]==v?'on':''}" aria-pressed="${cfg[k]==v}">${l}</button>`).join('')}</div>`}
+function renderSetup(){
+  const minC=cfg.h===1?1:0,maxC=4-cfg.h;cfg.c=cl(cfg.c,minC,maxC);
+  $('#segH').innerHTML=seg('h',[[1,'1人'],[2,'2人'],[3,'3人'],[4,'4人']]);
+  $('#segC').innerHTML=maxC?seg('c',Array.from({length:maxC-minC+1},(_,i)=>[minC+i,minC+i?`${minC+i}人`:'なし'])):'<p class="sub">4人で あそぶので、CPUは なしです。</p>';
+  $('#lvF').hidden=!cfg.c;
+  $('#segL').innerHTML=seg('lv',[[0,'やさしい'],[1,'ふつう'],[2,'つよい']]);
+  let h='';
+  for(let i=0;i<cfg.h;i++)h+=`<label class="nm">${pawnRaw(COLORS[i],i+1)}<input maxlength="8" data-n="${i}" value="${esc(cfg.names[i]||'')}" placeholder="プレイヤー${i+1}" aria-label="プレイヤー${i+1}の なまえ"></label>`;
+  for(let i=0;i<cfg.c;i++)h+=`<div class="nm cpu">${pawnRaw(COLORS[cfg.h+i],'C')}<span>${CPU_NAMES[i]}</span></div>`;
+  $('#names').innerHTML=h;
+  store.set(CK,cfg);
 }
-async function land(depth = 0) {
-  if (depth > 4) return; // シートの効果どうしが行ったり来たりしても止まるように
-  const c = CELLS[game.pos];
-  const type = c['種類'];
-  if (type === 'ゴール') return goal();
-  if (type === '観光' || type === '穴場') {
-    const z = zukan();
-    const isNew = !z.has(c['番号']);
-    z.add(c['番号']); store.set('sugoroku_zukan', [...z]);
-    if (isNew) confetti();
-    await spotDialog(c, isNew);
-  } else if (type === 'クイズ') {
-    const ok = await quizDialog();
-    ok ? game.quizOk++ : game.quizNg++;
+$('#setup').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(!b)return;cfg[b.dataset.seg]=+b.dataset.v;renderSetup()});
+$('#setup').addEventListener('input',e=>{const n=e.target.dataset.n;if(n!=null){cfg.names[n]=e.target.value;store.set(CK,cfg)}});
+$('#btnStart').addEventListener('click',()=>{const names=cfg.names.slice(0,cfg.h).map((n,i)=>(n||'').trim()||`プレイヤー${i+1}`);newGame({names,cpus:cfg.c,level:cfg.lv})});
+
+/* ====== ゲーム ====== */
+let G=null, overview=false;
+const vp=$('#vp'), world=$('#world');
+$('#boardHost').innerHTML=boardSVG();
+$('#tBoard').innerHTML=boardSVG('xMidYMid slice');
+function mkP(i,name,cpu){return{i,name,cpu,color:COLORS[i],pos:0,cards:[],correct:0,wrong:0,mg:0,skip:0,dice:1,hints:3,seen:[]}}
+function newGame(c){
+  RUN++;flushWaiters();closeModal();
+  const players=c.names.map((n,i)=>mkP(i,n,false));
+  for(let i=0;i<c.cpus;i++)players.push(mkP(players.length,CPU_NAMES[i],true));
+  G={v:1,cfg:c,players,turn:0,round:1,usedQ:[],level:c.level,over:false,lastMg:null};
+  save();startPlay(true);
+}
+function resume(){const g=store.get(SAVE,null);if(!validSave(g))return refreshTitle();RUN++;G=g;startPlay(false)}
+function save(){if(G&&!G.over)store.set(SAVE,G)}
+function startPlay(fresh){go('game');overview=false;setViewBtn();buildPieces();renderHUD();requestAnimationFrame(()=>{follow(cur(),false);runGame(fresh)})}
+const cur=()=>G.players[G.turn];
+async function runGame(fresh){try{await gameLoop(fresh)}catch(e){if(e!==ABORT)console.error(e)}}
+async function gameLoop(fresh){
+  if(fresh)await banner('府中駅から しゅっぱつ！',TT.S.color);
+  while(!G.over){
+    const p=cur();
+    renderHUD();placePieces();follow(p);status(`${p.name} の ばん`);
+    await banner(`${p.name} の ばん！`,p.color);
+    if(p.skip>0){p.skip--;renderHUD();status(`${p.name}は おやすみ…`);await banner(`${p.name}は おやすみ…`,TT.H.color)}
+    else await takeTurn(p);
+    if(G.over)return;
+    G.turn=(G.turn+1)%G.players.length;if(G.turn===0)G.round++;
     save();
-    if (ok) { await moveBy(1); return land(depth + 1); }
-  } else if (c['効果']) {
-    const m = String(c['効果']).match(/^(すすむ|もどる)\s*[:：]\s*(\d+)/);
-    await openDialog(h('div', { class: 'spotcard' }, h('div', { class: 'big' }, c['絵文字'] || '・'), h('h2', {}, text(c['名前'])), h('p', {}, text(c['説明']))));
-    if (m) { await moveBy(m[1] === 'すすむ' ? Number(m[2]) : -Number(m[2])); return land(depth + 1); }
   }
 }
-async function goal() {
-  game.done = true; save();
-  confetti();
-  const got = zukan();
-  await openDialog(h('div', { class: 'spotcard' },
-    h('div', { class: 'big pop' }, '🏁'),
-    h('h2', {}, 'ゴール！'),
-    h('p', {}, text(CELLS[CELLS.length - 1]['説明'])),
-    h('p', {}, `${game.turns}回でゴール ／ クイズ正解 ${game.quizOk} ／ カード ${got.size}/${spots().length}`),
-    h('p', {}, h('a', { class: 'btn', href: '../survey/?app=sugoroku' }, '📝 アンケートに答える'))));
-  board();
+async function takeTurn(p){
+  let rolls=1,extra=0;
+  while(rolls>0&&!G.over){
+    rolls--;
+    const n=await rollDice(p);
+    await moveBy(p,n);
+    if(G.over)return;
+    const again=await landOn(p);
+    renderHUD();
+    if(G.over)return;
+    if(again&&extra<2){extra++;rolls++;follow(p);await banner('もう1回 サイコロ！',p.color)}
+  }
 }
-async function roll() {
-  if (busy) return;
-  if (game.done) { game = newGame(); save(); return board(); }
-  busy = true; $('#roll').disabled = true;
-  const dice = $('#dice');
-  dice.classList.add('roll');
-  for (let k = 0; k < 8; k++) { dice.textContent = FACES[Math.floor(Math.random() * 6)]; await wait(90); }
-  const n = 1 + Math.floor(Math.random() * 6);
-  dice.textContent = FACES[n - 1];
-  dice.classList.remove('roll');
-  toast(`${n} が出た！`, 1200);
-  game.turns++;
-  await moveBy(n);
-  await land();
-  busy = false;
-  board();
+const PIPS={1:[[50,50]],2:[[29,29],[71,71]],3:[[27,27],[50,50],[73,73]],4:[[29,29],[71,29],[29,71],[71,71]],5:[[27,27],[73,27],[50,50],[27,73],[73,73]],6:[[29,25],[71,25],[29,50],[71,50],[29,75],[71,75]]};
+const die=(n,mini)=>`<svg viewBox="0 0 100 100" class="die"><rect x="4" y="4" width="92" height="92" rx="20" fill="${mini?'#ffe2ec':'#fff'}" stroke="#1d2a24" stroke-width="5"/>${PIPS[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${n===1?14:9.5}" fill="${n===1?'#e2421f':'#1d2a24'}"/>`).join('')}</svg>`;
+async function rollDice(p){
+  const kind=p.dice;p.dice=1;renderHUD();
+  const mini=kind==='mini',cnt=mini?1:(+kind||1),max=mini?3:6;
+  const dl=$('#diceLayer');
+  dl.style.setProperty('--c',p.color);
+  dl.innerHTML=`<span class="dl-cap">${mini?'ミニサイコロ（1〜3）':cnt>1?`サイコロ ${cnt}こ！`:''}</span><span class="dl-dice"></span><span class="dl-msg">${p.cpu?esc(p.name)+' が ふっています':'タップで ストップ！'}</span>`;
+  dl.classList.add('on');
+  const box=dl.querySelector('.dl-dice');let vals=[];
+  const draw=()=>{vals=Array.from({length:cnt},()=>ri(1,max));box.innerHTML=vals.map(v=>die(v,mini)).join('')};
+  draw();const iv=setInterval(()=>{draw();SFX.tick()},85);
+  try{if(p.cpu){status(`${p.name} が サイコロを ふっています`);await sleep(rnd(800,1200))}else{status('サイコロを タップで ストップ！');await waitFor('#diceLayer',dl)}}
+  finally{clearInterval(iv)}
+  draw();box.classList.add('stop');SFX.pop();
+  const sum=vals.reduce((a,b)=>a+b,0);
+  dl.querySelector('.dl-msg').textContent=`${sum}マス すすむ！`;
+  status(`${sum}マス すすむ！`);
+  await sleep(850);
+  dl.classList.remove('on');
+  return sum;
+}
+async function moveBy(p,n){
+  const d=Math.sign(n);
+  for(let i=0;i<Math.abs(n);i++){
+    if(d<0&&p.pos<=0)break;
+    p.pos+=d;placePieces();hop(p);follow(p);SFX.step();
+    await sleep(250);
+    if(p.pos>=GOAL){goal(p);return}
+  }
+  renderHUD();
+}
+async function landOn(p){
+  const t=TILES[p.pos%N];
+  if(t.spot)return spotSquare(p,t.spot);
+  if(t.type==='Q')return quizSquare(p);
+  if(t.type==='M'){await minigame();return false}
+  if(t.type==='H')return happening(p);
+  if(t.type==='C')return roulette(p,'bonus');
+  if(t.type==='P')return roulette(p,'pen');
+  return false;
+}
+const spotCard=s=>`<div class="sc" style="--tc:${KIND[s.kind].color}"><div class="sc-art"><svg><use href="#${s.icon}"/></svg><div><h3>${s.name}</h3><p class="sc-y">${s.yomi}</p><span class="sc-a">${s.area}</span></div></div><p class="sc-t">${s.text}</p></div>`;
+async function spotSquare(p,id){
+  const s=SPOT[id];
+  let idx=s.quiz.map((_,i)=>i).filter(i=>!p.seen.includes(id+':'+i));
+  if(!idx.length)idx=s.quiz.map((_,i)=>i);
+  const qi=pick(idx);p.seen.push(id+':'+qi);
+  const has=p.cards.includes(id), col=KIND[s.kind].color;
+  const intro=head(KIND[s.kind].name,col,'i-star')+spotCard(s)+`<p class="q-lead" style="--tc:${col}">${has?'このカードは もう もっているよ。正解すれば ボーナス！':'クイズに 正解して カードを ゲットしよう！'}</p>`;
+  const ok=await askQuiz(p,s.quiz[qi],intro,s);
+  return roulette(p,ok?'bonus':'pen');
+}
+async function quizSquare(p){
+  let pool=TRIVIA.filter(t=>!G.usedQ.includes(t.id));if(!pool.length){G.usedQ=[];pool=TRIVIA}
+  const q=pick(pool);G.usedQ.push(q.id);
+  const ok=await askQuiz(p,q,head('府中クイズ',TT.Q.color,'i-q'),null);
+  return roulette(p,ok?'bonus':'pen');
+}
+async function askQuiz(p,q,intro,s){
+  const ord=shuffle([0,1,2]);
+  const root=modal(`${intro}<div class="qbox"><p class="qq">${q.q}</p><div class="chs">${ord.map(i=>`<button class="ch" data-i="${i}">${q.a[i]}</button>`).join('')}</div>${!p.cpu&&p.hints>0?`<button class="hintb" data-hint><svg><use href="#i-hint"/></svg>ヒントを つかう（のこり ${p.hints}まい）</button>`:''}${p.cpu?`<p class="think">${esc(p.name)} が かんがえ中…</p>`:''}<div class="qres"></div></div>`,'quiz');
+  let pi;
+  if(p.cpu){
+    status(`${p.name} が かんがえ中…`);
+    root.querySelectorAll('.ch').forEach(b=>b.disabled=true);
+    await sleep(rnd(1300,1900));
+    pi=Math.random()<CPU_ACC[G.level]?0:pick([1,2]);
+    root.querySelector(`[data-i="${pi}"]`).classList.add('cpu');
+    await sleep(500);
+  }else{
+    status('こたえを えらんでね');
+    for(;;){
+      const b=await waitFor('[data-i],[data-hint]');
+      if(b.hasAttribute('data-hint')){p.hints--;const wr=[...root.querySelectorAll('.ch')].find(x=>x.dataset.i!=='0'&&!x.disabled);if(wr){wr.disabled=true;wr.classList.add('gone')}b.remove();renderHUD();SFX.pop();continue}
+      pi=+b.dataset.i;break;
+    }
+  }
+  const ok=pi===0;
+  root.querySelectorAll('.ch').forEach(b=>{b.disabled=true;const i=+b.dataset.i;if(i===0)b.classList.add('right');else if(i===pi)b.classList.add('wrong')});
+  root.querySelector('.think')?.remove();root.querySelector('[data-hint]')?.remove();
+  if(ok){p.correct++;SFX.ok()}else{p.wrong++;SFX.ng()}
+  let got='';
+  if(ok&&s&&!p.cards.includes(s.id)){p.cards.push(s.id);if(!p.cpu)addZ(s.id);got=`<div class="get"><svg><use href="#i-card"/></svg><span>「${s.name}」カードを ゲット！</span></div>`;setTimeout(SFX.card,380)}
+  const res=root.querySelector('.qres');
+  res.innerHTML=`<p class="vd ${ok?'ok':'ng'}">${ok?'せいかい！':'ざんねん…'}</p>${ok?'':`<p class="ans">こたえは「${q.a[0]}」</p>`}<p class="ex">${q.ex}</p>${got}<button class="b b-y" data-next>${ok?'ボーナスルーレットへ！':'罰ゲームルーレットへ…'}</button>`;
+  setTimeout(()=>res.scrollIntoView({block:'nearest',behavior:'smooth'}),60);
+  renderHUD();
+  status(ok?'せいかい！':'ざんねん…');
+  if(p.cpu)await waitOrTime('[data-next]',4200);else await waitFor('[data-next]');
+  return ok;
+}
+async function roulette(p,kind){
+  const bon=kind==='bonus',list=bon?BONUS:PEN,res=wpick(list),ti=list.indexOf(res),n=list.length;
+  const root=modal(`${head(bon?'ボーナスルーレット！':'罰ゲームルーレット…',bon?TT.C.color:'#6b3fa0',bon?'i-star':'i-pinch')}<div class="box"><p class="who" style="--c:${p.color}">${esc(p.name)} の ${bon?'ボーナス':'罰ゲーム'}</p><ol class="rl">${list.map(x=>`<li>${x.t}</li>`).join('')}</ol>${p.cpu?'':'<button class="b b-y" data-stop>ストップ！</button>'}<div class="rlres"></div></div>`,'roul');
+  status(p.cpu?'ルーレット 回転中…':'ストップを タップ！');
+  const rows=[...root.querySelectorAll('.rl li')],setOn=k=>rows.forEach((r,j)=>r.classList.toggle('on',j===k));
+  let c=0,stop=false;
+  (p.cpu?sleep(rnd(900,1400)):waitFor('[data-stop]')).then(()=>stop=true,()=>{});
+  while(!stop){setOn(c);SFX.tick();await sleep(70);if(!stop)c=(c+1)%n}
+  root.querySelector('[data-stop]')?.remove();
+  const steps=n+((ti-c+n)%n);let d=70;
+  for(let k=0;k<steps;k++){c=(c+1)%n;setOn(c);SFX.tick();await sleep(d);d+=10+k*2.5}
+  rows[ti].classList.add('hit');
+  bon?SFX.ok():SFX.ng();
+  const r=root.querySelector('.rlres');
+  if(res.real){const task=pick(BATSU);r.innerHTML=`<p class="real">リアル罰ゲーム！</p><p class="task">${esc(p.name)}は…<br>${task}</p>${p.cpu?`<p class="sub">${esc(p.name)}は ロボットだけど がんばった…！</p>`:''}`}
+  else r.innerHTML=`<p class="out">${res.t}</p>`;
+  r.insertAdjacentHTML('beforeend',`<button class="b b-y" data-ok>${res.real&&!p.cpu?'やった！':'OK'}</button>`);
+  if(p.cpu)await waitOrTime('[data-ok]',2600);else await waitFor('[data-ok]');
+  return applyEff(p,res);
+}
+async function applyEff(p,e){
+  closeModal();
+  if(e.move){follow(p);await banner(e.move>0?`${e.move}マス すすむ！`:`${-e.move}マス もどる…`,p.color);await moveBy(p,e.move);if(G.over)return false}
+  if(e.skip)p.skip+=e.skip;
+  if(e.dice)p.dice=e.dice;
+  if(e.hint)p.hints+=e.hint;
+  if(e.swap){const q=pick(G.players.filter(x=>x!==p));[p.pos,q.pos]=[q.pos,p.pos];placePieces();SFX.pop();follow(p);await banner(`${p.name} と ${q.name} が いれかわった！`,p.color)}
+  if(e.others){G.players.forEach(q=>{if(q!==p)q.pos=Math.max(0,q.pos+e.others)});placePieces();SFX.ng();await sleep(600)}
+  renderHUD();
+  return !!e.extra;
+}
+async function happening(p){
+  const e=pick(EVENTS);
+  modal(`${head('ハプニング！',TT.H.color,'i-bolt')}<div class="box"><span class="big-ic" style="--tc:${TT.H.color}"><svg><use href="#${e.icon}"/></svg></span><h3>${e.t}</h3><p>${e.d}</p><button class="b b-y" data-ok>OK</button></div>`,'ev');
+  SFX.pop();status('ハプニング！');
+  if(p.cpu)await waitOrTime('[data-ok]',2600);else await waitFor('[data-ok]');
+  return applyEff(p,e);
 }
 
-KOBO.ready(async () => {
-  KOBO.bindFuriganaToggle($('#furigana'), render);
-  $('#roll').addEventListener('click', roll);
-  try {
-    DATA = await KOBO.loadContent('sugoroku');
-    CELLS = DATA.cells.slice().sort((a, b) => Number(a['番号']) - Number(b['番号']));
-    if (game.pos >= CELLS.length) game = newGame();
-    const credits = [...new Set(CELLS.map(c => c['クレジット']).filter(Boolean))];
-    $('#credits').textContent = 'クレジット：' + (credits.join('／') || 'なし');
-    KOBO.track('sugoroku');
-    render();
-  } catch (e) {
-    $('#view').replaceChildren(h('p', { class: 'msg err' }, '読み込めませんでした：' + e.message));
+/* ====== ミニゲーム ====== */
+async function countdown(el){for(const s of['3','2','1']){el.textContent=s;SFX.tick();await sleep(600)}el.textContent='スタート！';SFX.pop();await sleep(350);el.textContent=''}
+const DRUM='<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#8b4a2b"/><circle cx="100" cy="100" r="82" fill="#f6e7c8" stroke="#5c2f1a" stroke-width="6"/><circle cx="100" cy="100" r="34" fill="#e2421f"/><circle cx="100" cy="100" r="14" fill="#f6e7c8"/>'+Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2;return `<circle cx="${(100+89*Math.cos(a)).toFixed(1)}" cy="${(100+89*Math.sin(a)).toFixed(1)}" r="3.5" fill="#ffd23f"/>`}).join('')+'</svg>';
+const MG=[
+{id:'taiko',name:'くらやみ祭 たいこ連打',icon:'i-drum',how:'5秒の あいだに、太鼓を できるだけ たくさん たたこう！',better:'high',fmt:v=>`${v}回`,cpu:[[22,30],[29,37],[36,45]],int:true,
+ async play(st){
+  st.innerHTML=`<div class="mg-hud"><span>のこり <b class="t">5.0</b>びょう</span><span><b class="sc2">0</b>回</span></div><button class="drum" disabled aria-label="たいこ">${DRUM}</button><p class="cd"></p>`;
+  const cd=st.querySelector('.cd'),dr=st.querySelector('.drum'),t=st.querySelector('.t'),sc=st.querySelector('.sc2');
+  await countdown(cd);
+  let c=0,on=true;dr.disabled=false;
+  const h=e=>{e.preventDefault();if(!on)return;c++;sc.textContent=c;dr.classList.remove('hit');void dr.offsetWidth;dr.classList.add('hit');SFX.drum()};
+  dr.addEventListener('pointerdown',h);
+  const t0=performance.now();
+  try{for(;;){const el=(performance.now()-t0)/1000;if(el>=5)break;t.textContent=(5-el).toFixed(1);await sleep(50)}}
+  finally{on=false;dr.removeEventListener('pointerdown',h)}
+  t.textContent='0.0';cd.textContent='おしまい！';await sleep(800);
+  return c;
+ }},
+{id:'dash',name:'競馬場 スタートダッシュ',icon:'i-horse',how:'画面が みどりになって「GO!」が出たら、すぐに タップ！ 早すぎると フライング！',better:'low',fmt:v=>v>=2?'時間切れ':v>=1?'フライング':`${v.toFixed(3)}びょう`,cpu:[[.36,.52],[.28,.38],[.21,.3]],
+ async play(st){
+  st.innerHTML=`<div class="dash wait"><svg><use href="#i-horse"/></svg><p class="dash-t">じゅんび…</p><p>「GO!」で タップ！</p></div>`;
+  const box=st.querySelector('.dash'),tt=st.querySelector('.dash-t');
+  let state='wait',res=2,t0=0;
+  const h=e=>{e.preventDefault();if(state==='wait'){state='done';res=1}else if(state==='go'){state='done';res=(performance.now()-t0)/1000}};
+  box.addEventListener('pointerdown',h);
+  try{
+    const wt=rnd(1300,3600),s0=performance.now();
+    while(state==='wait'&&performance.now()-s0<wt)await sleep(15);
+    if(state==='wait'){state='go';t0=performance.now();box.className='dash go';tt.textContent='GO!';SFX.pop();
+      while(state==='go'&&performance.now()-t0<2000)await sleep(10);
+      if(state==='go'){state='done';res=2}}
+  }finally{box.removeEventListener('pointerdown',h)}
+  box.className='dash done';tt.textContent=res>=2?'時間切れ…':res>=1?'フライング！':`${res.toFixed(3)}びょう`;
+  await sleep(1100);
+  return res;
+ }},
+{id:'fish',name:'多摩川 さかなつかみ',icon:'i-fish',how:'10秒の あいだに、出てきた 魚を タップ！ 金の魚は 3点！',better:'high',fmt:v=>`${v}点`,cpu:[[6,9],[9,13],[12,16]],int:true,
+ async play(st){
+  st.innerHTML=`<div class="mg-hud"><span>のこり <b class="t">10.0</b>びょう</span><span><b class="sc2">0</b>点</span></div><div class="pond">${Array.from({length:9},()=>'<button class="hole" aria-label="あな"><svg><use href="#i-fish"/></svg></button>').join('')}</div><p class="cd"></p>`;
+  const cd=st.querySelector('.cd'),t=st.querySelector('.t'),scE=st.querySelector('.sc2'),pond=st.querySelector('.pond'),holes=[...st.querySelectorAll('.hole')];
+  await countdown(cd);
+  let sc=0,on=true;const live=new Map();
+  const h=e=>{const b=e.target.closest('.hole');if(!b||!on)return;e.preventDefault();const f=live.get(b);if(!f)return;live.delete(b);sc+=f.gold?3:1;scE.textContent=sc;b.classList.remove('fish','gold');b.classList.add('splash');setTimeout(()=>b.classList.remove('splash'),220);SFX.pop()};
+  pond.addEventListener('pointerdown',h);
+  const t0=performance.now();let next=0;
+  try{for(;;){const now=performance.now(),el=now-t0;if(el>=10000)break;t.textContent=((10000-el)/1000).toFixed(1);
+    for(const[b,f]of live)if(now>f.until){live.delete(b);b.classList.remove('fish','gold')}
+    if(el>=next){next=el+rnd(360,600);const free=holes.filter(b=>!live.has(b));if(free.length){const b=pick(free),gold=Math.random()<.1;live.set(b,{gold,until:now+rnd(800,1100)});b.classList.add('fish');b.classList.toggle('gold',gold)}}
+    await sleep(30)}}
+  finally{on=false;pond.removeEventListener('pointerdown',h)}
+  holes.forEach(b=>b.classList.remove('fish','gold'));t.textContent='0.0';cd.textContent='おしまい！';await sleep(800);
+  return sc;
+ }},
+{id:'stop',name:'ぴったり 5びょう ストップ',icon:'i-clock',how:'とちゅうで 数字が かくれるよ。心の中で 数えて、ちょうど 5.00びょうで ストップ！',better:'low',fmt:v=>`ずれ ${v.toFixed(2)}びょう`,cpu:[[.25,.9],[.08,.35],[.01,.15]],
+ async play(st){
+  st.innerHTML=`<div class="watch"><svg><use href="#i-clock"/></svg><p class="w-num">0.00</p><p class="w-sub">ちょうど 5.00びょうで ストップ！</p></div><button class="b b-y w-btn" disabled>ストップ！</button><p class="cd"></p>`;
+  const cd=st.querySelector('.cd'),num=st.querySelector('.w-num'),sub=st.querySelector('.w-sub'),btn=st.querySelector('.w-btn');
+  await countdown(cd);
+  btn.disabled=false;let tS=null;const t0=performance.now();
+  const h=e=>{e.preventDefault();if(tS==null)tS=(performance.now()-t0)/1000};
+  btn.addEventListener('pointerdown',h);
+  try{for(;;){const el=(performance.now()-t0)/1000;if(tS!=null||el>=10)break;num.textContent=el<1.5?el.toFixed(2):'?.??';await sleep(16)}}
+  finally{btn.removeEventListener('pointerdown',h);btn.disabled=true}
+  if(tS==null)tS=10;
+  const df=Math.abs(tS-5);num.textContent=tS.toFixed(2);sub.textContent=df<.05?'ぴったり！ すごい！':`ずれ ${df.toFixed(2)}びょう`;
+  await sleep(1300);
+  return df;
+ }}
+];
+const mgCpu=(m,lv)=>{const[a,b]=m.cpu[lv];return m.int?ri(a,b):+rnd(a,b).toFixed(3)};
+async function minigame(){
+  const mg=pick(MG.filter(m=>m.id!==G.lastMg));G.lastMg=mg.id;
+  const many=G.players.length>=3, col=TT.M.color;
+  let root=modal(`${head('ミニゲーム！',col,'i-game')}<div class="box"><span class="big-ic" style="--tc:${col}"><svg><use href="#${mg.icon}"/></svg></span><h3>${mg.name}</h3><p>${mg.how}</p><p class="sub">みんなで ちょうせん！ 1位は 5マス${many?'、2位は 2マス':''} すすむ！</p><button class="b b-y" data-mg>はじめる！</button></div>`,'mg');
+  status('ミニゲーム！');SFX.card();
+  await waitFor('[data-mg]');
+  const sc=[];
+  for(const q of G.players){
+    let v;
+    if(q.cpu){
+      root=modal(`<div class="box"><p class="who" style="--c:${q.color}">${esc(q.name)}</p><span class="big-ic" style="--tc:${q.color}"><svg><use href="#${mg.icon}"/></svg></span><h3 class="think">ちょうせん中…</h3><p class="out" id="mgv">　</p></div>`,'mg');
+      await sleep(1300);v=mgCpu(mg,G.level);root.querySelector('#mgv').textContent=mg.fmt(v);root.querySelector('.think').textContent='けっか';SFX.pop();await sleep(1100);
+    }else{
+      root=modal(`<div class="box"><p class="who" style="--c:${q.color}">${esc(q.name)} の ばん！</p><h3>${mg.name}</h3><p>${mg.how}</p><button class="b b-y" data-mg>スタート！</button></div>`,'mg');
+      await waitFor('[data-mg]');
+      root=modal(`<div class="box" id="stage"></div>`,'mg');
+      v=await mg.play(root.querySelector('#stage'));
+      root=modal(`<div class="box"><p class="who" style="--c:${q.color}">${esc(q.name)}</p><p class="out">${mg.fmt(v)}</p><button class="b b-y" data-mg>つぎへ</button></div>`,'mg');
+      await waitFor('[data-mg]');
+    }
+    sc.push({q,v});
   }
-});
+  const better=(a,b)=>mg.better==='high'?a>b:a<b;
+  sc.forEach(s=>s.rank=1+sc.filter(o=>better(o.v,s.v)).length);
+  sc.sort((a,b)=>a.rank-b.rank);
+  const rew=r=>r===1?5:(r===2&&many)?2:0;
+  modal(`${head('ミニゲーム けっか',col,'i-crown')}<div class="box"><ol class="rank">${sc.map(s=>`<li style="--c:${s.q.color}"><span class="rk">${s.rank}位</span>${pawn(s.q)}<b>${esc(s.q.name)}</b><em>${rew(s.rank)?`+${rew(s.rank)}マス`:''}</em><small>${mg.fmt(s.v)}</small></li>`).join('')}</ol><button class="b b-y" data-ok>OK</button></div>`,'mg');
+  SFX.fan();
+  await waitFor('[data-ok]');
+  closeModal();
+  for(const s of sc){const r=rew(s.rank);if(s.rank===1)s.q.mg++;if(!r)continue;follow(s.q);await banner(`${s.q.name} +${r}マス！`,s.q.color);await moveBy(s.q,r);if(G.over)return}
+  renderHUD();
+}
+
+/* ====== ゴール ====== */
+function goal(p){
+  G.over=true;store.del(SAVE);
+  if(!p.cards.includes('station')){p.cards.push('station');if(!p.cpu)addZ('station')}
+  SFX.fan();placePieces();renderHUD();status(`${p.name} が ゴール！`);
+  const order=[p,...G.players.filter(q=>q!==p).sort((a,b)=>b.pos-a.pos||b.cards.length-a.cards.length)];
+  const aw=[];
+  const best=(f,label)=>{const m=Math.max(...G.players.map(f));if(m>=1)aw.push({label,who:G.players.filter(q=>f(q)===m).map(q=>q.name).join('、'),v:m})};
+  best(q=>q.correct,'クイズ王（正解数）');best(q=>q.cards.length,'カードコレクター（カード数）');best(q=>q.mg,'ミニゲーム王（1位の回数）');
+  const got=[...new Set(G.players.flatMap(q=>q.cards))].map(id=>SPOT[id]).filter(Boolean);
+  const conf=Array.from({length:36},(_,i)=>`<i class="conf" style="left:${(i*2.8)%100}%;background:${['#ffd23f','#fff','#7fd1ff','#9be37a','#ff9ec4'][i%5]};animation-duration:${(1.6+(i%7)*.25).toFixed(2)}s;animation-delay:${(-(i%9)*.2).toFixed(2)}s"></i>`).join('');
+  modal(`<div class="res-top">${conf}<svg><use href="#i-crown"/></svg><p class="res-k">ゴール！</p><h2>${esc(p.name)} の 優勝！</h2><p>ラウンド ${G.round}で 府中駅に もどってきた！</p></div>
+  <div class="res-body"><ol class="rank">${order.map((q,i)=>`<li style="--c:${q.color}"><span class="rk">${i+1}位</span>${pawn(q)}<b>${esc(q.name)}</b><em>${q===p?'ゴール':''}</em><small>${q===p?'':`あと ${Math.max(0,GOAL-q.pos)}マス ・ `}カード ${q.cards.length}まい ・ 正解 ${q.correct}もん</small></li>`).join('')}</ol>
+  ${aw.length?`<h3>とくべつ賞</h3><ul class="aw">${aw.map(a=>`<li><b>${a.label}</b><span>${esc(a.who)}（${a.v}）</span></li>`).join('')}</ul>`:''}
+  <h3>今回 あつまった スポットカード</h3><div class="chips">${got.map(s=>`<span style="--tc:${KIND[s.kind].color}">${s.name}</span>`).join('')||'<p class="sub">なし</p>'}</div>
+  <p class="sub">気になった スポットに、じっさいに 行ってみよう！</p>
+  ${SURVEY_URL?`<a class="b b-w" href="${esc(SURVEY_URL)}" target="_blank" rel="noopener">アンケートに こたえる</a>`:''}
+  <div class="res-btns"><button class="b b-y" data-act="again">もういちど あそぶ</button><button class="b b-w" data-act="zukan">スポット図鑑を 見る</button><button class="b b-w" data-act="title">タイトルへ</button></div></div>`,'result');
+}
+sheet.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;if(act==='again'&&G)return newGame(G.cfg);RUN++;closeModal();go(act==='zukan'?'zukan':'title')});
+
+/* ====== 盤面の表示 ====== */
+const cam={s:1,x:0,y:0};
+function vpSize(){const r=vp.getBoundingClientRect();return[r.width||1,r.height||1]}
+const fitS=()=>{const[w,h]=vpSize();return Math.min(w/W,h/H)};
+const playS=()=>{const[w,h]=vpSize();return Math.max(fitS(),Math.min(1.1,Math.min(w,h*1.15)/560))};
+function applyCam(anim){world.style.transition=anim?'transform .45s ease':'none';world.style.transform=`translate(${cam.x.toFixed(1)}px,${cam.y.toFixed(1)}px) scale(${cam.s.toFixed(4)})`}
+function clampCam(){const[w,h]=vpSize(),ww=W*cam.s,hh=H*cam.s,m=24;cam.x=ww<=w?(w-ww)/2:cl(cam.x,w-ww-m,m);cam.y=hh<=h?(h-hh)/2:cl(cam.y,h-hh-m,m)}
+function lookAt(x,y,anim=true){const[w,h]=vpSize();cam.s=overview?fitS():playS();cam.x=w/2-x*cam.s;cam.y=h/2-y*cam.s;clampCam();applyCam(anim)}
+function pieceXY(p){const k=p.pos%N,pt=PTS[k],same=G.players.filter(q=>q.pos%N===k),i=same.indexOf(p),o=same.length>1?[[-14,-4],[14,-4],[-14,12],[14,12]][i]:[0,0];return[pt.x+o[0],pt.y+o[1]]}
+function follow(p,anim=true){if(!G||!p)return;const[x,y]=pieceXY(p);lookAt(x,y,anim)}
+function buildPieces(){$('#pieces').innerHTML=G.players.map(p=>`<div class="piece" id="pc${p.i}" style="--c:${p.color}"><div class="hop">${pawn(p)}</div></div>`).join('');placePieces()}
+function placePieces(){if(!G)return;G.players.forEach((p,i)=>{const el=$('#pc'+p.i);if(!el)return;const[x,y]=pieceXY(p);el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;el.style.zIndex=i===G.turn?2000:Math.round(y);el.classList.toggle('cur',i===G.turn)})}
+function hop(p){const el=$('#pc'+p.i+' .hop');if(!el)return;el.classList.remove('go');void el.offsetWidth;el.classList.add('go')}
+function setViewBtn(){$('#btnView span').textContent=overview?'ちかく':'ぜんたい'}
+$('#btnView').addEventListener('click',()=>{overview=!overview;setViewBtn();if(G)follow(cur())});
+let drag=null;
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y,id:e.pointerId};try{vp.setPointerCapture(e.pointerId)}catch(_){}});
+vp.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;cam.x=drag.cx+e.clientX-drag.x;cam.y=drag.cy+e.clientY-drag.y;clampCam();applyCam(false)});
+const endDrag=()=>drag=null;vp.addEventListener('pointerup',endDrag);vp.addEventListener('pointercancel',endDrag);
+const ro=new ResizeObserver(()=>{if(G&&$('#game').classList.contains('on'))follow(cur(),false)});ro.observe(vp);
+
+function status(t){$('#statusEl').textContent=t}
+async function banner(t,c){const b=$('#banner');b.textContent=t;b.style.setProperty('--c',c||TT.S.color);b.classList.remove('on');void b.offsetWidth;b.classList.add('on');await sleep(1050);b.classList.remove('on')}
+function renderHUD(){
+  if(!G)return;
+  $('#roundEl').textContent=`ラウンド ${G.round}`;
+  $('#plist').innerHTML=G.players.map((p,i)=>{
+    const b=[];if(p.dice===2)b.push('サイコロ2こ');if(p.dice===3)b.push('サイコロ3こ');if(p.dice==='mini')b.push('ミニサイコロ');if(p.skip)b.push('やすみ');
+    return `<div class="pc${i===G.turn?' cur':''}" style="--c:${p.color}">${pawn(p)}<span class="pc-m"><b>${esc(p.name)}</b><small>あと ${Math.max(0,GOAL-p.pos)}マス</small><small>カード ${p.cards.length}${p.cpu?'':` ・ ヒント ${p.hints}`}</small>${b.length?`<span class="pc-b">${b.map(x=>`<i>${x}</i>`).join('')}</span>`:''}</span></div>`;
+  }).join('');
+}
+
+/* ====== 図鑑 ====== */
+function addZ(id){const z=new Set(store.get(ZK,[]));z.add(id);store.set(ZK,[...z])}
+function renderZukan(){
+  const got=new Set(store.get(ZK,[])),all=[STATION,...SPOTS];
+  $('#zCount').textContent=`${all.filter(s=>got.has(s.id)).length} / ${all.length} まい`;
+  $('#zGrid').innerHTML=all.map(s=>got.has(s.id)
+    ?`<button class="zc" data-z="${s.id}" style="--tc:${KIND[s.kind].color}"><span class="zc-art"><svg><use href="#${s.icon}"/></svg></span><span class="zc-k">${KIND[s.kind].name}</span><b>${s.name}</b></button>`
+    :`<div class="zc lock"><span class="zc-art"><svg><use href="#i-q"/></svg></span><span class="zc-k">？？？</span><b>まだ ゲットしていない</b></div>`).join('');
+}
+$('#zGrid').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const s=SPOT[b.dataset.z];openDlg(`${spotCard(s).replace('class="sc"','class="sc" style="margin:0;--tc:'+KIND[s.kind].color+'"')}<button class="b b-y" data-close>とじる</button>`)});
+
+/* ====== ダイアログ（メニューなど） ====== */
+const dlg=$('#dlg'),dlgIn=$('#dlgIn');
+function openDlg(h){dlgIn.innerHTML=h;dlg.classList.add('on')}
+function closeDlg(){dlg.classList.remove('on');dlgIn.innerHTML=''}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))return closeDlg();const m=e.target.closest('[data-menu]');if(!m)return;if(m.dataset.menu==='quit')quitGame();if(m.dataset.menu==='howto')openDlg(`<h2>あそびかた</h2><div class="howto" style="display:grid;gap:12px">${$('#howtoBody').innerHTML}</div><button class="b b-y" data-close>ゲームに もどる</button>`)});
+$('#btnMenu').addEventListener('click',()=>openDlg(`<h2>メニュー</h2><button class="b b-y" data-close>ゲームに もどる</button><button class="b b-w" data-menu="howto">あそびかた</button><button class="b b-w" data-menu="quit">タイトルに もどる</button><p class="sub">ターンが おわるごとに 自動で セーブされます。タイトルの「つづきから あそぶ」で 再開できます。</p>`));
+$('#btnSound').addEventListener('click',()=>{soundOn=!soundOn;store.set(SK,soundOn);setSoundIcon();if(soundOn){ac();SFX.pop()}});
+document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n)go(n.dataset.nav)});
+$('#btnResume').addEventListener('click',resume);
+
+$('#legend').innerHTML=['S','spot','ana','Q','M','H','C','P'].map(k=>`<div class="lg"><span class="st-ic" style="--tc:${TT[k].color}"><svg><use href="#${TT[k].icon}"/></svg></span><div><b>${TT[k].name}</b><p>${TT[k].d}</p></div></div>`).join('');
+setSoundIcon();refreshTitle();
+window.__sugo={get G(){return G}};
+}
 </script>
+<!-- 明星チャレンジ：体験者数を数えるためだけの読みこみ（画面は変えない） -->
+<script src="../assets/config.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>try { KOBO.track('sugoroku'); } catch (e) { }</script>
 </body>
 </html>

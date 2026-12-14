@@ -2,292 +2,1124 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>アンプラグ・チャレンジ｜明星チャレンジ</title>
-<link rel="icon" href="data:,">
+<meta name="theme-color" content="#ff7a1a">
+<title>アンプラグ</title>
+<meta name="claude:search" content="スマホを置いて過ごした時間をタイマーで記録し、ポイントを集めてクラスやチームで競うデジタルデトックスアプリ。達成するとミニゲームのチケットや府中のおすすめスポットが解放され、グラフや称号・バッジで記録を振り返れる。方眼ノートに手書きしたような学生風デザインで、スマホやiPadで使える。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
-<link rel="stylesheet" href="../assets/kobo.css">
+<link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-.team-bar { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
-.mission { display: flex; gap: 12px; align-items: flex-start; }
-.mission h3 { margin: 0 0 4px; }
-.mission .body { flex: 1; }
-.ring-wrap { position: relative; width: min(78vw, 320px); aspect-ratio: 1; margin: 10px auto 16px; }
-.ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring-wrap .bg { stroke: var(--line); }
-.ring-wrap .fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
-.ring-wrap .time { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
-.ring-wrap .time b { font-family: var(--font-head); font-size: clamp(2.6rem, 14vw, 4rem); font-weight: 400; display: block; line-height: 1; }
-.tip { background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; min-height: 4.5em; }
-.rank-row { display: grid; grid-template-columns: 2.2em 1fr auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
-.rank-row.me { background: #FFF8CC; border-radius: 10px; padding: 8px; }
-.rank-row .bar { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 4px; }
-.rank-row .bar span { display: block; height: 100%; background: var(--accent); }
-.medal { font-size: 1.5rem; text-align: center; }
-.badges { display: flex; flex-wrap: wrap; gap: 10px; }
-.badge { display: grid; justify-items: center; gap: 2px; width: 92px; text-align: center; font-size: 13px; font-weight: 700; }
-.badge .sticker { width: 64px; height: 64px; font-size: 34px; }
-.badge.off { opacity: .35; filter: grayscale(1); }
-.minutes .seg label { min-width: 64px; justify-content: center; }
+/* 昼＝方眼ノート、夜＝黒板。オレンジ（主役）・青（ボールペン）・黄色（蛍光ペン） */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#1b2823);--grid:light-dark(#e4edf7,#24362e);--ink:light-dark(#1f2747,#f1eee2);--sub:light-dark(#566080,#a9b8ad);--card:light-dark(#fff,#21312a);--soft:light-dark(#fff1e2,#2a3b33);--o:#ff7a1a;--ot:light-dark(#c9520a,#ffa160);--b:light-dark(#2b7be0,#86bcff);--y:light-dark(#ffe24a,#c9a92a);--pk:light-dark(#e8336f,#ff86ae);--f1:"Yusei Magic","Zen Maru Gothic",sans-serif;--r:18px 22px 16px 24px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/26px 26px,var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--f1);font-weight:400;line-height:1.15;margin:0}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.card{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);box-shadow:4px 5px 0 var(--ink);padding:16px;position:relative}
+.mk{background:linear-gradient(transparent 58%,var(--y) 58%);padding:0 2px}
+.tiny{font-size:13px;color:var(--sub);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2.5px solid var(--ink);border-radius:999px;background:var(--card);padding:8px 18px;font-weight:700;box-shadow:3px 3px 0 var(--ink);text-decoration:none;color:var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.p{background:var(--o);color:#1f2747}.btn.big{width:100%;font-size:22px;padding:14px;font-family:var(--f1);font-weight:400}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-app="unplug">
-<a class="skip" href="#view">本文へ移動</a>
-<div class="topbar">
-  <a class="back" href="../">← ポータル</a>
-  <span class="title">アンプラグ・チャレンジ</span>
-  <button class="toggle" id="furigana" type="button" aria-pressed="false">ふりがな</button>
-</div>
-<div class="wrap narrow">
-  <p id="demo" class="demo" hidden>お試しモード：記録はこの端末の中だけに保存されます。中身はアンプラグ班がスプレッドシートで書きかえます。</p>
-  <div class="tabs" role="tablist" aria-label="メニュー" id="tabs"></div>
-  <main id="view" aria-live="polite"></main>
+<body>
 
-  <footer class="site-foot">
-    <details>
-      <summary>このアプリのルール</summary>
-      <ul>
-        <li>ランキングはチームの合計時間だけを表示します。本名は使いません。</li>
-        <li>Webアプリなので、ほかのアプリの利用時間は読み取りません。タイマーと自分の申告で記録します。</li>
-        <li>外に出るミッションは、明るい時間に、家の人に伝えてから行こう。</li>
-        <li>困ったことがあったら、先生に直接伝えてください。</li>
-      </ul>
-    </details>
-    <div class="row">
-      <a class="btn small" href="../survey/?app=unplug">📝 アンケート</a>
-      <p class="small muted" id="ver"></p>
+<style>
+#top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));background:var(--bg);border-bottom:2.5px solid var(--ink)}
+.logo{font-family:var(--f1);font-size:26px;display:flex;align-items:center;gap:6px;margin-right:auto;line-height:1}
+.logo svg{width:30px;height:auto}
+.pill{border:2px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:900;background:var(--y);color:#1f2747;white-space:nowrap}
+.ib{width:44px;height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--card);display:grid;place-items:center;padding:0}
+.ib svg,.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:600px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right)) calc(116px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+@media(min-width:900px){main{max-width:1040px}}
+.view{display:grid;gap:18px}
+.grid2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.tape{position:absolute;top:-13px;left:18px;background:color-mix(in srgb,var(--y) 85%,transparent);padding:1px 14px;font-weight:900;font-size:14px;transform:rotate(-3deg);color:#1f2747;border-left:2px dashed rgb(0 0 0/.15);border-right:2px dashed rgb(0 0 0/.15)}
+.card.tp{padding-top:26px}
+.h2{font-size:23px;margin-bottom:12px}
+</style>
+<header id="top">
+  <div class="logo"><span id="logoMasc"></span>アンプラグ</div>
+  <span class="pill" id="ptPill">0 pt</span>
+  <button class="ib" id="openSet" aria-label="設定"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></button>
+</header>
+
+<main>
+<!-- ホーム -->
+<style>
+.hero{display:grid;gap:8px;background:var(--soft)}
+.hrow{display:flex;gap:12px;align-items:center}
+.hero h1{font-size:clamp(30px,8.4vw,48px);margin:2px 0}
+.masc{width:clamp(96px,28vw,140px);flex:none}
+.masc svg{width:100%;height:auto;display:block}
+.hi{font-weight:700}
+.lv{height:14px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card);margin-top:8px}
+.lv i{display:block;height:100%;background:var(--o);width:0;transition:width .6s}
+.ttl{font-weight:900}
+.ttl b{font-family:var(--f1);font-weight:400;font-size:20px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.num{text-align:center;padding:10px 6px 8px}
+.num b{display:block;font-family:var(--f1);font-weight:400;font-size:clamp(26px,7vw,34px);line-height:1.15}
+.num span{font-size:13px;color:var(--sub);font-weight:700}
+.rk{display:grid;grid-template-columns:26px minmax(64px,92px) minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 6px;font-size:14px;font-weight:700;border-radius:10px}
+.rk .bar{height:20px;border-radius:6px;border:2px solid var(--ink);background:var(--card);overflow:hidden}
+.rk .bar i{display:block;height:100%}
+.rk.me{background:var(--soft);outline:2.5px dashed var(--o)}
+.rk .n{font-family:var(--f1);font-size:18px;font-weight:400;text-align:center}
+.rk .v{text-align:end;white-space:nowrap}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:0 14px;font-weight:700;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rowh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rowh .h2{margin:0}
+.myteam{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-weight:700}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);vertical-align:-2px;flex:none}
+.credit{text-align:center;font-size:13px;color:var(--sub)}
+.demo{background:var(--y);color:#1f2747;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;text-align:center}
+</style>
+<section id="v-home" class="view" hidden>
+  <p class="demo" id="demoNote" hidden>お試しデータを表示中です（設定から消せます）</p>
+  <div class="card hero">
+    <div class="hrow"><div class="masc" id="homeMasc"></div>
+      <div><p class="hi" id="hello">こんにちは！</p><p class="ttl">称号<br><b class="mk" id="ttlNow">スマホの住人</b></p></div></div>
+    <h1>スマホを置いて、<br><span class="mk">府中で遊ぼう。</span></h1>
+    <div class="lv"><i id="lvFill"></i></div>
+    <p class="tiny" id="lvNext">次の称号まであと 30pt</p>
+  </div>
+  <div class="nums">
+    <div class="card num"><b id="nToday">0</b><span>今日の分数</span></div>
+    <div class="card num"><b id="nStreak">0</b><span>連続日数</span></div>
+    <div class="card num"><b id="nTix">0</b><span>ゲーム券</span></div>
+  </div>
+  <button class="btn p big" data-go="timer">タイマーをはじめる</button>
+  <div class="grid2">
+    <div class="card tp">
+      <span class="tape">チーム対抗</span>
+      <div class="rowh"><h2 class="h2" id="rankTitle">チームランキング</h2>
+        <div class="seg" role="group" aria-label="表示"><button data-tm="sum" aria-pressed="true">合計</button><button data-tm="avg" aria-pressed="false">1人あたり</button></div></div>
+      <div class="myteam" id="myTeam"></div>
+      <div id="rank"></div>
+      <p class="tiny" id="syncNote"></p>
     </div>
-  </footer>
+    <div class="card tp">
+      <span class="tape">次のおすすめスポット</span>
+      <div id="nextSpot"></div>
+    </div>
+  </div>
+  <p class="credit">このアプリは明星高校「アンプラグ」の高校生がつくりました</p>
+</section>
+
+<!-- タイマー -->
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--ink);border-radius:999px;background:var(--card);padding:4px 14px;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:0;border:1.5px solid var(--ink)}
+.h3{font-size:20px;margin-bottom:10px}
+input[type=range]{width:100%;accent-color:var(--o);height:44px;margin:6px 0 0}
+.minv{font-weight:700}.minv b{font-family:var(--f1);font-weight:400;font-size:28px;color:var(--ot)}
+.prev{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--y);color:#1f2747}
+.prev b{font-family:var(--f1);font-weight:400;font-size:46px;line-height:1}
+.how{display:grid;gap:8px;counter-reset:s}
+.how p{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:start;font-size:15px}
+.how p::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:14px}
+</style>
+<section id="v-timer" class="view" hidden>
+  <h1 style="font-size:32px">アンプラグ・タイマー</h1>
+  <div class="card"><h3 class="h3">1. なにをする？</h3><div class="chips" id="acts"></div></div>
+  <div class="card"><h3 class="h3">2. 何分スマホを置く？</h3><div class="chips" id="mins"></div>
+    <input type="range" id="minR" min="10" max="180" step="5" value="30" aria-label="分数">
+    <p class="minv">えらんだ時間 <b id="minV">30</b> 分</p></div>
+  <div class="card prev"><div><p style="font-weight:900">達成したら</p><p class="tiny" style="color:#1f2747">のぞき見ゼロなら最大。ゲーム券も1枚もらえる</p></div><p><b>+<span id="prevPt">45</span></b>pt</p></div>
+  <button class="btn p big" id="go">スタート！</button>
+  <div class="card how">
+    <p>スタートを押したら、スマホを伏せて置こう（画面を消してOK）。</p>
+    <p>時間がたったら画面を開く。達成ならポイントGET！</p>
+    <p>途中で画面を開くと「のぞき見」1回。ノータッチだとボーナス。</p>
+  </div>
+</section>
+
+<!-- ミニゲーム -->
+<style>
+.tix{display:flex;align-items:center;gap:14px}
+.ticket{width:96px;height:58px;flex:none;border:2.5px solid var(--ink);border-radius:10px;background:var(--o);display:grid;place-items:center;font-family:var(--f1);font-size:30px;color:#1f2747;position:relative;transform:rotate(-4deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--card);border:2.5px solid var(--ink);transform:translateY(-50%)}
+.ticket::before{left:-9px}.ticket::after{right:-9px}
+.gcard h3{font-size:24px}
+.gpic{height:86px;border:2px solid var(--ink);border-radius:12px;margin:10px 0;display:grid;place-items:center;background:var(--soft);overflow:hidden}
+.gbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.best{font-weight:700;font-size:14px}
+</style>
+<section id="v-game" class="view" hidden>
+  <h1 style="font-size:32px">ミニゲーム</h1>
+  <div class="card tix"><div class="ticket" id="tixBig">0</div><div><p style="font-weight:900">ゲーム券 <span id="tixN">0</span> 枚</p><p class="tiny">タイマーを1回達成するたびに1枚。1枚で1回、ポイントつきで遊べるよ。券がなくても練習は1日3回まで。</p></div></div>
+  <div class="grid2" id="glist"></div>
+</section>
+
+<!-- 府中スポット -->
+<style>
+.stamp{width:66px;height:66px;border-radius:50%;border:3px solid currentColor;display:grid;place-items:center;font-family:var(--f1);font-size:31px;transform:rotate(-8deg);flex:none;background:color-mix(in srgb,currentColor 12%,transparent);line-height:1}
+.spot{display:flex;gap:14px;align-items:flex-start}
+.spot h3{font-size:21px;margin-bottom:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--ink);border-radius:99px;padding:0 8px;margin:0 4px 4px 0}
+.mission{background:var(--soft);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:14px;font-weight:700}
+.spot.off{opacity:.6}.spot.off .stamp{color:var(--sub)!important;border-style:dashed}
+.done{color:var(--ot);font-weight:900}
+.prog{display:flex;gap:10px;flex-wrap:wrap;font-weight:700}
+.prog b{font-family:var(--f1);font-weight:400;font-size:26px;color:var(--ot)}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px}
+.sbtns .btn{min-height:44px;padding:6px 14px;font-size:14px}
+</style>
+<section id="v-fuchu" class="view" hidden>
+  <div class="card hero">
+    <h1 style="font-size:clamp(28px,7.5vw,40px)">スマホを置いて、<br><span class="mk">府中へ出かけよう。</span></h1>
+    <p>アンプラグした時間がたまると、新しいスポットが解放されるよ。実際に行ったら「行ってみた！」でポイントGET。</p>
+    <div class="prog"><span>解放 <b id="spOpen">1</b> / <span id="spAll">10</span></span><span>行った <b id="spGo">0</b></span><span id="spNext"></span></div>
+  </div>
+  <div class="grid2" id="spotList"></div>
+  <p class="tiny">出かけるときは家の人に伝えよう。開いている時間や料金は、行く前に公式サイトで確かめてね。</p>
+</section>
+
+<!-- きろく -->
+<style>
+.nums4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.nums4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.plot{position:relative;height:170px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;border-bottom:2.5px solid var(--ink)}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;font-weight:700}
+.col i{display:block;width:72%;max-width:40px;background:var(--b);border:2px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0}
+.col i.hit{background:var(--o)}
+.goal{position:absolute;left:0;right:0;border-top:2.5px dashed var(--pk);pointer-events:none}
+.goal span{position:absolute;right:0;top:-21px;font-size:12px;color:var(--pk);font-weight:900}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;font-weight:700;margin-top:4px}
+.lc{width:100%;display:block;color:var(--ink);overflow:visible}
+.lc text{font:700 11px "Zen Maru Gothic",sans-serif;fill:var(--sub)}
+.st{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+select{border:2px solid var(--ink);border-radius:10px;background:var(--card);min-height:44px;padding:0 8px;font-size:16px}
+.ab{display:grid;grid-template-columns:minmax(80px,110px) minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;font-weight:700;padding:3px 0}
+.ab .bar{height:18px;border:2px solid var(--ink);border-radius:6px;background:var(--card);overflow:hidden}
+.ab .bar i{display:block;height:100%}
+.ladder{display:grid;gap:6px}
+.ladder p{display:flex;justify-content:space-between;gap:8px;padding:4px 10px;border-radius:10px;font-weight:700;font-size:15px}
+.ladder p.now{background:var(--y);color:#1f2747}
+.ladder p.past{color:var(--sub)}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.bd{text-align:center;font-size:12px;font-weight:700;line-height:1.35}
+.bd .stamp{margin:0 auto 6px;width:60px;height:60px;font-size:26px;color:var(--ot)}
+.bd.off .stamp{color:var(--sub);border-style:dashed;background:none}
+.bd.off{color:var(--sub)}
+.hist{display:grid;gap:4px;font-size:14px}
+.hist p{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:5px 0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.ng{color:var(--pk);font-weight:900}.ok{color:var(--ot);font-weight:900}
+.empty{padding:14px;text-align:center;color:var(--sub);font-weight:700;border:2px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px}
+</style>
+<section id="v-log" class="view" hidden>
+  <h1 style="font-size:32px">きろく</h1>
+  <div class="nums4">
+    <div class="card num"><b id="sTotal">0</b><span>合計アンプラグ（分）</span></div>
+    <div class="card num"><b id="sOk">0</b><span>達成回数</span></div>
+    <div class="card num"><b id="sPerfect">0</b><span>のぞき見ゼロ</span></div>
+    <div class="card num"><b id="sEnjoy">-</b><span>楽しめた率</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2 class="h2" id="weekTitle">この7日間</h2><div class="plot" id="week"></div><div class="days" id="weekDays"></div><p class="tiny">点線は1日の目標。目標を超えた日はオレンジになるよ。</p></div>
+    <div class="card"><h2 class="h2" id="scrTitle">スクリーンタイムの変化</h2>
+      <div class="st"><select id="scrDay" aria-label="日"><option value="0">今日</option><option value="1">昨日</option></select>
+        <select id="scrH" aria-label="時間"></select><span>時間</span><select id="scrM" aria-label="分"></select><span>分</span>
+        <button class="btn" id="scrSave">記録</button></div>
+      <svg class="lc" id="scrChart"></svg>
+      <p class="tiny">iPhoneは「設定」→「スクリーンタイム」、Androidは設定の「Digital Wellbeing」で見られるよ。1日1回の記録で +<span id="scrPt">3</span>pt。</p></div>
+    <div class="card"><h2 class="h2" id="ptTitle">ポイントの伸び</h2><svg class="lc" id="ptChart"></svg><p class="tiny">最近14日間の合計ポイント</p></div>
+    <div class="card"><h2 class="h2">なにをして過ごした？</h2><div id="actBars"></div></div>
+    <div class="card"><h2 class="h2">称号</h2><div class="ladder" id="ladder"></div></div>
+    <div class="card"><h2 class="h2" id="bdTitle">バッジ</h2><div class="bdg" id="badges"></div></div>
+  </div>
+  <div class="card"><h2 class="h2">これまでのきろく</h2><div class="hist" id="hist"></div></div>
+</section>
+</main>
+
+<style>
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:2.5px solid var(--ink);padding:4px max(4px,env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}
+#tabs button{border:0;background:none;display:grid;justify-items:center;font-size:12px;font-weight:700;padding:4px 0;color:var(--sub);border-radius:12px;max-width:140px;width:100%;margin:0 auto}
+#tabs button[aria-current=page]{color:var(--ink);background:var(--soft)}
+#tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#tabs button[aria-current=page] svg{stroke:var(--o)}
+</style>
+<nav id="tabs" aria-label="メニュー">
+  <button data-go="home"><svg viewBox="0 0 24 24"><path d="M3.5 11 12 3.8l8.5 7.2V20h-5.5v-6h-6v6H3.5z"/></svg>ホーム</button>
+  <button data-go="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.8"/><path d="M12 9.5v4.2l2.8 1.8M9.5 2.5h5"/></svg>タイマー</button>
+  <button data-go="game"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.2v5M5 12.7h5"/><circle cx="15.8" cy="11.4" r=".9"/><circle cx="18" cy="14" r=".9"/></svg>ゲーム</button>
+  <button data-go="fuchu"><svg viewBox="0 0 24 24"><path d="M12 21.5s7-6.3 7-11.6a7 7 0 1 0-14 0c0 5.3 7 11.6 7 11.6z"/><circle cx="12" cy="10" r="2.6"/></svg>府中</button>
+  <button data-go="log"><svg viewBox="0 0 24 24"><path d="M5 20V11M10.5 20V5M16 20v-6.5M21.5 20h-19"/></svg>きろく</button>
+</nav>
+
+<!-- タイマー実行中 -->
+<style>
+#run{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(circle at 18% 14%,#fff8 1px,transparent 2px) 0 0/90px 110px,radial-gradient(circle at 70% 60%,#fff6 1px,transparent 2px) 0 0/130px 90px,#18203b;color:#f4f1e6;display:grid;justify-items:center;align-content:center;gap:12px;text-align:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+#run h2{font-size:30px}
+.ring{position:relative;width:min(76vw,46vh,340px);aspect-ratio:1}
+.ring>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring>svg circle{fill:none;stroke-width:16}
+.trk{stroke:#2d3962}
+#arc{stroke:#ffb15c;stroke-linecap:round;transition:stroke-dashoffset .5s linear}
+.rin{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2px}
+.rin .masc{width:38%}
+#runT{font-family:var(--f1);font-size:clamp(46px,13vw,70px);line-height:1}
+#runMsg{max-width:340px;font-weight:700}
+#runMsg.warn{background:#ff86ae;color:#1f2747;border-radius:12px;padding:8px 12px}
+.peek{font-size:14px;color:#c8cbe0}
+#run .btn{background:transparent;color:#f4f1e6;border-color:#f4f1e6;box-shadow:none}
+</style>
+<div id="run" hidden role="dialog" aria-modal="true" aria-label="アンプラグ中">
+  <p class="peek">アンプラグ中</p>
+  <h2 id="runAct">勉強</h2>
+  <div class="ring"><svg viewBox="0 0 260 260"><circle class="trk" cx="130" cy="130" r="112"/><circle id="arc" cx="130" cy="130" r="112"/></svg>
+    <div class="rin"><div class="masc" id="runMasc"></div><b id="runT">30:00</b></div></div>
+  <p id="runMsg">スマホを伏せて置こう。時間になったら画面を開いてね。</p>
+  <p class="peek">のぞき見 <b id="runPeek">0</b> 回</p>
+  <button class="btn" id="quit">あきらめる</button>
 </div>
 
-<script src="../assets/config.js"></script>
-<script src="../assets/sample-data.js"></script>
-<script src="../assets/kobo.js"></script>
+<!-- 結果・確認ダイアログ -->
+<style>
+.modal{position:fixed;inset:0;z-index:30;background:rgb(16 20 36/.6);display:grid;place-items:center;padding:16px}
+.modal>.card{width:min(100%,440px);max-height:calc(100dvh - 32px);overflow:auto;text-align:center;display:grid;gap:10px;justify-items:center}
+.modal h2{font-size:34px}
+.gotpt{font-family:var(--f1);font-size:52px;line-height:1;color:var(--ot)}
+.brk{width:100%;display:grid;gap:2px;font-size:15px;text-align:start}
+.brk p{display:flex;justify-content:space-between;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding:3px 0}
+.newx{width:100%;background:var(--y);color:#1f2747;border-radius:12px;padding:8px 12px;font-weight:700;text-align:start}
+.enj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
+.enj .btn{padding:6px 4px;font-size:14px;box-shadow:2px 2px 0 var(--ink)}
+.enj .btn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.mrow .btn{flex:1 1 120px;white-space:nowrap;padding-inline:12px}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+</style>
+<div class="modal" id="res" hidden><div class="card pop" id="resBox"></div></div>
+<div class="modal" id="dlg" hidden><div class="card">
+  <h2 id="dlgT" style="font-size:26px"></h2><p id="dlgM"></p>
+  <div class="mrow"><button class="btn" id="dlgNo">やめる</button><button class="btn p" id="dlgYes">OK</button></div>
+</div></div>
+
+<!-- ミニゲーム画面 -->
+<style>
+#play{position:fixed;inset:0;z-index:25;overflow:auto;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/26px 26px,var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+.phead{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto 12px}
+.phead h2{font-size:clamp(20px,5.6vw,26px);margin-right:auto}
+.phead .btn{flex:none;white-space:nowrap}
+#pg{max-width:560px;margin:0 auto;display:grid;gap:12px}
+.gbar{display:flex;justify-content:space-between;font-weight:900;font-size:18px}
+.gbar b{font-family:var(--f1);font-weight:400;font-size:28px;color:var(--ot)}
+.tbar{height:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card)}
+.tbar i{display:block;height:100%;background:var(--o);width:100%}
+.ngrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:1;border:2px dashed color-mix(in srgb,var(--ink) 25%,transparent);border-radius:16px;display:grid;place-items:center;padding:5px}
+.it{width:100%;height:100%;animation:pop .18s ease-out;padding:4px}
+.it.real{border-radius:50%;background:var(--o);border:3px solid var(--ink);font-family:var(--f1);font-size:clamp(15px,5vw,24px);color:#1f2747;line-height:1.1}
+.it.ntf{height:auto;border-radius:12px;background:#eef0f6;border:2px solid #98a2bb;color:#283050;font-size:clamp(11px,3.2vw,13px);font-weight:700;display:grid;grid-template-columns:20px minmax(0,1fr);gap:5px;align-items:center;text-align:left;padding:7px 6px;position:relative;line-height:1.25}
+.it.ntf s{width:20px;height:20px;border-radius:6px;display:block}
+.it.ntf u{position:absolute;top:-8px;right:-6px;background:#e8336f;color:#fff;border-radius:99px;font-size:11px;padding:0 6px;text-decoration:none}
+.it.hit{transform:scale(1.15);opacity:0;transition:.15s}
+.shake{animation:shk .3s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.jt{font-family:var(--f1);font-size:clamp(60px,20vw,96px);text-align:center;line-height:1}
+.jbtn{width:min(64vw,230px);aspect-ratio:1;border-radius:50%;margin:0 auto;font-family:var(--f1);font-size:30px;border:3px solid var(--ink);background:var(--o);color:#1f2747;box-shadow:5px 6px 0 var(--ink)}
+.jbtn.stop{background:var(--pk);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{aspect-ratio:4/5;border:2.5px solid var(--ink);border-radius:14px;background:repeating-linear-gradient(45deg,var(--b) 0 8px,color-mix(in srgb,var(--b) 75%,#fff) 8px 16px);padding:4px;display:grid;place-items:center;align-content:center;gap:6px;font-weight:700;font-size:12px;line-height:1.25;box-shadow:2px 3px 0 var(--ink)}
+.mc.up{background:var(--card);animation:pop .2s}
+.mc.got{background:var(--y);color:#1f2747}
+.mc .stamp{width:46px;height:46px;font-size:22px}
+.gres{text-align:center;display:grid;gap:10px;justify-items:center}
+</style>
+<div id="play" hidden role="dialog" aria-modal="true" aria-labelledby="pTitle">
+  <div class="phead"><h2 id="pTitle">ゲーム</h2><button class="btn" id="pClose">とじる</button></div>
+  <div id="pg"></div>
+</div>
+
+<!-- 設定 -->
+<style>
+#set{position:fixed;inset:0;z-index:22;overflow:auto;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+#set .in{max-width:600px;margin:0 auto;display:grid;gap:16px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.tbtn{border:2.5px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 10px;font-weight:700;display:flex;align-items:center;gap:8px;text-align:start}
+.tbtn[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.field{display:flex;gap:8px;flex-wrap:wrap}
+.field input{flex:1 1 180px;border:2px solid var(--ink);border-radius:12px;background:var(--card);min-height:44px;padding:0 12px;font-size:16px}
+details summary{cursor:pointer;font-weight:900;min-height:44px;display:flex;align-items:center}
+.rules{display:grid;gap:4px;font-size:15px}
+.rules p{display:flex;justify-content:space-between;gap:10px;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);padding:4px 0}
+</style>
+<div id="set" hidden role="dialog" aria-modal="true" aria-labelledby="setT"><div class="in">
+  <div class="phead" style="margin:0"><h2 id="setT">設定</h2><button class="btn" id="setClose">とじる</button></div>
+  <div class="card"><h3 class="h3">ニックネーム</h3>
+    <div class="field"><input id="nickIn" maxlength="12" placeholder="例：ことは" autocomplete="off"><button class="btn" id="nickSave">保存</button></div>
+    <p class="tiny">本名は入れないでね。ニックネームはこの端末の中だけで使います。</p></div>
+  <div class="card"><h3 class="h3">チーム</h3><div class="tgrid" id="teamSet"></div></div>
+  <div class="card" id="formsCard" hidden><h3 class="h3">アンケート</h3><div class="field" id="forms"></div><p class="tiny">はじめる前と、おわったあとに答えてね。</p></div>
+  <div class="card"><details><summary>ルールブック（ポイントのもらい方）</summary><div class="rules" id="rules"></div></details></div>
+  <div class="card"><h3 class="h3">データ</h3>
+    <p style="font-size:15px">記録はこの端末の中に保存されます。チーム集計に送るのは、チーム名・ポイント・時間などの数字だけで、ニックネームは送りません。</p>
+    <div class="field" style="margin-top:10px"><button class="btn" id="demoBtn">お試しデータを入れる</button><button class="btn" id="resetBtn">記録をぜんぶ消す</button></div>
+    <p class="tiny">お試しデータは説明用です。入れている間はチーム集計に送りません。</p></div>
+  <p class="credit">アンプラグ ／ 制作：明星高校 アンプラグ<br>府中市「共創トライアル・学生チャレンジ事業」</p>
+</div></div>
+
+<!-- はじめての人 -->
+<style>
+#onb{position:fixed;inset:0;z-index:40;overflow:auto;background:var(--o);color:#1f2747;padding:calc(20px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+#onb .in{max-width:520px;margin:0 auto;display:grid;gap:16px;justify-items:center;text-align:center}
+#onb h1{font-size:clamp(46px,14vw,68px)}
+#onb .lead{font-size:20px;font-weight:900}
+#onb .card{width:100%;text-align:start;color:var(--ink)}
+.steps3{display:grid;gap:10px;width:100%}
+.steps3 p{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;background:#fff;border:2.5px solid #1f2747;border-radius:14px;padding:8px 12px;font-weight:700;text-align:start;color:#1f2747}
+.steps3 b{font-family:var(--f1);font-weight:400;font-size:26px;width:40px;height:40px;border-radius:50%;background:#ffe24a;border:2px solid #1f2747;display:grid;place-items:center}
+#onb .btn.p{background:#ffe24a;border-color:#1f2747;box-shadow:4px 4px 0 #1f2747;color:#1f2747}
+.bl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+</style>
+<div id="onb" hidden><div class="in" id="onbIn"></div></div>
+
+<style>
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;max-width:92vw;text-align:center;box-shadow:3px 3px 0 var(--o)}
+</style>
+<div id="toast" hidden role="status"></div>
+
 <script>
-const { h, $, text, store, toast, confetti, api } = KOBO;
-let DATA = null;
-let tab = 'missions';
-let tickTimer = null, tipTimer = null;
-const MINUTE_CHOICES = [5, 15, 25, 30, 60];
-const TEST_SECONDS = 10;
+{
+/* =====================================================================
+   ここから「生徒が編集するところ」
+   ルール・称号・バッジ・スポット・チームは、ここを書きかえると変わります
+   ===================================================================== */
+const CONFIG = {
+  // チーム集計用URL（Googleスプレッドシート＋Apps Script）。空のときはサンプル表示
+  SYNC_URL: '',
+  // アンケート（Googleフォームなど）のURL。空なら表示しない
+  FORM_PRE: '',
+  FORM_POST: '',
+  // 'class' = 高2の8クラス＋先生 ／ 'fes' = フェアトレードフェス用の4チーム
+  teamSet: 'class',
+  dailyGoal: 30,     // 1日の目標（分）
+  spotEvery: 45,     // 何分アンプラグするごとに新しいスポットが解放されるか
+  practicePerDay: 3, // 練習モードの1日の回数
+  rules: {
+    perMin: 1,        // 1分 = 1pt
+    clearBonus: 10,   // 達成ボーナス
+    noTouchBonus: 5,  // のぞき見ゼロ ボーナス
+    streakStep: 2,    // 連続日数ボーナス（2日目+2、3日目+4…）
+    streakMax: 10,    // 連続ボーナスの上限
+    spotVisit: 20,    // スポットに行ってみた
+    screenLog: 3      // スクリーンタイムを記録した（1日1回）
+  }
+};
 
-const BADGES = [
-  { id: 'first', emoji: '🌱', name: 'はじめの一歩', test: s => s.done >= 1 },
-  { id: 'm30', emoji: '⏳', name: '合計30分', test: s => s.minutes >= 30 },
-  { id: 'm60', emoji: '🏅', name: '合計1時間', test: s => s.minutes >= 60 },
-  { id: 'm180', emoji: '👑', name: '合計3時間', test: s => s.minutes >= 180 },
-  { id: 'kinds', emoji: '🌈', name: '3種類の\nミッション', test: s => (s.kinds || []).length >= 3 },
-  { id: 'fuchu', emoji: '🗺', name: '府中さんぽ', test: s => s.fuchu >= 1 },
+const TEAM_SETS = {
+  class: [
+    {id:'2-1', name:'2年1組', c:'#ff5a5f'}, {id:'2-2', name:'2年2組', c:'#ff9f1c'},
+    {id:'2-3', name:'2年3組', c:'#e8c300'}, {id:'2-4', name:'2年4組', c:'#3bb273'},
+    {id:'2-5', name:'2年5組', c:'#1fb5c9'}, {id:'2-6', name:'2年6組', c:'#2b7be0'},
+    {id:'2-7', name:'2年7組', c:'#7b5cd6'}, {id:'2-8', name:'2年8組', c:'#e0559f'},
+    {id:'teacher', name:'先生チーム', c:'#7a8394'}
+  ],
+  fes: [
+    {id:'keyaki', name:'けやきチーム', c:'#3bb273'}, {id:'ume', name:'うめチーム', c:'#e0559f'},
+    {id:'kisuge', name:'キスゲチーム', c:'#e8b400'}, {id:'tama', name:'多摩川チーム', c:'#2b7be0'}
+  ]
+};
+
+const ACTS = [
+  {id:'study', name:'勉強', c:'#2b7be0'}, {id:'sport', name:'運動', c:'#ff7a1a'},
+  {id:'read', name:'読書', c:'#7b5cd6'}, {id:'out', name:'外に出る', c:'#3bb273'},
+  {id:'talk', name:'友だちと話す', c:'#e0559f'}, {id:'family', name:'家族と過ごす', c:'#ff9f1c'},
+  {id:'hobby', name:'趣味・創作', c:'#1fb5c9'}, {id:'sleep', name:'寝る準備', c:'#4a5578'}
 ];
-function myStats() { return store.get('unplug_stats', { done: 0, minutes: 0, points: 0, kinds: [], fuchu: 0, badges: [] }); }
-function myTeam() { return store.get('unplug_team', ''); }
 
-function show(...nodes) { KOBO.mount($('#view'), ...nodes); }
-function render() {
-  const tabs = [['missions', '🌿 ミッション'], ['timer', '⏱ タイマー'], ['ranking', '🏆 ランキング'], ['info', '💡 豆知識・ごほうび']];
-  $('#tabs').replaceChildren(...tabs.map(([id, label]) =>
-    h('button', { class: 'btn small', type: 'button', role: 'tab', 'aria-selected': String(tab === id), onclick: () => { if (!running()) { tab = id; render(); } else toast('タイマーが動いています'); } }, label)));
-  if (!myTeam()) return chooseTeam();
-  ({ missions, timer, ranking, info })[tab]();
-}
+// 称号（ポイントで上がる）
+const TITLES = [
+  {pt:0, name:'スマホの住人'}, {pt:30, name:'ちょっと置いてみた人'}, {pt:100, name:'アンプラグ見習い'},
+  {pt:250, name:'デトックス中級者'}, {pt:500, name:'リアル充実人'}, {pt:1000, name:'アンプラグ上級者'},
+  {pt:2000, name:'府中の伝説'}
+];
 
-function teamBar() {
-  const t = DATA.teams.find(x => x['チーム名'] === myTeam());
-  return h('div', { class: 'team-bar' },
-    h('span', {}, 'チーム：', h('strong', {}, (t ? t['絵文字'] + ' ' : '') + myTeam())),
-    h('button', { class: 'btn small', type: 'button', onclick: () => { store.set('unplug_team', ''); render(); } }, 'チームを変える'));
-}
+// バッジ（条件を満たすともらえる）
+const BADGES = [
+  {id:'first', k:'初', name:'はじめの一歩', desc:'はじめて達成', test:s=>s.okN>=1},
+  {id:'still', k:'静', name:'ノータッチ', desc:'のぞき見ゼロで達成', test:s=>s.perfect>=1},
+  {id:'still5', k:'匠', name:'ノータッチ職人', desc:'のぞき見ゼロを5回', test:s=>s.perfect>=5},
+  {id:'hour', k:'時', name:'1時間の壁', desc:'1回で60分以上', test:s=>s.maxS>=60},
+  {id:'t300', k:'五', name:'5時間アンプラガー', desc:'合計300分', test:s=>s.total>=300},
+  {id:'t1000', k:'仙', name:'アンプラグ仙人', desc:'合計1000分', test:s=>s.total>=1000},
+  {id:'s3', k:'三', name:'三日坊主卒業', desc:'3日連続で達成', test:s=>s.bestStreak>=3},
+  {id:'s7', k:'週', name:'1週間マスター', desc:'7日連続で達成', test:s=>s.bestStreak>=7},
+  {id:'night', k:'夜', name:'夜ふかしストッパー', desc:'「寝る準備」で3回', test:s=>s.night>=3},
+  {id:'outside', k:'外', name:'外あそび名人', desc:'「運動」「外に出る」で3回', test:s=>s.outside>=3},
+  {id:'spot1', k:'歩', name:'府中デビュー', desc:'スポットに1か所行った', test:s=>s.spots>=1},
+  {id:'spot5', k:'府', name:'府中マイスター', desc:'スポットに5か所行った', test:s=>s.spots>=5},
+  {id:'game', k:'遊', name:'ごほうびタイム', desc:'ミニゲームで遊んだ', test:s=>s.games>=1},
+  {id:'scr7', k:'知', name:'自分を知る人', desc:'スクリーンタイムを7日記録', test:s=>s.screenDays>=7},
+  {id:'variety', k:'彩', name:'なんでも屋', desc:'5種類のことで達成', test:s=>s.acts>=5}
+];
 
-function chooseTeam() {
-  show(h('section', { class: 'card tape' },
-    h('h2', {}, 'まず、チームをえらぼう'),
-    h('p', { class: 'small muted' }, 'ランキングはチームの合計時間で競います。本名は使いません。'),
-    h('div', { class: 'stack' }, DATA.teams.map(t =>
-      h('button', { class: 'btn big', type: 'button', onclick: () => { store.set('unplug_team', t['チーム名']); render(); } }, `${t['絵文字']} ${t['チーム名']}`)))));
-}
+// 府中のおすすめスポット（上から順に解放）。すごろく班と同じスポットにそろえると連動できます
+const SPOTS = [
+  {id:'morikouen', k:'森', c:'#2f9e57', name:'府中の森公園', tags:['公園','運動'],
+   desc:'広い芝生広場に、野球場やテニスコートなどの運動施設、遊具もある大きな都立公園。',
+   mission:'芝生のまわりを1周歩くか、キャッチボールをしよう'},
+  {id:'keyaki', k:'木', c:'#7a5a2b', name:'馬場大門のケヤキ並木', tags:['歴史','散歩'],
+   desc:'府中駅のすぐそば。国の天然記念物になっているケヤキの並木道。',
+   mission:'並木道を歩いて、いちばん太いケヤキをさがそう'},
+  {id:'okunitama', k:'社', c:'#d23b3b', name:'大國魂神社', tags:['歴史'],
+   desc:'武蔵国の総社といわれる神社。5月の「くらやみ祭」で知られる。',
+   mission:'境内をゆっくり1周して、気になった建物を1つ覚えて帰ろう'},
+  {id:'library', k:'本', c:'#2b7be0', name:'府中市立中央図書館', tags:['学び'],
+   desc:'府中駅の近く、「ルミエール府中」の中にある図書館。',
+   mission:'ふだん読まないジャンルの本を1冊めくってみよう'},
+  {id:'sengen', k:'山', c:'#3b8f6f', name:'浅間山公園', tags:['自然','運動'],
+   desc:'標高約80mの小さな山の公園。ムサシノキスゲが自生する国内でただ1つの場所。空気がすんだ日は富士山が見えることも。',
+   mission:'堂山・中山・前山のどれか1つの頂上まで登ろう'},
+  {id:'tamagawa', k:'川', c:'#1f8fbf', name:'多摩川の河川敷', tags:['自然','運動'],
+   desc:'市の南側を流れる多摩川。川沿いは散歩やランニングにぴったり。',
+   mission:'川の音を聞きながら15分歩こう'},
+  {id:'kyodo', k:'梅', c:'#d4508a', name:'府中市郷土の森博物館', tags:['歴史','自然'],
+   desc:'昔の建物が移されて建ち並ぶ野外博物館。梅の名所で、プラネタリウムもある（入館は有料）。',
+   mission:'昔の建物の中で、今の家とちがう所を3つ見つけよう'},
+  {id:'bijutsu', k:'美', c:'#8a5cd0', name:'府中市美術館', tags:['芸術'],
+   desc:'府中の森公園の中にある美術館。展示によって料金がちがうので事前にチェック。',
+   mission:'1つの作品の前で、1分間じっくり見てみよう'},
+  {id:'musashino', k:'空', c:'#3a9bd9', name:'武蔵野の森公園', tags:['公園','運動'],
+   desc:'府中市・調布市・三鷹市にまたがる都立公園。広い芝生広場があり、となりの調布飛行場の飛行機も見られる。',
+   mission:'飛行機が飛ぶのを待ちながら、芝生でのんびりしよう'},
+  {id:'taiikukan', k:'体', c:'#e06a1a', name:'市立の体育館', tags:['運動'],
+   desc:'府中市には総合体育館のほか、地域ごとに体育館がある。使い方は各施設で確認しよう。',
+   mission:'友だちをさそって、体を動かしに行こう'}
+];
 
-// ===== ミッション =====
-function missions() {
-  show(teamBar(),
-    h('h1', {}, h('span', { class: 'mark' }, 'オフラインミッション')),
-    h('p', {}, text('スマホを置いて、ミッションに挑戦《ちょうせん》！ 終わったら、チームに時間が入るよ。')),
-    DATA.missions.map((m, k) => h('article', { class: 'card ' + (k % 2 ? 'tilt-r' : 'tilt-l') },
-      h('div', { class: 'mission' },
-        h('span', { class: 'sticker', 'aria-hidden': 'true' }, m['絵文字'] || '🌿'),
-        h('div', { class: 'body' },
-          h('h3', {}, text(m['ミッション'])),
-          h('p', { class: 'small' }, text(m['説明'])),
-          h('p', { class: 'small' }, h('span', { class: 'chip' }, `めやす ${m['めやす分']}分`), ' ',
-            m['つながる府中スポット'] ? h('a', { class: 'chip', href: '../sugoroku/' }, '📍 ' + m['つながる府中スポット']) : null),
-          h('button', { class: 'btn primary', type: 'button', onclick: () => { store.set('unplug_pick', { mission: m['ミッション'], minutes: Number(m['めやす分']) || 15, spot: m['つながる府中スポット'] || '' }); tab = 'timer'; render(); } }, 'このミッションに挑戦'))))));
-}
+// ミニゲーム「通知ガマン」の中身
+const REAL = ['本','空','友だち','ボール','ねこ','ごはん','星','ギター','家族','花','散歩','昼寝'];
+const NOTIF = [['新着メッセージ','#3bb273','3'],['おすすめ動画','#e8336f','1'],['いいね！が届きました','#ff9f1c','12'],['ストーリー更新','#7b5cd6','5'],['期間限定セール','#2b7be0','1'],['スタミナ回復！','#1fb5c9','99+']];
+/* ========================= ここまで ========================= */
 
-// ===== タイマー =====
-function running() { return !!store.get('unplug_run', null); }
-function timer() {
-  clearInterval(tickTimer); clearInterval(tipTimer);
-  const run = store.get('unplug_run', null);
-  if (run) return runningView(run);
-  const pick = store.get('unplug_pick', { mission: '自由にオフライン', minutes: 15, spot: '' });
-  let minutes = pick.minutes;
-  const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': '時間' },
-    [...new Set([...MINUTE_CHOICES, minutes])].sort((a, b) => a - b).map(n => {
-      const id = 'min' + n;
-      const input = h('input', { type: 'radio', name: 'min', id, value: n, checked: n === minutes, onchange: () => { minutes = n; } });
-      return [input, h('label', { for: id }, `${n}分`)];
-    }),
-    [h('input', { type: 'radio', name: 'min', id: 'mintest', value: 0, onchange: () => { minutes = 0; } }), h('label', { for: 'mintest' }, `${TEST_SECONDS}秒（ためし）`)]);
-  show(teamBar(),
-    h('section', { class: 'card tape' },
-      h('h2', {}, '⏱ タイマー'),
-      h('p', {}, 'ミッション：', h('strong', {}, text(pick.mission))),
-      h('div', { class: 'minutes' }, h('p', { style: { fontWeight: 700, margin: '0 0 6px' } }, '時間をえらぶ'), seg),
-      h('p', { class: 'small muted' }, `「${TEST_SECONDS}秒（ためし）」は動きを確かめる用で、記録はされません。`),
-      h('button', { class: 'btn big primary', type: 'button', style: { marginTop: '14px' }, onclick: () => {
-        const ms = minutes === 0 ? TEST_SECONDS * 1000 : minutes * 60000;
-        store.set('unplug_run', { mission: pick.mission, spot: pick.spot, minutes, startAt: Date.now(), endAt: Date.now() + ms });
-        timer();
-      } }, 'スタート'),
-      h('p', { class: 'small', style: { marginTop: '10px' } }, h('button', { class: 'btn small', type: 'button', onclick: () => { store.set('unplug_pick', { mission: '自由にオフライン', minutes: 15, spot: '' }); timer(); } }, 'ミッションを選ばずに使う'))));
-}
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+const today = () => key(new Date());
+const dayAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d; };
+const WD = '日月火水木金土';
+const TEAMS = TEAM_SETS[CONFIG.teamSet] || TEAM_SETS.class;
+const teamOf = id => TEAMS.find(t => t.id === id);
+const actOf = id => ACTS.find(a => a.id === id) || ACTS[0];
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hm = m => m >= 60 ? Math.floor(m / 60) + '時間' + (m % 60 ? m % 60 + '分' : '') : m + '分';
 
-function runningView(run) {
-  const total = run.endAt - run.startAt;
-  const R = 52, C = 2 * Math.PI * R;
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('aria-hidden', 'true');
-  const mk = (cls) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', 60); c.setAttribute('cy', 60); c.setAttribute('r', R); c.setAttribute('fill', 'none'); c.setAttribute('stroke-width', 10); c.setAttribute('class', cls); return c; };
-  const bg = mk('bg'), ring = mk('fg');
-  ring.setAttribute('stroke-dasharray', C);
-  svg.append(bg, ring);
-  const timeB = h('b', {}, '');
-  const tipBox = h('p', { class: 'tip', 'aria-live': 'polite' }, '');
-  show(
-    h('p', { class: 'center', style: { fontWeight: 700 } }, text(run.mission)),
-    h('div', { class: 'ring-wrap' }, svg, h('div', { class: 'time' }, h('div', {}, timeB, h('span', { class: 'small muted' }, 'のこり')))),
-    h('p', { class: 'center' }, 'スマホを置いて、ミッションに集中！', h('br'), h('span', { class: 'small muted' }, '画面を消しても時間は進みます')),
-    tipBox,
-    h('p', { class: 'center', style: { marginTop: '18px' } }, h('button', { class: 'btn', type: 'button', onclick: () => {
-      if (confirm('タイマーをやめますか？（記録されません）')) { store.set('unplug_run', null); clearInterval(tickTimer); clearInterval(tipTimer); document.title = 'アンプラグ・チャレンジ｜明星チャレンジ'; timer(); }
-    } }, 'やめる')));
-  let tipIndex = Math.floor(Math.random() * Math.max(DATA.tips.length, 1));
-  const nextTip = () => { if (DATA.tips.length) { tipBox.replaceChildren('💡 ', text(DATA.tips[tipIndex % DATA.tips.length]['豆知識'])); tipIndex++; } };
-  nextTip();
-  tipTimer = setInterval(nextTip, 30000);
-  const tick = () => {
-    const left = Math.max(0, run.endAt - Date.now());
-    const s = Math.ceil(left / 1000);
-    const mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
-    timeB.textContent = `${mm}:${ss}`;
-    document.title = `${mm}:${ss}｜アンプラグ`;
-    ring.setAttribute('stroke-dashoffset', String(C * (1 - left / total)));
-    if (left <= 0) { clearInterval(tickTimer); clearInterval(tipTimer); document.title = 'アンプラグ・チャレンジ｜明星チャレンジ'; beep(); finishView(run); }
-  };
-  tick();
-  tickTimer = setInterval(tick, 1000);
-}
+const KEY = 'unplug-v1';
+let S = null;
+try { const t = localStorage.getItem(KEY); if (t) S = JSON.parse(t); } catch (e) {}
+const fresh = () => ({v:1, id:rid(), nick:'', team:'', created:Date.now(), baseline:null, points:0, tickets:0,
+  practice:{d:'', n:0}, sessions:[], screen:{}, spots:{}, badges:{}, games:[], best:{}, log:[], running:null, pref:{act:'study', min:30}, demo:false});
+if (S) S = Object.assign(fresh(), S);
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-function beep() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [0, .25, .5].forEach(t => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .15); });
-  } catch (e) { /* 音が出せない環境 */ }
-}
-
-function finishView(run) {
-  const isTest = run.minutes === 0;
-  const msg = h('p', { class: 'msg', role: 'status' });
-  const answer = async (full) => {
-    store.set('unplug_run', null);
-    if (isTest) { toast('ためしなので記録はしません'); tab = 'timer'; return render(); }
-    const minutes = full ? run.minutes : Math.max(1, Math.floor(run.minutes / 2));
-    const s = myStats();
-    s.done++; s.minutes += minutes; s.points += minutes;
-    if (!s.kinds.includes(run.mission)) s.kinds.push(run.mission);
-    if (run.spot) s.fuchu++;
-    const before = new Set(s.badges);
-    s.badges = BADGES.filter(b => b.test(s)).map(b => b.id);
-    store.set('unplug_stats', s);
-    const fresh = BADGES.filter(b => s.badges.includes(b.id) && !before.has(b.id));
-    confetti();
-    try {
-      await api('add', { table: 'records', data: { team: myTeam(), minutes: String(minutes), mission: KOBO.plain(run.mission).slice(0, 40) } });
-      toast(`${myTeam()} に ${minutes}分 入りました！`);
-    } catch (e) {
-      toast('記録を送れませんでした：' + e.message, 3500);
-    }
-    show(h('section', { class: 'card tape center' },
-      h('h2', {}, full ? '🎉 ミッション達成！' : '👍 よくがんばった！'),
-      h('p', {}, `${minutes}ポイント ゲット（合計 ${s.points}ポイント）`),
-      fresh.length ? h('div', {}, h('p', { style: { fontWeight: 700 } }, '新しいバッジ！'),
-        h('div', { class: 'badges', style: { justifyContent: 'center' } }, fresh.map(b => h('div', { class: 'badge pop' }, h('span', { class: 'sticker' }, b.emoji), b.name)))) : null,
-      h('div', { class: 'stack', style: { marginTop: '14px' } },
-        h('button', { class: 'btn big primary', type: 'button', onclick: () => { tab = 'ranking'; render(); } }, '🏆 ランキングを見る'),
-        h('button', { class: 'btn', type: 'button', onclick: () => { tab = 'missions'; render(); } }, 'ほかのミッション'),
-        h('a', { class: 'btn', href: '../survey/?app=unplug' }, '📝 アンケートに答える'))));
-  };
-  show(h('section', { class: 'card tape center' },
-    h('h2', {}, '⏰ 時間になりました'),
-    h('p', {}, 'スマホを触らずにできた？ 正直にえらんでね。'),
-    h('div', { class: 'stack' },
-      h('button', { class: 'btn big primary', type: 'button', onclick: () => answer(true) }, 'できた！'),
-      h('button', { class: 'btn big', type: 'button', onclick: () => answer(false) }, 'ちょっと触っちゃった（半分の時間で記録）')),
-    msg));
-}
-
-// ===== ランキング =====
-async function ranking() {
-  show(teamBar(), h('h1', {}, h('span', { class: 'mark' }, 'チーム対抗ランキング')), h('p', { class: 'muted' }, '読み込み中…'));
-  try {
-    const st = await api('stats');
-    const max = Math.max(1, ...st.teams.map(t => t.minutes));
-    const medal = (i, t) => (t.minutes > 0 && ['🥇', '🥈', '🥉'][i]) || String(i + 1);
-    show(teamBar(),
-      h('h1', {}, h('span', { class: 'mark' }, 'チーム対抗ランキング')),
-      h('p', { class: 'small muted' }, 'チームの合計時間（分）。更新：', KOBO.fmtTime(st.updated)),
-      h('section', { class: 'card' }, st.teams.map((t, i) =>
-        h('div', { class: 'rank-row' + (t.team === myTeam() ? ' me' : '') },
-          h('span', { class: 'medal' }, medal(i, t)),
-          h('div', {}, h('strong', {}, `${t.emoji || ''} ${t.team}`), h('div', { class: 'bar' }, h('span', { style: { width: (t.minutes / max * 100) + '%' } }))),
-          h('span', {}, h('strong', {}, t.minutes), '分')))),
-      h('button', { class: 'btn', type: 'button', onclick: ranking }, '↻ 最新にする'));
-  } catch (e) {
-    show(teamBar(), h('p', { class: 'msg err' }, 'ランキングを読み込めませんでした：' + e.message));
+/* ---------- プラグくん（オリジナルキャラ） ---------- */
+function plug(mood) {
+  const ink = '#1f2747';
+  let eyes = `<circle cx="45" cy="63" r="5.5" fill="${ink}"/><circle cx="75" cy="63" r="5.5" fill="${ink}"/><circle cx="47" cy="61" r="1.8" fill="#fff"/><circle cx="77" cy="61" r="1.8" fill="#fff"/>`;
+  let mouth = `<path d="M51 76q9 9 18 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+  let extra = '';
+  if (mood === 'sleep') {
+    eyes = `<path d="M38 63q7 6 14 0M68 63q7 6 14 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    mouth = `<ellipse cx="60" cy="80" rx="4" ry="3.2" fill="${ink}"/>`;
+    extra = `<text x="98" y="34" font-size="18" font-family="Yusei Magic,sans-serif" fill="#ffd27a">z</text><text x="108" y="18" font-size="13" font-family="Yusei Magic,sans-serif" fill="#ffd27a">z</text>`;
+  } else if (mood === 'happy') {
+    eyes = `<path d="M38 65q7-9 14 0M68 65q7-9 14 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+    mouth = `<path d="M48 74q12 15 24 0z" fill="${ink}"/><path d="M53 79q7 5 14 0" fill="#ff86ae"/>`;
+    extra = `<path d="M6 30l5 2-5 2M112 44l-5 2 5 2M14 8l3 5M104 10l-3 5" stroke="#ffb15c" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  } else if (mood === 'sad') {
+    mouth = `<path d="M51 82q9-8 18 0" stroke="${ink}" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
   }
+  return `<svg viewBox="0 0 120 150" role="img" aria-label="プラグくん">${extra}
+    <rect x="41" y="5" width="11" height="27" rx="3.5" fill="#cfd5df" stroke="${ink}" stroke-width="3"/>
+    <rect x="68" y="5" width="11" height="27" rx="3.5" fill="#cfd5df" stroke="${ink}" stroke-width="3"/>
+    <path d="M60 106c0 16-30 12-27 28 2 11 22 11 25 3" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <rect x="17" y="27" width="86" height="80" rx="26" fill="#ff7a1a" stroke="${ink}" stroke-width="3.5"/>
+    <rect x="27" y="36" width="22" height="8" rx="4" fill="#fff" opacity=".5"/>
+    <ellipse cx="33" cy="76" rx="7" ry="4.5" fill="#ff4f8b" opacity=".5"/><ellipse cx="87" cy="76" rx="7" ry="4.5" fill="#ff4f8b" opacity=".5"/>
+    ${eyes}${mouth}</svg>`;
 }
 
-// ===== 豆知識・ごほうび =====
-function info() {
-  const s = myStats();
-  show(teamBar(),
-    h('section', { class: 'card tape' },
-      h('h2', {}, '🎖 わたしのバッジ'),
-      h('p', {}, `合計 ${s.minutes}分 ／ ${s.points}ポイント（この端末の記録）`),
-      h('div', { class: 'badges' }, BADGES.map(b => h('div', { class: 'badge' + (s.badges.includes(b.id) ? '' : ' off') }, h('span', { class: 'sticker' }, b.emoji), b.name)))),
-    h('section', { class: 'card' },
-      h('h2', {}, '🎁 ポイント交換'),
-      h('table', { class: 'list' },
-        h('thead', {}, h('tr', {}, h('th', {}, 'ポイント'), h('th', {}, 'ごほうび'), h('th', {}, 'メモ'))),
-        h('tbody', {}, DATA.rewards.map(r => h('tr', {}, h('td', {}, r['ポイント']), h('td', {}, text(r['ごほうび'])), h('td', { class: 'text' }, text(r['説明']))))))),
-    h('section', { class: 'card' },
-      h('h2', {}, '💡 デトックス豆知識'),
-      DATA.tips.map(t => h('p', {}, '・', text(t['豆知識']), t['出典'] ? h('span', { class: 'small muted' }, `（出典：${t['出典']}）`) : null))));
+/* ---------- 集計・計算 ---------- */
+function runLen(byDay, d) { let n = 0; d = new Date(d); while (byDay[key(d)]) { n++; d.setDate(d.getDate() - 1); } return n; }
+function stats() {
+  const all = S.sessions, ok = all.filter(s => s.ok);
+  const byDay = {}; ok.forEach(s => byDay[s.date] = (byDay[s.date] || 0) + s.min);
+  const streak = byDay[today()] ? runLen(byDay, new Date()) : runLen(byDay, dayAgo(1));
+  let bestStreak = 0; Object.keys(byDay).forEach(k => { const [y, m, d] = k.split('-').map(Number); bestStreak = Math.max(bestStreak, runLen(byDay, new Date(y, m - 1, d))); });
+  const en = all.filter(s => s.enjoy != null);
+  return {
+    total: ok.reduce((a, s) => a + s.min, 0), byDay, streak, bestStreak, okN: ok.length, all: all.length,
+    perfect: ok.filter(s => !s.peeks).length, maxS: Math.max(0, ...ok.map(s => s.min)),
+    enjoyYes: en.filter(s => s.enjoy === 2).length, enjoyN: en.length,
+    night: ok.filter(s => s.act === 'sleep').length, outside: ok.filter(s => s.act === 'out' || s.act === 'sport').length,
+    acts: new Set(ok.map(s => s.act)).size, spots: Object.keys(S.spots).length, games: S.games.length,
+    screenDays: Object.keys(S.screen).length, today: byDay[today()] || 0
+  };
+}
+const levelIdx = p => { let i = 0; TITLES.forEach((t, j) => { if (p >= t.pt) i = j; }); return i; };
+const unlocked = total => Math.min(SPOTS.length, 1 + Math.floor(total / CONFIG.spotEvery));
+function earn() { const st = stats(); const nb = BADGES.filter(b => !S.badges[b.id] && b.test(st)); nb.forEach(b => S.badges[b.id] = Date.now()); return nb; }
+function addPoints(n, why) { S.points += n; S.log.push({at: Date.now(), n, why}); if (S.log.length > 3000) S.log.splice(0, S.log.length - 3000); }
+// ポイントが増えたとき（タイマー以外）
+function gained(n, why) {
+  const lv0 = levelIdx(S.points); addPoints(n, why); const nb = earn(); save(); queueSync(); renderAll();
+  const msgs = [`+${n}pt GET！`];
+  if (levelIdx(S.points) > lv0) msgs.push(`称号アップ「${TITLES[levelIdx(S.points)].name}」`);
+  nb.forEach(b => msgs.push(`バッジ「${b.name}」`));
+  toast(msgs.join(' ／ '));
 }
 
-KOBO.ready(async () => {
-  KOBO.bindFuriganaToggle($('#furigana'), () => { if (!running()) render(); });
-  try {
-    DATA = await KOBO.loadContent('unplug');
-    KOBO.track('unplug');
-    if (running()) tab = 'timer';
-    render();
-  } catch (e) {
-    show(h('p', { class: 'msg err' }, '読み込めませんでした：' + e.message));
-  }
+/* ---------- 小さな部品 ---------- */
+let toastT = null;
+function toast(m) { const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+function lockBody() { document.body.classList.toggle('lock', ['#run', '#play', '#set', '#onb', '#res', '#dlg'].some(s => !$(s).hidden)); }
+function ask(title, msg, yes = 'OK', no = 'やめる') {
+  return new Promise(res => {
+    $('#dlgT').textContent = title; $('#dlgM').textContent = msg; $('#dlgYes').textContent = yes; $('#dlgNo').textContent = no;
+    $('#dlg').hidden = false; lockBody(); $('#dlgYes').focus();
+    const done = v => { $('#dlg').hidden = true; lockBody(); $('#dlgYes').onclick = $('#dlgNo').onclick = null; res(v); };
+    $('#dlgYes').onclick = () => done(true); $('#dlgNo').onclick = () => done(false);
+  });
+}
+let AC = null;
+function unlockAudio() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} }
+function chime() {
+  try { if (!AC) return; const t0 = AC.currentTime;
+    [660, 880, 1320].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + i * .18); g.gain.exponentialRampToValueAtTime(.25, t0 + i * .18 + .02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * .18 + .45);
+      o.connect(g); g.connect(AC.destination); o.start(t0 + i * .18); o.stop(t0 + i * .18 + .5); });
+  } catch (e) {}
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {}
+}
+
+/* ---------- チーム集計（スプレッドシート連携） ---------- */
+const SAMPLE = [[1280, 35], [1105, 34], [1460, 35], [990, 36], [1210, 34], [1340, 35], [1050, 33], [1175, 35], [420, 12]];
+let teamData = null, teamAt = 0, syncErr = false, syncT = null, teamMode = 'sum';
+function payload() {
+  const st = stats(), ks = Object.keys(S.screen).sort(), last = ks.slice(-3).map(k => S.screen[k]);
+  return {id:S.id, team:S.team, points:S.points, minutes:st.total, sessions:st.all, success:st.okN, perfect:st.perfect,
+    enjoyYes:st.enjoyYes, enjoyTotal:st.enjoyN, baseline:S.baseline,
+    latestScreen: last.length ? Math.round(last.reduce((a, b) => a + b, 0) / last.length) : null, screenDays:ks.length};
+}
+function gotTeams(j) { if (j && Array.isArray(j.teams)) { teamData = j.teams; teamAt = Date.now(); syncErr = false; } renderTeams(); }
+function queueSync() { if (!CONFIG.SYNC_URL || !S || !S.team || S.demo) return; clearTimeout(syncT); syncT = setTimeout(doSync, 1500); }
+async function doSync() {
+  try { const r = await fetch(CONFIG.SYNC_URL, {method:'POST', body:JSON.stringify(payload())}); gotTeams(await r.json()); }
+  catch (e) { syncErr = true; renderTeams(); }
+}
+async function fetchTeams() {
+  if (!CONFIG.SYNC_URL) return;
+  try { const r = await fetch(CONFIG.SYNC_URL); gotTeams(await r.json()); } catch (e) { syncErr = true; renderTeams(); }
+}
+function teamRows() {
+  const rows = TEAMS.map((t, i) => {
+    if (teamData) { const d = teamData.find(x => String(x.team) === t.id) || {}; return {t, pt: +d.points || 0, mem: +d.members || 0}; }
+    const s = SAMPLE[i % SAMPLE.length]; const me = t.id === S.team;
+    return {t, pt: s[0] + (me ? S.points : 0), mem: s[1] + (me ? 1 : 0)};
+  });
+  rows.forEach(r => r.val = teamMode === 'sum' ? r.pt : (r.mem ? Math.round(r.pt / r.mem) : 0));
+  return rows.sort((a, b) => b.val - a.val);
+}
+function renderTeams() {
+  if (!S) return;
+  const rows = teamRows(), max = Math.max(1, ...rows.map(r => r.val));
+  $('#rank').innerHTML = rows.map((r, i) => `<div class="rk${r.t.id === S.team ? ' me' : ''}"><span class="n">${i + 1}</span><span>${esc(r.t.name)}</span>
+    <span class="bar"><i style="width:${r.val / max * 100}%;background:${r.t.c}"></i></span><span class="v">${r.val.toLocaleString()}pt</span></div>`).join('');
+  const myI = rows.findIndex(r => r.t.id === S.team), my = teamOf(S.team);
+  $('#rankTitle').textContent = myI >= 0 ? `${my.name}は今 ${myI + 1}位！` : 'チームランキング';
+  $('#myTeam').innerHTML = my ? `<span class="dot" style="background:${my.c}"></span>わたしのチーム：${esc(my.name)}　わたしの貢献 ${S.points.toLocaleString()}pt` : '';
+  $('#syncNote').textContent = !CONFIG.SYNC_URL ? 'いまは見本の数字（サンプル）です。先生が集計URLを設定すると、全員のポイントがチームごとに集計されます。'
+    : syncErr ? '集計につながりませんでした。電波のよいところで開きなおしてね。'
+    : teamAt ? `全員のポイントを集計中（${new Date(teamAt).toLocaleTimeString('ja-JP', {hour:'2-digit', minute:'2-digit'})} 更新）` : '集計を読みこみ中…';
+}
+
+/* ---------- 画面の切りかえ ---------- */
+const VIEWS = ['home', 'timer', 'game', 'fuchu', 'log'];
+let cur = 'home';
+function show(v) {
+  if (!VIEWS.includes(v)) v = 'home';
+  cur = v;
+  VIEWS.forEach(x => $('#v-' + x).hidden = x !== v);
+  $$('#tabs button').forEach(b => b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  renderView(v); window.scrollTo(0, 0);
+}
+function go(v) { show(v); try { if (location.hash !== '#' + v) location.hash = v; } catch (e) {} }
+window.addEventListener('hashchange', () => { const v = location.hash.slice(1); if (S && S.team && v !== cur && VIEWS.includes(v)) show(v); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+
+function renderAll() { if (!S || !S.team) return; renderHeader(); renderView(cur); }
+function renderView(v) { if (!S || !S.team) return; ({home:renderHome, timer:renderTimer, game:renderGame, fuchu:renderFuchu, log:renderLog})[v](); }
+function renderHeader() { $('#ptPill').textContent = S.points.toLocaleString() + ' pt'; }
+
+/* ---------- ホーム ---------- */
+function renderHome() {
+  const st = stats(), li = levelIdx(S.points), nx = TITLES[li + 1];
+  $('#demoNote').hidden = !S.demo;
+  $('#homeMasc').innerHTML = plug(st.today >= CONFIG.dailyGoal ? 'happy' : 'smile');
+  const h = new Date().getHours();
+  $('#hello').textContent = (h < 11 ? 'おはよう' : h < 18 ? 'こんにちは' : 'こんばんは') + (S.nick ? '、' + S.nick + 'さん！' : '！');
+  $('#ttlNow').textContent = TITLES[li].name;
+  $('#lvFill').style.width = nx ? ((S.points - TITLES[li].pt) / (nx.pt - TITLES[li].pt) * 100) + '%' : '100%';
+  $('#lvNext').textContent = nx ? `次の称号「${nx.name}」まで あと ${nx.pt - S.points}pt` : '最高の称号に到達！';
+  $('#nToday').textContent = st.today; $('#nStreak').textContent = st.streak; $('#nTix').textContent = S.tickets;
+  $$('[data-tm]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tm === teamMode));
+  renderTeams();
+  const n = unlocked(st.total), sp = SPOTS.find((s, i) => i < n && !S.spots[s.id]);
+  const left = n < SPOTS.length ? CONFIG.spotEvery * n - st.total : 0;
+  $('#nextSpot').innerHTML = (sp ? spotHTML(sp, true) : `<p style="font-weight:700">解放されたスポットは全部行ったよ！すごい！</p>`)
+    + (n < SPOTS.length ? `<p class="tiny">あと ${left}分 アンプラグすると、新しいスポットが解放されるよ。</p>` : '');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-tm]'); if (b) { teamMode = b.dataset.tm; renderHome(); } });
+
+/* ---------- タイマー ---------- */
+const MINS = [10, 15, 20, 30, 45, 60, 90, 120];
+function prevPts(m) { const R = CONFIG.rules; return m * R.perMin + R.clearBonus + R.noTouchBonus; }
+function renderTimer() {
+  const p = S.pref;
+  $('#acts').innerHTML = ACTS.map(a => `<button class="chip" data-act="${a.id}" aria-pressed="${p.act === a.id}"><i style="background:${a.c}"></i>${esc(a.name)}</button>`).join('');
+  $('#mins').innerHTML = MINS.map(m => `<button class="chip" data-min="${m}" aria-pressed="${p.min === m}">${m}分</button>`).join('');
+  $('#minR').value = p.min; $('#minV').textContent = p.min; $('#prevPt').textContent = prevPts(p.min);
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'), m = e.target.closest('[data-min]');
+  if (a) { S.pref.act = a.dataset.act; save(); renderTimer(); }
+  if (m) { S.pref.min = +m.dataset.min; save(); renderTimer(); }
 });
+$('#minR').addEventListener('input', e => { S.pref.min = +e.target.value; $('#minV').textContent = S.pref.min; $('#prevPt').textContent = prevPts(S.pref.min);
+  $$('[data-min]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.min === S.pref.min)); });
+$('#minR').addEventListener('change', save);
+
+let tick = null;
+const C = 2 * Math.PI * 112;
+$('#arc').setAttribute('stroke-dasharray', C);
+$('#go').addEventListener('click', () => {
+  unlockAudio();
+  S.running = {start: Date.now(), min: S.pref.min, act: S.pref.act, peeks: 0, hid: false}; save(); openRun();
+});
+function openRun() {
+  const r = S.running; $('#run').hidden = false; lockBody();
+  $('#runAct').textContent = actOf(r.act).name; $('#runMasc').innerHTML = plug('sleep'); $('#runPeek').textContent = r.peeks;
+  $('#runMsg').className = ''; $('#runMsg').textContent = 'スマホを伏せて置こう。時間になったら画面を開いてね。';
+  clearInterval(tick); tick = setInterval(updRun, 500); updRun();
+}
+function updRun() {
+  const r = S && S.running; if (!r) return;
+  const total = r.min * 60000, left = r.start + total - Date.now();
+  if (left <= 0) { finish(); return; }
+  const s = Math.ceil(left / 1000);
+  $('#runT').textContent = Math.floor(s / 60) + ':' + pad(s % 60);
+  $('#arc').setAttribute('stroke-dashoffset', C * (1 - left / total));
+}
+document.addEventListener('visibilitychange', () => {
+  const r = S && S.running; if (!r) return;
+  if (document.visibilityState === 'hidden') { r.hid = true; save(); return; }
+  if (Date.now() >= r.start + r.min * 60000) { finish(); return; }
+  if (r.hid && Date.now() - r.start > 5000) {
+    r.peeks++; save(); $('#runPeek').textContent = r.peeks;
+    const left = Math.ceil((r.start + r.min * 60000 - Date.now()) / 60000);
+    $('#runMsg').className = 'warn'; $('#runMsg').textContent = `おっと、のぞき見！あと${left}分、スマホを置いておこう。`;
+  }
+  r.hid = false; updRun();
+});
+function closeRun() { clearInterval(tick); $('#run').hidden = true; lockBody(); }
+function finish() {
+  const r = S.running; if (!r) return;
+  S.running = null; closeRun();
+  const st0 = stats(), lv0 = levelIdx(S.points), sp0 = unlocked(st0.total), R = CONFIG.rules;
+  const firstToday = !st0.byDay[key(new Date(r.start))];
+  const streakNow = firstToday ? 1 + runLen(st0.byDay, new Date(r.start - 86400000)) : st0.streak;
+  const parts = [[`${r.min}分アンプラグ`, r.min * R.perMin], ['達成ボーナス', R.clearBonus]];
+  if (!r.peeks) parts.push(['のぞき見ゼロ ボーナス', R.noTouchBonus]);
+  if (firstToday && streakNow > 1) parts.push([`${streakNow}日連続ボーナス`, Math.min(R.streakMax, (streakNow - 1) * R.streakStep)]);
+  const pts = parts.reduce((a, p) => a + p[1], 0);
+  const sess = {id:rid(), date:key(new Date(r.start)), at:r.start, min:r.min, act:r.act, peeks:r.peeks, ok:true, pts, enjoy:null};
+  S.sessions.push(sess); S.tickets++; addPoints(pts, 'タイマー達成');
+  const nb = earn(), st = stats(), lv = levelIdx(S.points), sp = unlocked(st.total);
+  save(); queueSync(); chime(); renderAll();
+  const news = [];
+  if (lv > lv0) news.push(`称号アップ！「${TITLES[lv].name}」`);
+  nb.forEach(b => news.push(`バッジGET！「${b.name}」`));
+  if (sp > sp0) news.push(`新しいスポット解放！「${SPOTS[sp - 1].name}」`);
+  $('#resBox').innerHTML = `<div class="masc" style="width:120px">${plug('happy')}</div><h2>達成！</h2>
+    <p class="gotpt">+${pts}pt GET!</p>
+    <div class="brk">${parts.map(p => `<p><span>${esc(p[0])}</span><b>+${p[1]}</b></p>`).join('')}<p><span>ゲーム券</span><b>+1枚</b></p></div>
+    ${news.map(n => `<p class="newx">${esc(n)}</p>`).join('')}
+    <p style="font-weight:900;margin-top:4px">スマホを置いた時間、楽しめた？</p>
+    <div class="enj">${[[2, 'たのしかった'], [1, 'ふつう'], [0, 'いまいち']].map(([v, l]) => `<button class="btn" data-enj="${v}" aria-pressed="false">${l}</button>`).join('')}</div>
+    <div class="mrow">${sp > sp0 ? '<button class="btn" data-close-go="fuchu">スポットを見る</button>' : ''}<button class="btn p" data-close-go="home">OK</button></div>`;
+  $('#resBox').dataset.sid = sess.id;
+  $('#res').hidden = false; lockBody();
+}
+$('#quit').addEventListener('click', async () => {
+  const yes = await ask('本当にやめる？', 'ここでやめると、この回のポイントは0になるよ。きろくには「中断」として残ります。', 'やめる', 'つづける');
+  const r = S.running; if (!yes || !r) return;
+  const done = Math.floor((Date.now() - r.start) / 60000);
+  S.sessions.push({id:rid(), date:key(new Date(r.start)), at:r.start, min:r.min, done, act:r.act, peeks:r.peeks, ok:false, pts:0, enjoy:null});
+  S.running = null; save(); closeRun(); queueSync(); renderAll();
+  $('#resBox').innerHTML = `<div class="masc" style="width:110px">${plug('sad')}</div><h2>また挑戦しよう</h2>
+    <p>${done}分はスマホを置けたよ。短い時間からでOK。まずは10分からやってみよう。</p>
+    <div class="mrow"><button class="btn p" data-close-go="timer">OK</button></div>`;
+  $('#res').hidden = false; lockBody();
+});
+$('#res').addEventListener('click', e => {
+  const en = e.target.closest('[data-enj]'), cl = e.target.closest('[data-close-go]');
+  if (en) { const s = S.sessions.find(x => x.id === $('#resBox').dataset.sid); if (s) { s.enjoy = +en.dataset.enj; save(); queueSync(); }
+    $$('[data-enj]').forEach(b => b.setAttribute('aria-pressed', b === en)); }
+  if (cl) { $('#res').hidden = true; lockBody(); go(cl.dataset.closeGo); renderAll(); }
+});
+
+/* ---------- ミニゲーム ---------- */
+const GAMES = [
+  {id:'notice', name:'通知ガマン30', desc:'本や友だちなど「リアルのもの」だけタップ。スマホの通知はガマン！30秒の反射ゲーム。', unit:'点',
+   pic:`<div style="display:flex;gap:10px;align-items:center"><span class="it real" style="width:60px;height:60px;display:grid;place-items:center;animation:none">本</span><span class="it ntf" style="width:130px;animation:none"><s style="background:#e8336f"></s>おすすめ動画<u>1</u></span></div>`},
+  {id:'just', name:'ぴったり10秒', desc:'見えなくなった時計を頭の中で数えて、ちょうど10秒で止めよう。3回チャレンジ。', unit:'秒差',
+   pic:`<span style="font-family:var(--f1);font-size:44px">10.00</span>`},
+  {id:'memory', name:'府中スポット神経衰弱', desc:'同じスポットのカードを2枚そろえよう。少ない回数でそろえるほど高得点。', unit:'回',
+   pic:`<div style="display:flex;gap:8px">${SPOTS.slice(0, 3).map(s => `<span class="stamp" style="color:${s.c};width:52px;height:52px;font-size:24px">${s.k}</span>`).join('')}</div>`}
+];
+function practiceLeft() { if (S.practice.d !== today()) S.practice = {d: today(), n: 0}; return Math.max(0, CONFIG.practicePerDay - S.practice.n); }
+function renderGame() {
+  $('#tixN').textContent = S.tickets; $('#tixBig').textContent = S.tickets;
+  const pl = practiceLeft();
+  $('#glist').innerHTML = GAMES.map(g => {
+    const b = S.best[g.id];
+    return `<div class="card gcard"><h3>${g.name}</h3><div class="gpic">${g.pic}</div><p style="font-size:15px">${g.desc}</p>
+      <p class="best">ベスト：${b == null ? 'まだなし' : (g.id === 'just' ? b.toFixed(2) + '秒差' : b + g.unit)}</p>
+      <div class="gbtns"><button class="btn p" data-play="${g.id}" data-mode="ticket" ${S.tickets ? '' : 'disabled'}>券で遊ぶ（ポイントつき）</button>
+      <button class="btn" data-play="${g.id}" data-mode="practice" ${pl ? '' : 'disabled'}>練習（あと${pl}回）</button></div></div>`;
+  }).join('');
+}
+let gameStop = null;
+document.addEventListener('click', e => { const b = e.target.closest('[data-play]'); if (b && !b.disabled) startGame(b.dataset.play, b.dataset.mode); });
+function startGame(id, mode) {
+  if (mode === 'ticket') { if (!S.tickets) return; S.tickets--; } else { if (!practiceLeft()) return; S.practice.n++; }
+  save(); renderAll();
+  const g = GAMES.find(x => x.id === id);
+  $('#pTitle').textContent = g.name + (mode === 'practice' ? '（練習）' : '');
+  $('#play').hidden = false; lockBody();
+  ({notice:gNotice, just:gJust, memory:gMemory})[id](mode);
+}
+function closeGame() { if (gameStop) gameStop(); gameStop = null; $('#play').hidden = true; lockBody(); renderAll(); }
+$('#pClose').addEventListener('click', closeGame);
+function endGame(id, mode, score, pts, line) {
+  gameStop = null;
+  const g = GAMES.find(x => x.id === id), b = S.best[id];
+  const better = id === 'notice' ? (b == null || score > b) : (b == null || score < b);
+  if (better) S.best[id] = score;
+  let ptsLine = '練習なのでポイントはなし';
+  if (mode === 'ticket') { S.games.push({g:id, score, pts, at:Date.now()}); save(); gained(pts, 'ミニゲーム'); ptsLine = `+${pts}pt GET！`; } else save();
+  const again = mode === 'ticket' ? (S.tickets ? 'ticket' : practiceLeft() ? 'practice' : '') : (practiceLeft() ? 'practice' : S.tickets ? 'ticket' : '');
+  $('#pg').innerHTML = `<div class="card gres pop"><div class="masc" style="width:110px">${plug(pts >= 6 ? 'happy' : 'smile')}</div>
+    <h2 style="font-size:30px">${esc(line)}</h2>${better ? '<p class="newx" style="text-align:center">ベスト記録こうしん！</p>' : ''}
+    <p class="${mode === 'ticket' ? 'gotpt' : ''}" style="${mode === 'ticket' ? 'font-size:40px' : 'font-weight:700'}">${esc(ptsLine)}</p>
+    <div class="mrow"><button class="btn" id="gAgain" ${again ? '' : 'disabled'}>もう1回${again === 'ticket' ? '（券）' : again ? '（練習）' : ''}</button><button class="btn p" id="gEnd">とじる</button></div>
+    <p class="tiny">遊びすぎ注意！ゲームはタイマーのごほうびだよ。</p></div>`;
+  $('#gEnd').onclick = closeGame;
+  $('#gAgain').onclick = () => again && startGame(id, again);
+}
+
+function gNotice(mode) {
+  $('#pg').innerHTML = `<div class="gbar"><span>スコア <b id="gs">0</b></span><span>のこり <b id="gt">30</b> 秒</span></div><div class="tbar"><i id="gtb"></i></div>
+    <div class="ngrid" id="ng">${'<div class="cell"></div>'.repeat(12)}</div>
+    <p style="text-align:center;font-weight:700">オレンジの丸（リアル）はタップ ／ 通知はガマン（−2点）</p>`;
+  const cells = $$('#ng .cell'), dur = 30000, t0 = performance.now();
+  let score = 0, alive = true, sp = null, raf = 0;
+  const upd = () => $('#gs').textContent = score;
+  function spawn() {
+    if (!alive) return;
+    const el = performance.now() - t0, free = cells.filter(c => !c.firstChild);
+    if (free.length) {
+      const c = free[Math.random() * free.length | 0], real = Math.random() < .58, b = document.createElement('button');
+      if (real) { b.className = 'it real'; b.textContent = REAL[Math.random() * REAL.length | 0]; }
+      else { const n = NOTIF[Math.random() * NOTIF.length | 0]; b.className = 'it ntf'; b.innerHTML = `<s style="background:${n[1]}"></s>${esc(n[0])}<u>${esc(n[2])}</u>`; }
+      b.setAttribute('aria-label', real ? 'リアル：' + b.textContent : '通知');
+      c.appendChild(b);
+      const life = 1350 - Math.min(650, el / 45), to = setTimeout(() => b.remove(), life);
+      b.addEventListener('pointerdown', ev => {
+        ev.preventDefault(); clearTimeout(to); if (b.classList.contains('hit')) return;
+        if (real) score++; else { score = Math.max(0, score - 2); $('#ng').classList.remove('shake'); void $('#ng').offsetWidth; $('#ng').classList.add('shake'); try { navigator.vibrate && navigator.vibrate(80); } catch (e) {} }
+        b.classList.add('hit'); setTimeout(() => b.remove(), 150); upd();
+      });
+    }
+    sp = setTimeout(spawn, Math.max(360, 820 - el / 38));
+  }
+  function loop() {
+    const left = dur - (performance.now() - t0);
+    if (!$('#gt')) return;
+    $('#gt').textContent = Math.max(0, Math.ceil(left / 1000)); $('#gtb').style.width = Math.max(0, left / dur * 100) + '%';
+    if (left <= 0) { stop(); endGame('notice', mode, score, Math.min(10, Math.round(score / 2.5)), `スコア ${score}点`); return; }
+    raf = requestAnimationFrame(loop);
+  }
+  function stop() { alive = false; clearTimeout(sp); cancelAnimationFrame(raf); }
+  gameStop = stop; spawn(); loop();
+}
+
+function gJust(mode) {
+  let tries = 0, best = null, running = false, t0 = 0, raf = 0;
+  $('#pg').innerHTML = `<div class="card" style="text-align:center"><p style="font-weight:700">3秒たつと時計が消えるよ。10.00秒ぴったりで止めよう！</p>
+    <p class="jt" id="jt">0.00</p><p id="jmsg" style="font-weight:900;min-height:1.6em"></p></div>
+    <button class="jbtn" id="jb">スタート</button><p style="text-align:center;font-weight:700">チャレンジ <span id="jn">1</span> / 3　ベスト <span id="jbest">-</span></p>`;
+  function loop() { const el = (performance.now() - t0) / 1000; $('#jt').textContent = el < 3 ? el.toFixed(2) : '?.??'; raf = requestAnimationFrame(loop); }
+  $('#jb').onclick = () => {
+    if (!running) { running = true; t0 = performance.now(); $('#jb').textContent = 'ストップ'; $('#jb').classList.add('stop'); $('#jmsg').textContent = ''; loop(); return; }
+    running = false; cancelAnimationFrame(raf);
+    const el = (performance.now() - t0) / 1000, d = Math.abs(el - 10); tries++;
+    best = best == null ? d : Math.min(best, d);
+    $('#jt').textContent = el.toFixed(2);
+    $('#jmsg').textContent = d < .1 ? 'ほぼぴったり！天才！' : d < .5 ? 'おしい！' : el < 10 ? 'ちょっと早い！' : 'ちょっとおそい！';
+    $('#jbest').textContent = best.toFixed(2) + '秒差'; $('#jb').classList.remove('stop');
+    if (tries >= 3) { $('#jb').disabled = true; $('#jb').textContent = '結果へ';
+      setTimeout(() => { const p = best <= .05 ? 10 : best <= .15 ? 8 : best <= .3 ? 6 : best <= .6 ? 4 : best <= 1 ? 2 : 1;
+        endGame('just', mode, +best.toFixed(2), p, `ベスト ${best.toFixed(2)}秒差`); }, 900); }
+    else { $('#jn').textContent = tries + 1; $('#jb').textContent = 'スタート'; }
+  };
+  gameStop = () => cancelAnimationFrame(raf);
+}
+
+function gMemory(mode) {
+  const pick = shuffle(SPOTS.slice()).slice(0, 6), cards = shuffle([...pick, ...pick]);
+  let open = [], got = 0, moves = 0, lock = false;
+  $('#pg').innerHTML = `<div class="gbar"><span>めくった回数 <b id="mv">0</b></span><span>そろった <b id="mg">0</b> / 6</span></div>
+    <div class="mgrid" id="mg2">${cards.map((s, i) => `<button class="mc" data-i="${i}" aria-label="カード${i + 1}"></button>`).join('')}</div>`;
+  const face = s => `<span class="stamp" style="color:${s.c}">${s.k}</span><span>${esc(s.name)}</span>`;
+  $('#mg2').onclick = e => {
+    const b = e.target.closest('.mc'); if (!b || lock || b.classList.contains('up') || b.classList.contains('got')) return;
+    const s = cards[+b.dataset.i]; b.classList.add('up'); b.innerHTML = face(s); open.push(b);
+    if (open.length < 2) return;
+    moves++; $('#mv').textContent = moves;
+    const [a, c] = open; open = [];
+    if (cards[+a.dataset.i].id === cards[+c.dataset.i].id) {
+      a.classList.replace('up', 'got'); c.classList.replace('up', 'got'); got++; $('#mg').textContent = got;
+      if (got === 6) setTimeout(() => { const p = moves <= 8 ? 10 : moves <= 10 ? 8 : moves <= 13 ? 6 : moves <= 17 ? 4 : 2; endGame('memory', mode, moves, p, `${moves}回でクリア！`); }, 700);
+    } else { lock = true; setTimeout(() => { [a, c].forEach(x => { x.classList.remove('up'); x.innerHTML = ''; }); lock = false; }, 750); }
+  };
+  gameStop = () => {};
+}
+
+/* ---------- 府中スポット ---------- */
+const mapUrl = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.name + ' 東京都府中市');
+function spotHTML(s, open) {
+  const went = S.spots[s.id];
+  return `<div class="spot${open ? '' : ' off'}"><span class="stamp" style="color:${s.c}">${open ? s.k : '？'}</span><div>
+    <h3>${open ? esc(s.name) : 'まだひみつ'}</h3><p>${s.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</p>
+    ${open ? `<p style="font-size:15px">${esc(s.desc)}</p><p class="mission">ミッション：${esc(s.mission)}</p>
+      <div class="sbtns">${went ? `<span class="done">行ったよ！（${new Date(went).toLocaleDateString('ja-JP')}）</span>`
+        : `<button class="btn p" data-visit="${s.id}">行ってみた！ +${CONFIG.rules.spotVisit}pt</button>`}
+      <a class="btn" href="${mapUrl(s)}" target="_blank" rel="noopener">地図で見る</a></div>`
+      : `<p class="tiny">アンプラグの時間がたまると解放されるよ</p>`}</div></div>`;
+}
+function renderFuchu() {
+  const st = stats(), n = unlocked(st.total);
+  $('#spOpen').textContent = n; $('#spAll').textContent = SPOTS.length; $('#spGo').textContent = Object.keys(S.spots).length;
+  $('#spNext').textContent = n < SPOTS.length ? `次の解放まで あと${CONFIG.spotEvery * n - st.total}分` : 'ぜんぶ解放！';
+  $('#spotList').innerHTML = SPOTS.map((s, i) => `<div class="card">${spotHTML(s, i < n)}</div>`).join('');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-visit]'); if (!b) return;
+  const s = SPOTS.find(x => x.id === b.dataset.visit); if (!s || S.spots[s.id]) return;
+  if (!await ask(`${s.name}に行ってみた？`, '自分で申告するしくみです。正直にね！スマホを置いて楽しめたかな？', '行った！', 'まだ')) return;
+  S.spots[s.id] = Date.now(); gained(CONFIG.rules.spotVisit, 'スポット：' + s.name);
+});
+
+/* ---------- きろく ---------- */
+function lineChart(svg, pts, o) {
+  svg._draw = () => {
+    const W = Math.max(260, svg.clientWidth || 320), H = 190, L = 44, Rr = 12, T = 22, B = 28;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
+    if (!pts.length) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle">まだデータがありません</text>`; return; }
+    const vs = pts.map(p => p.v).concat(o.base != null ? [o.base] : []);
+    let mx = Math.max(...vs) * 1.18 || 1; const mn = 0;
+    const x = i => pts.length === 1 ? (L + W - Rr) / 2 : L + i * (W - L - Rr) / (pts.length - 1);
+    const y = v => H - B - (v - mn) / (mx - mn) * (H - T - B);
+    let s = `<line x1="${L}" x2="${W - Rr}" y1="${H - B}" y2="${H - B}" stroke="currentColor" stroke-width="2"/>`;
+    [0, .5, 1].forEach(f => { const v = mx / 1.18 * f; s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${esc(o.fmt(Math.round(v)))}</text>`; if (f) s += `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".12"/>`; });
+    if (o.base != null) s += `<line x1="${L}" x2="${W - Rr}" y1="${y(o.base)}" y2="${y(o.base)}" stroke="var(--pk)" stroke-width="2" stroke-dasharray="6 5"/><text x="${W - Rr}" y="${y(o.base) - 6}" text-anchor="end" style="fill:var(--pk)">${esc(o.baseLabel)}</text>`;
+    const d = pts.map((p, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(p.v).toFixed(1)).join('');
+    if (o.area) s += `<path d="${d}L${x(pts.length - 1)} ${H - B}L${x(0)} ${H - B}Z" fill="${o.color}" opacity=".18"/>`;
+    s += `<path d="${d}" fill="none" stroke="${o.color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const step = Math.ceil(pts.length / 7);
+    pts.forEach((p, i) => {
+      s += `<circle cx="${x(i)}" cy="${y(p.v)}" r="4.5" fill="var(--card)" stroke="${o.color}" stroke-width="3"/>`;
+      if ((pts.length - 1 - i) % step === 0) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(p.l)}</text>`;
+    });
+    const lp = pts[pts.length - 1]; s += `<text x="${Math.min(x(pts.length - 1), W - Rr - 4)}" y="${y(lp.v) - 10}" text-anchor="end" style="fill:var(--ink);font-size:13px">${esc(o.fmt(lp.v))}</text>`;
+    svg.innerHTML = s;
+  };
+  svg._draw();
+  if (!svg._ro) { svg._ro = new ResizeObserver(() => svg._draw && svg._draw()); svg._ro.observe(svg); }
+}
+const md = k => { const [, m, d] = k.split('-'); return +m + '/' + +d; };
+function renderLog() {
+  const st = stats();
+  $('#sTotal').textContent = st.total; $('#sOk').textContent = st.okN; $('#sPerfect').textContent = st.perfect;
+  $('#sEnjoy').textContent = st.enjoyN ? Math.round(st.enjoyYes / st.enjoyN * 100) + '%' : '-';
+  // 7日間
+  const days = [6, 5, 4, 3, 2, 1, 0].map(dayAgo), vals = days.map(d => st.byDay[key(d)] || 0), g = CONFIG.dailyGoal;
+  const max = Math.max(g * 1.5, ...vals), sum = vals.reduce((a, b) => a + b, 0);
+  $('#weekTitle').textContent = sum ? `この7日間で ${hm(sum)} スマホを置いた` : 'この7日間のアンプラグ';
+  $('#week').innerHTML = vals.map(v => `<div class="col"><span>${v || ''}</span><i class="${v >= g ? 'hit' : ''}" style="height:calc((100% - 20px) * ${v / max})"></i></div>`).join('')
+    + `<div class="goal" style="bottom:calc((100% - 20px) * ${g / max})"><span>目標${g}分</span></div>`;
+  $('#weekDays').innerHTML = days.map((d, i) => `<span>${i === 6 ? '今日' : WD[d.getDay()]}</span>`).join('');
+  // スクリーンタイム
+  const ks = Object.keys(S.screen).sort().slice(-14), sp = ks.map(k => ({l: md(k), v: S.screen[k]}));
+  const fmtH = v => v >= 60 ? (v / 60).toFixed(v % 60 ? 1 : 0) + 'h' : v + '分';
+  const ref = S.baseline != null ? S.baseline : (sp[0] ? sp[0].v : null);
+  if (sp.length && ref != null && (S.baseline != null || sp.length > 1)) {
+    const diff = ref - sp[sp.length - 1].v;
+    $('#scrTitle').textContent = diff > 0 ? `スクリーンタイムが はじめより ${hm(diff)} へった` : diff < 0 ? `スクリーンタイムが はじめより ${hm(-diff)} ふえた` : 'スクリーンタイムは はじめと同じ';
+  } else $('#scrTitle').textContent = 'スクリーンタイムの変化';
+  lineChart($('#scrChart'), sp, {color:'var(--b)', fmt:fmtH, base:S.baseline, baseLabel:'はじめ（自己申告）'});
+  // ポイントの伸び
+  const daily = {}; S.log.forEach(l => { const k = key(new Date(l.at)); daily[k] = (daily[k] || 0) + l.n; });
+  const d14 = Array.from({length: 14}, (_, i) => key(dayAgo(13 - i)));
+  let run = S.points - d14.reduce((a, k) => a + (daily[k] || 0), 0);
+  const pp = d14.map(k => { run += daily[k] || 0; return {l: md(k), v: run}; });
+  const gain14 = d14.reduce((a, k) => a + (daily[k] || 0), 0);
+  $('#ptTitle').textContent = gain14 ? `2週間で +${gain14}pt アップ` : 'ポイントの伸び';
+  lineChart($('#ptChart'), S.log.length ? pp : [], {color:'var(--o)', fmt:v => v + 'pt', area:true});
+  // なにをして過ごした
+  const by = {}; S.sessions.filter(s => s.ok).forEach(s => by[s.act] = (by[s.act] || 0) + s.min);
+  const am = Math.max(1, ...Object.values(by));
+  $('#actBars').innerHTML = Object.keys(by).length ? ACTS.filter(a => by[a.id]).sort((a, b) => by[b.id] - by[a.id]).map(a => `<div class="ab"><span>${esc(a.name)}</span><span class="bar"><i style="width:${by[a.id] / am * 100}%;background:${a.c}"></i></span><span>${hm(by[a.id])}</span></div>`).join('')
+    : '<p class="empty">タイマーを達成すると、ここに表示されるよ</p>';
+  // 称号
+  const li = levelIdx(S.points);
+  $('#ladder').innerHTML = TITLES.map((t, i) => `<p class="${i === li ? 'now' : i < li ? 'past' : ''}"><span>${esc(t.name)}</span><span>${t.pt}pt〜</span></p>`).join('');
+  // バッジ
+  const nb = Object.keys(S.badges).length;
+  $('#bdTitle').textContent = `バッジ ${nb} / ${BADGES.length}`;
+  $('#badges').innerHTML = BADGES.map(b => `<div class="bd${S.badges[b.id] ? '' : ' off'}"><span class="stamp">${S.badges[b.id] ? b.k : '？'}</span>${esc(b.name)}<br><span style="font-weight:500">${esc(b.desc)}</span></div>`).join('');
+  // 履歴
+  const hs = S.sessions.slice().sort((a, b) => b.at - a.at).slice(0, 20);
+  $('#hist').innerHTML = hs.length ? hs.map(s => { const d = new Date(s.at);
+    return `<p><span>${d.getMonth() + 1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</span><span>${esc(actOf(s.act).name)} ${s.min}分${s.peeks ? `（のぞき見${s.peeks}）` : ''}</span>${s.ok ? `<span class="ok">+${s.pts}pt</span>` : `<span class="ng">中断 ${s.done}分</span>`}</p>`; }).join('')
+    : '<p class="empty" style="display:block">まだきろくがありません。タイマーからはじめよう！</p>';
+}
+$('#scrH').innerHTML = Array.from({length: 17}, (_, i) => `<option value="${i}">${i}</option>`).join('');
+$('#scrM').innerHTML = [0, 10, 20, 30, 40, 50].map(m => `<option value="${m}">${m}</option>`).join('');
+$('#scrH').value = 3;
+$('#scrSave').addEventListener('click', () => {
+  const k = key(dayAgo(+$('#scrDay').value)), m = +$('#scrH').value * 60 + +$('#scrM').value, first = S.screen[k] == null;
+  S.screen[k] = m; save();
+  if (first) gained(CONFIG.rules.screenLog, 'スクリーンタイム記録'); else { queueSync(); renderAll(); toast('記録を上書きしました'); }
+});
+
+/* ---------- 設定 ---------- */
+function renderSet() {
+  $('#nickIn').value = S.nick;
+  $('#teamSet').innerHTML = TEAMS.map(t => `<button class="tbtn" data-team="${t.id}" aria-pressed="${S.team === t.id}"><span class="dot" style="background:${t.c}"></span>${esc(t.name)}</button>`).join('');
+  const f = [[CONFIG.FORM_PRE, 'はじめのアンケート'], [CONFIG.FORM_POST, 'おわりのアンケート']].filter(x => /^https:\/\//.test(x[0]));
+  $('#formsCard').hidden = !f.length;
+  $('#forms').innerHTML = f.map(x => `<a class="btn" href="${esc(x[0])}" target="_blank" rel="noopener">${x[1]}</a>`).join('');
+  const R = CONFIG.rules;
+  $('#rules').innerHTML = [['タイマー 1分', R.perMin + 'pt'], ['タイマー達成ボーナス', '+' + R.clearBonus + 'pt'], ['のぞき見ゼロ ボーナス', '+' + R.noTouchBonus + 'pt'],
+    ['連続日数ボーナス（その日はじめての達成）', `1日ごとに+${R.streakStep}（最大${R.streakMax}）`], ['途中でやめた', '0pt（きろくは残る）'],
+    ['スポットに行ってみた', '+' + R.spotVisit + 'pt'], ['スクリーンタイムを記録（1日1回）', '+' + R.screenLog + 'pt'],
+    ['ミニゲーム（ゲーム券1枚）', '1〜10pt'], ['ゲーム券', 'タイマー達成で1枚'], ['スポット解放', CONFIG.spotEvery + '分ごとに1か所']]
+    .map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('') + '<p class="tiny">ズルをしないのがアンプラグのルール。自分のための時間だよ。</p>';
+}
+$('#openSet').addEventListener('click', () => { if (!S || !S.team) return; renderSet(); $('#set').hidden = false; lockBody(); });
+$('#setClose').addEventListener('click', () => { $('#set').hidden = true; lockBody(); renderAll(); });
+$('#nickSave').addEventListener('click', () => { S.nick = $('#nickIn').value.trim().slice(0, 12); save(); toast('ニックネームを保存しました'); renderAll(); });
+$('#teamSet').addEventListener('click', async e => {
+  const b = e.target.closest('[data-team]'); if (!b || b.dataset.team === S.team) return;
+  if (!await ask('チームを変える？', `「${teamOf(b.dataset.team).name}」に変えると、あなたのポイントは新しいチームに入ります。`, '変える', 'やめる')) return;
+  S.team = b.dataset.team; save(); queueSync(); renderSet(); renderAll(); toast('チームを変えました');
+});
+$('#demoBtn').addEventListener('click', async () => {
+  if (!await ask('お試しデータを入れる？', '説明用に、1週間分の見本のきろくを追加します。今のきろくに足されます。あとで「記録をぜんぶ消す」で消せます。', '入れる', 'やめる')) return;
+  const acts = ['study', 'sport', 'read', 'out', 'talk', 'family', 'hobby', 'sleep'], ms = [20, 30, 45, 30, 60, 15], scr = [262, 248, 251, 224, 207, 193];
+  for (let i = 6; i >= 1; i--) {
+    const d = dayAgo(i); d.setHours(19, 0, 0, 0);
+    for (let k = 0; k < (i % 3 === 0 ? 2 : 1); k++) {
+      const min = ms[(i + k) % 6], pk = (i + k) % 4 === 0 ? 1 : 0, pts = min + 10 + (pk ? 0 : 5), at = d.getTime() + k * 7200000;
+      S.sessions.push({id:rid(), date:key(d), at, min, act:acts[(i * 3 + k) % 8], peeks:pk, ok:true, pts, enjoy:(i + k) % 5 === 0 ? 1 : 2});
+      S.log.push({at, n:pts, why:'お試し'}); S.points += pts; S.tickets++;
+    }
+    S.screen[key(d)] = scr[6 - i];
+  }
+  if (S.baseline == null) S.baseline = 270;
+  S.demo = true; earn(); save(); renderSet(); renderAll(); toast('お試しデータを入れました');
+});
+$('#resetBtn').addEventListener('click', async () => {
+  if (!await ask('ぜんぶ消す？', 'この端末のきろく・ポイント・バッジがすべて消えます。元にはもどせません。', '消す', 'やめる')) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  S = null; $('#set').hidden = true; onboard(0);
+});
+
+/* ---------- はじめての人 ---------- */
+let ob = {nick:'', team:'', base:null};
+function onboard(step) {
+  $('#onb').hidden = false; lockBody();
+  const el = $('#onbIn');
+  if (step === 0) {
+    el.innerHTML = `<div class="masc" style="width:150px">${plug('happy')}</div><h1>アンプラグ</h1>
+      <p class="lead">スマホを置いた時間が、ポイントになる。</p>
+      <div class="steps3"><p><b>1</b>タイマーをセットして、スマホを伏せて置く</p><p><b>2</b>達成したらポイントGET。チームで競おう</p><p><b>3</b>ごほうびのミニゲームと、府中のおすすめスポット</p></div>
+      <button class="btn p big" id="ob1">はじめる</button><p style="font-size:13px;font-weight:700">明星高校「アンプラグ」がつくった、府中の中高生のためのアプリです</p>`;
+    $('#ob1').onclick = () => onboard(1);
+  } else if (step === 1) {
+    el.innerHTML = `<h1 style="font-size:40px">チームをえらぼう</h1>
+      <div class="card"><h3 class="h3">ニックネーム（なくてもOK）</h3><div class="field"><input id="obNick" maxlength="12" placeholder="本名は入れないでね" autocomplete="off" value="${esc(ob.nick)}"></div></div>
+      <div class="card"><h3 class="h3">チーム</h3><div class="tgrid" id="obTeams">${TEAMS.map(t => `<button class="tbtn" data-ot="${t.id}" aria-pressed="${ob.team === t.id}"><span class="dot" style="background:${t.c}"></span>${esc(t.name)}</button>`).join('')}</div></div>
+      <button class="btn p big" id="ob2" ${ob.team ? '' : 'disabled'}>つぎへ</button>`;
+    $('#obTeams').onclick = e => { const b = e.target.closest('[data-ot]'); if (!b) return; ob.team = b.dataset.ot; $$('[data-ot]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ob2').disabled = false; };
+    $('#obNick').oninput = e => ob.nick = e.target.value;
+    $('#ob2').onclick = () => onboard(2);
+  } else {
+    const opts = [[30, '1時間未満'], [90, '1〜2時間'], [150, '2〜3時間'], [210, '3〜4時間'], [270, '4〜5時間'], [330, '5時間以上']];
+    el.innerHTML = `<h1 style="font-size:36px">ふだんのスマホ時間は？</h1>
+      <div class="card"><p style="font-weight:700;margin-bottom:10px">1日にどれくらいスマホを使ってる？だいたいでOK。あとで「はじめより何分へったか」をグラフで見られるよ。</p>
+      <div class="bl" id="obBase">${opts.map(o => `<button class="tbtn" data-ob="${o[0]}" aria-pressed="${ob.base === o[0]}" style="justify-content:center">${o[1]}</button>`).join('')}</div>
+      <p class="tiny">iPhoneは「設定」→「スクリーンタイム」、Androidは設定の「Digital Wellbeing」で見られるよ。</p></div>
+      ${/^https:\/\//.test(CONFIG.FORM_PRE) ? `<a class="btn" href="${esc(CONFIG.FORM_PRE)}" target="_blank" rel="noopener">はじめのアンケートに答える</a>` : ''}
+      <button class="btn p big" id="ob3">アンプラグ、スタート！</button><button class="btn" id="obSkip" style="background:transparent;border-color:#1f2747;color:#1f2747">あとで</button>`;
+    $('#obBase').onclick = e => { const b = e.target.closest('[data-ob]'); if (!b) return; ob.base = +b.dataset.ob; $$('[data-ob]').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+    const done = () => {
+      S = fresh(); S.nick = ob.nick.trim().slice(0, 12); S.team = ob.team; S.baseline = ob.base; save();
+      $('#onb').hidden = true; lockBody(); fetchTeams(); queueSync(); show('home'); renderAll(); toast('ようこそ！まずはタイマーで10分からやってみよう');
+    };
+    $('#ob3').onclick = done; $('#obSkip').onclick = () => { ob.base = null; done(); };
+  }
+}
+
+/* ---------- 起動 ---------- */
+$('#logoMasc').innerHTML = plug('smile');
+if (!S || !S.team) { S = null; onboard(0); }
+else {
+  show(location.hash.slice(1) || 'home'); renderAll(); fetchTeams();
+  if (S.running) { if (Date.now() >= S.running.start + S.running.min * 60000) finish(); else openRun(); }
+}
+window.addEventListener('pageshow', () => { if (S && S.running) updRun(); });
+}
 </script>
+<!-- 明星チャレンジ：体験者数を数えるためだけの読みこみ（画面は変えない） -->
+<script src="../assets/config.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>try { KOBO.track('unplug'); } catch (e) { }</script>
 </body>
 </html>
