@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>アイデア・プロンプト投稿｜明星チャレンジ</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="../assets/kobo.css">
+<style>
+.examples details { border-bottom: 1px dashed var(--line); padding: 6px 0; }
+.examples summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
+.examples pre { white-space: pre-wrap; font-family: inherit; background: #FFFBEA; padding: 10px 12px; border-radius: 10px; margin: 6px 0; font-size: 15px; }
+.sent li { margin-bottom: 6px; font-size: 15px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="topbar">
+  <a class="back" href="../">← ポータル</a>
+  <span class="title">アイデア・プロンプト投稿</span>
+</div>
+<div class="wrap narrow">
+  <p id="demo" class="demo" hidden>お試しモード：送った内容はこの端末の中だけに保存されます。</p>
+  <main id="main">
+    <h1><span class="mark">アイデア・プロンプト投稿</span></h1>
+    <p>「こんな画面がほしい」「AIにこう作ってほしい」を、何件でも送ってください。送った内容は<strong>先生とClaude（AI）だけ</strong>が読み、アプリに反映します。ほかの人には見えません。</p>
+
+    <form id="form" class="card tape" novalidate>
+      <fieldset><legend>あなたの班</legend><div class="seg" id="group"></div></fieldset>
+      <fieldset><legend>何を送る？</legend><div class="seg" id="kind"></div></fieldset>
+      <label>ニックネーム・役割 <small>（例：すごろく班デザイン担当A。本名は書かないでね）</small>
+        <input type="text" name="nickname" maxlength="20" autocomplete="off">
+      </label>
+      <label>内容
+        <textarea name="body" maxlength="1500" required style="min-height: 12em;"></textarea>
+        <span class="count" data-count="body">0 / 1500</span>
+      </label>
+      <div class="btn-row" style="margin-bottom: 12px;">
+        <button class="btn small" type="button" id="scaffold">📝 プロンプトのひな形を入れる</button>
+      </div>
+      <button class="btn big primary" type="submit">送る</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="small muted">送ったあとも、班・種類・ニックネームはそのまま残るので、続けて何件でも送れます。</p>
+    </form>
+
+    <section class="card examples" aria-labelledby="ex-h">
+      <h2 id="ex-h">💡 伝わるプロンプトのコツ</h2>
+      <p>AIは、くわしく書くほど思ったとおりに作れます。「だれが・どこで・何をする・どんなデータ・どんな見た目」の5つを入れよう。1つの投稿には1つのお願いにすると、まちがいが減ります。</p>
+      <div id="examples"></div>
+    </section>
+
+    <section class="card" aria-labelledby="sent-h">
+      <h2 id="sent-h">📮 この端末から送ったもの</h2>
+      <ul class="sent" id="sent"></ul>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <details>
+      <summary>投稿のルール</summary>
+      <ul>
+        <li>本名・クラス・出席番号・連絡先・写真は書きません。</li>
+        <li>市の地図・写真・キャラクターなどを使いたいときは、「許可が必要なもの」として書いてください（勝手に使いません）。</li>
+        <li>送った内容は先生とClaude（AI）が読みます。AIが作ったものは、班と先生が確かめてから公開します。</li>
+        <li>困ったことがあったら、先生に直接伝えてください。</li>
+      </ul>
+    </details>
+    <p class="small muted" id="ver"></p>
+  </footer>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/sample-data.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>
+const { h, $, store, setMsg, toast } = KOBO;
+const GROUPS = ['防災', 'アンプラグ', '府中すごろく', 'ポータル・共通'];
+const KINDS = [['アイデア', '💡 アイデア'], ['プロンプト', '🤖 プロンプト（AIへのお願い）'], ['直してほしい所', '🔧 直してほしい所'], ['データ案', '📊 シートに入れるデータ案']];
+const SCAFFOLD = '【だれが使う】\n【どの画面・どの場面】\n【何ができるようにしたい】\n【スプレッドシートに入れるデータ】\n【見た目・雰囲気】\n【気をつけること（安全・許可）】\n';
+const EXAMPLES = [
+  ['防災', 'クイズの最後に「防災レベル」を出したい', '【だれが使う】小学生と親子\n【どの画面・どの場面】防災クイズの結果画面\n【何ができるようにしたい】正解数に応じて「防災レベル1〜5」とイラストを出し、次に読むとよい危険カードをすすめる\n【スプレッドシートに入れるデータ】レベルの名前と、すすめるカードのエリア\n【見た目・雰囲気】表彰状みたいなカード\n【気をつけること（安全・許可）】点数が低くても前向きな言葉にする'],
+  ['アンプラグ', 'クラス対抗週間を作りたい', '【だれが使う】中高生\n【どの画面・どの場面】ランキング\n【何ができるようにしたい】期間（例：1月の1週間）を決めて、その間の合計時間だけで順位を出す\n【スプレッドシートに入れるデータ】イベント名・開始日・終了日\n【見た目・雰囲気】運動会の得点板みたいに\n【気をつけること（安全・許可）】本名は出さない。チーム名だけ'],
+  ['府中すごろく', 'スポットの「行ってみたい！」ボタン', '【だれが使う】府中市民（フェスの来場者）\n【どの画面・どの場面】スポットカード\n【何ができるようにしたい】「行ってみたい」を押すと数が増え、人気スポットがわかる\n【スプレッドシートに入れるデータ】スポット番号ごとの数\n【見た目・雰囲気】ハートのスタンプ\n【気をつけること（安全・許可）】写真は許可が出たものだけ'],
+];
+
+function radios(name, items, picked) {
+  return items.map(([value, label], i) => [h('input', { type: 'radio', name, id: `${name}${i}`, value, checked: value === picked }), h('label', { for: `${name}${i}` }, label)]).flat();
+}
+function drawSent() {
+  const sent = store.get('ideas_sent', []);
+  $('#sent').replaceChildren(...(sent.length ? sent.slice().reverse().map(s => h('li', {}, h('span', { class: 'chip' }, s.group), ' ', h('span', { class: 'chip' }, s.kind), ' ', s.head, h('span', { class: 'small muted' }, ` ${KOBO.fmtTime(s.at)}`))) : [h('li', { class: 'muted' }, 'まだありません')]));
+}
+
+KOBO.ready(() => {
+  const last = store.get('ideas_last', {});
+  $('#group').replaceChildren(...radios('group', GROUPS.map(g => [g, g]), last.group));
+  $('#kind').replaceChildren(...radios('kind', KINDS, last.kind || 'アイデア'));
+  $('[name=nickname]').value = last.nickname || '';
+  KOBO.bindCounters($('#form'));
+  $('#scaffold').addEventListener('click', () => {
+    const ta = $('[name=body]');
+    ta.value = ta.value ? ta.value + '\n' + SCAFFOLD : SCAFFOLD;
+    ta.dispatchEvent(new Event('input'));
+    ta.focus();
+  });
+  $('#examples').replaceChildren(...EXAMPLES.map(([g, title, body]) => h('details', {},
+    h('summary', {}, `【${g}】${title}`),
+    h('pre', {}, body),
+    h('button', { class: 'btn small', type: 'button', onclick: () => { const ta = $('[name=body]'); ta.value = body; ta.dispatchEvent(new Event('input')); toast('例を入れました。自分の言葉に書きかえてね'); ta.focus(); } }, 'この例を下書きに使う'))));
+  drawSent();
+
+  $('#form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const form = ev.target, msg = $('.msg', form);
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (!data.group) return setMsg(msg, '班をえらんでください', 'err');
+    if (!data.kind) return setMsg(msg, '何を送るかをえらんでください', 'err');
+    if (!(data.body || '').trim()) return setMsg(msg, '内容を書いてください', 'err');
+    const btn = $('button[type=submit]', form);
+    btn.disabled = true;
+    setMsg(msg, '送っています…');
+    try {
+      await KOBO.api('add', { table: 'ideas', data });
+      store.set('ideas_last', { group: data.group, kind: data.kind, nickname: data.nickname });
+      const sent = store.get('ideas_sent', []);
+      sent.push({ group: data.group, kind: data.kind, head: data.body.trim().split('\n')[0].slice(0, 40), at: new Date().toISOString() });
+      store.set('ideas_sent', sent.slice(-30));
+      $('[name=body]').value = '';
+      $('[name=body]').dispatchEvent(new Event('input'));
+      setMsg(msg, '送りました！続けて送れます。', 'ok');
+      drawSent();
+    } catch (e) {
+      setMsg(msg, e.message, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>

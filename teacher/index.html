@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>先生用｜明星チャレンジ</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="../assets/kobo.css">
+<style>
+.status-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+#bundle { min-height: 16em; font-size: 14px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="topbar">
+  <a class="back" href="../">← ポータル</a>
+  <span class="title">先生用</span>
+  <button class="toggle" id="logout" type="button" hidden>閉じる</button>
+</div>
+<div class="wrap">
+  <p id="demo" class="demo" hidden>お試しモード：パスコードは demo。この端末に保存された内容だけが表示されます。</p>
+  <main id="main">
+    <h1><span class="mark">先生用</span></h1>
+    <form id="pass-form" class="card" style="max-width: 420px;">
+      <label>パスコード <small>（Apps Script の setup 実行ログに出たもの）</small>
+        <input type="password" name="pass" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary" type="submit">開く</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+    <div id="body" hidden>
+      <div class="tabs" id="tabs"></div>
+      <div id="tools"></div>
+      <div id="list"></div>
+    </div>
+  </main>
+  <footer class="site-foot">
+    <details>
+      <summary>先生用画面のルール</summary>
+      <ul>
+        <li>この画面のURLとパスコードは、生徒の目に触れる場所（板書・スライド）に出さないでください。</li>
+        <li>受付のオン/オフ、承認制、NGワードは、スプレッドシートの「設定」シートで変えられます。</li>
+      </ul>
+    </details>
+    <p class="small muted" id="ver"></p>
+  </footer>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/sample-data.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>
+const { h, $, session, setMsg, toast } = KOBO;
+const TABS = [
+  { key: 'ideas', label: '💡 アイデア・プロンプト', statuses: ['承認待ち', '対応済み', '非表示'], cols: [['group', '班'], ['kind', '種類'], ['nickname', 'ニックネーム'], ['body', '内容']] },
+  { key: 'survey', label: '📝 アンケート', statuses: ['公開', '非表示', '承認待ち'], cols: [['app', 'アプリ'], ['who', '回答者'], ['fun', '楽'], ['clear', 'わ'], ['local', '地'], ['again', 'ま'], ['comment', 'コメント']] },
+  { key: 'tests', label: '🔍 相互テスト', statuses: ['公開', '非表示', '承認待ち'], cols: [['app', 'アプリ'], ['team', '班'], ['hard', '使いにくい点'], ['good', '面白い工夫']] },
+  { key: 'records', label: '🌿 アンプラグ記録', statuses: ['公開', '非表示'], cols: [['team', 'チーム'], ['minutes', '分'], ['mission', 'ミッション']] },
+];
+const LABEL = { '承認待ち': '未確認', '対応済み': '対応済み', '公開': '公開', '非表示': '非表示' };
+let cur = 'ideas';
+let pass = session.get('kobo_pass');
+
+async function open(p) {
+  const msg = $('#pass-form .msg');
+  try {
+    const rows = await KOBO.api('admin', { pass: p, op: 'listAll', table: cur });
+    pass = p; session.set('kobo_pass', p);
+    $('#pass-form').hidden = true; $('#body').hidden = false; $('#logout').hidden = false;
+    draw(rows);
+  } catch (e) {
+    session.del('kobo_pass'); pass = '';
+    $('#pass-form').hidden = false; $('#body').hidden = true;
+    setMsg(msg, e.message, 'err');
+  }
+}
+
+function draw(rows) {
+  const def = TABS.find(t => t.key === cur);
+  $('#tabs').replaceChildren(...TABS.map(t => h('button', { class: 'btn small', type: 'button', 'aria-pressed': String(t.key === cur), onclick: () => { cur = t.key; open(pass); } }, t.label)),
+    h('button', { class: 'btn small', type: 'button', onclick: () => open(pass) }, '↻ 再読み込み'));
+  $('#tools').replaceChildren(cur === 'ideas' ? ideaTools(rows) : '');
+  if (!rows.length) return $('#list').replaceChildren(h('p', { class: 'muted' }, 'まだありません'));
+  $('#list').replaceChildren(h('div', { style: { overflowX: 'auto' } }, h('table', { class: 'list' },
+    h('thead', {}, h('tr', {}, h('th', {}, '日時'), def.cols.map(([, l]) => h('th', {}, l)), h('th', {}, '状態'))),
+    h('tbody', {}, rows.map(r => h('tr', {},
+      h('td', {}, KOBO.fmtTime(r.at)),
+      def.cols.map(([k]) => h('td', { class: 'text' }, r[k] || '')),
+      h('td', {}, h('span', { class: 'chip' }, LABEL[r.status] || r.status),
+        h('div', { class: 'status-btns' }, def.statuses.filter(s => s !== r.status).map(s =>
+          h('button', { class: 'btn small', type: 'button', onclick: async ev => {
+            ev.target.disabled = true;
+            try { await KOBO.api('admin', { pass, op: 'setStatus', table: cur, id: r.id, status: s }); }
+            catch (e) { toast(e.message, 3000); }
+            open(pass);
+          } }, LABEL[s] || s))))))))));
+}
+
+/** 未確認のアイデアを、Claude にそのまま渡せる形にまとめる */
+function ideaTools(rows) {
+  const todo = rows.filter(r => r.status === '承認待ち');
+  const ta = h('textarea', { id: 'bundle', readonly: true, 'aria-label': 'Claudeに渡す文章' });
+  const groups = [...new Set(todo.map(r => r.group))];
+  ta.value = todo.length ? [
+    '明星チャレンジ（府中市 学生チャレンジ事業）の生徒から届いたアイデア・プロンプトです。',
+    '班ごとに整理し、「すぐできる／少し大きい／安全上やめたほうがよい」に分けてから、採用するものを提案してください。',
+    '',
+    ...groups.flatMap(g => [`■ ${g}（${todo.filter(r => r.group === g).length}件）`,
+      ...todo.filter(r => r.group === g).map((r, i) => `${i + 1}. [${r.kind}] ${r.nickname ? '（' + r.nickname + '）' : ''}\n${r.body}\n`)]),
+  ].join('\n') : '';
+  return h('section', { class: 'card tape' },
+    h('h2', {}, `🤖 Claude に渡す（未確認 ${todo.length}件）`),
+    todo.length ? h('p', { class: 'small' }, '下の文章をコピーして Claude に貼り付けてください。反映したものは「対応済み」にします。') : h('p', { class: 'small muted' }, '未確認のアイデアはありません。'),
+    todo.length ? ta : null,
+    todo.length ? h('button', { class: 'btn primary', type: 'button', onclick: async () => {
+      try { await navigator.clipboard.writeText(ta.value); toast('コピーしました'); }
+      catch (e) { ta.select(); toast('選択しました。コピーしてください'); }
+    } }, '📋 コピー') : null);
+}
+
+KOBO.ready(() => {
+  $('#pass-form').addEventListener('submit', ev => { ev.preventDefault(); open(new FormData(ev.target).get('pass')); });
+  $('#logout').addEventListener('click', () => { session.del('kobo_pass'); location.reload(); });
+  if (pass) open(pass);
+});
+</script>
+</body>
+</html>

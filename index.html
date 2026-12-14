@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>明星チャレンジ 共通ポータル</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="assets/kobo.css">
+<style>
+.hero { padding: 18px 0 6px; }
+.hero .eyebrow { font-weight: 700; color: var(--accent); margin: 0 0 4px; }
+.hero h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); margin-bottom: .2em; }
+.apps { display: grid; gap: 22px; margin: 8px 0 26px; }
+.app-card { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; }
+.app-card .sticker { width: 84px; height: 84px; font-size: 46px; }
+.app-card h2 { margin: 0 0 2px; }
+.app-card .btn-row { margin-top: 10px; }
+.app-card.bosai { --accent: #D9480F; --accent-dark: #A3350A; --accent-soft: #FFF0E6; }
+.app-card.unplug { --accent: #2B8A3E; --accent-dark: #1E6B2E; --accent-soft: #E6F6EA; }
+.app-card.sugoroku { --accent: #6741D9; --accent-dark: #4C2FA8; --accent-soft: #F0EBFF; }
+.app-card.bosai::before { background: rgba(255,166,120,.75); }
+.app-card.unplug::before { background: rgba(140,220,190,.8); }
+.app-card.sugoroku::before { background: rgba(190,170,255,.75); }
+.links { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.qr { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: center; }
+.qr img { width: 150px; height: 150px; background: #fff; border-radius: 8px; }
+.news li { margin-bottom: 6px; }
+@media (max-width: 480px) {
+  .app-card { grid-template-columns: 60px 1fr; gap: 10px; }
+  .app-card .sticker { width: 60px; height: 60px; font-size: 32px; }
+  .app-card h2 { font-size: 1.25rem; }
+}
+@media print {
+  .wrap > *:not(#qr-card) { display: none !important; }
+  #qr-card { border: none; box-shadow: none; text-align: center; }
+  #qr-card .qr { grid-template-columns: 1fr; justify-items: center; }
+  #qr-card .qr img { width: 70mm; height: 70mm; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">府中市 共創トライアル・学生チャレンジ事業</p>
+    <h1><span class="mark">明星チャレンジ</span></h1>
+    <p>明星中学校・高等学校の3グループがつくる、府中のためのアプリ。<br>スマホ1つで、3つとも体験できます。</p>
+  </header>
+  <p id="demo" class="demo" hidden>お試しモード：いまは試作用のサンプルで動いています。記録はこの端末の中だけに保存されます。</p>
+
+  <main id="main">
+    <section class="card" aria-labelledby="news-h">
+      <h2 id="news-h">📌 お知らせ</h2>
+      <ul class="news" id="news"><li class="muted">読み込み中…</li></ul>
+    </section>
+
+    <section class="apps" id="apps" aria-label="3つのアプリ"></section>
+
+    <section class="links" aria-label="みんなで使うページ">
+      <a class="btn big" href="dashboard/">🏆 みんなの評価ボード</a>
+      <a class="btn big" href="survey/">📝 アンケートに答える</a>
+      <a class="btn big" href="ideas/">💡 アイデア・プロンプトを送る（班員用）</a>
+    </section>
+
+    <section class="card tape" id="qr-card" style="margin-top: 30px;" aria-labelledby="qr-h">
+      <h2 id="qr-h">📱 このページのQRコード</h2>
+      <div class="qr">
+        <img src="assets/qr-portal.svg" alt="明星チャレンジ 共通ポータルのQRコード" width="150" height="150">
+        <div>
+          <p>学内トライアルでも、3月21日のフェアトレードフェスでも、このQRコード1つで3つのアプリに入れます。</p>
+          <button class="btn no-print" type="button" onclick="window.print()">🖨 QRコードを印刷</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <details>
+      <summary>このサイトのルール・クレジット</summary>
+      <ul>
+        <li>アプリの中身は試作中です。各班が公式の資料で確かめながら、よりよくしていきます。</li>
+        <li>名前・連絡先・写真など、個人がわかることは書きこまないでください。</li>
+        <li>市の地図・写真・キャラクターは、許可が出てから使います。</li>
+        <li>困ったこと・気になる点は、明星中学校・高等学校の先生に直接伝えてください。</li>
+      </ul>
+    </details>
+    <div class="row">
+      <p class="small muted">明星中学校・高等学校 ／ 府中市 共創トライアル・学生チャレンジ事業</p>
+      <p class="small muted" id="ver"></p>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/sample-data.js"></script>
+<script src="assets/kobo.js"></script>
+<script>
+const { h, $, text } = KOBO;
+KOBO.ready(async () => {
+  $('#apps').replaceChildren(...KOBO.APPS.map((a, i) =>
+    h('article', { class: `card tape app-card ${a.id} ` + (i % 2 ? 'tilt-r' : 'tilt-l') },
+      h('span', { class: 'sticker', 'aria-hidden': 'true' }, a.emoji),
+      h('div', {},
+        h('p', { class: 'small muted', style: { margin: 0 } }, a.team + ' の班'),
+        h('h2', {}, a.name),
+        h('p', { style: { margin: 0 } }, a.catch),
+        h('div', { class: 'btn-row' },
+          h('a', { class: 'btn primary', href: a.path }, 'あそぶ'),
+          h('a', { class: 'btn small', href: 'survey/?app=' + a.id }, '📝 アンケート'))))));
+  try {
+    const c = await KOBO.loadContent('portal');
+    const news = c.news || [];
+    $('#news').replaceChildren(...(news.length ? news.map(n => h('li', {}, h('strong', {}, n['日付'] ? n['日付'] + '　' : ''), text(n['お知らせ']))) : [h('li', { class: 'muted' }, 'お知らせはありません')]));
+  } catch (e) {
+    $('#news').replaceChildren(h('li', { class: 'muted' }, 'お知らせを読み込めませんでした'));
+  }
+});
+</script>
+</body>
+</html>

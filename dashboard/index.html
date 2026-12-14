@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>みんなの評価ボード｜明星チャレンジ</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="../assets/kobo.css">
+<style>
+.board3 { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.app-col { margin: 14px 0 0; }
+.app-col.bosai { --accent: #D9480F; --accent-soft: #FFF0E6; }
+.app-col.unplug { --accent: #2B8A3E; --accent-soft: #E6F6EA; }
+.app-col.sugoroku { --accent: #6741D9; --accent-soft: #F0EBFF; }
+.app-col h2 { display: flex; gap: 8px; align-items: center; }
+.nums { display: flex; gap: 16px; margin: 0 0 10px; }
+.nums div { background: var(--accent-soft); border-radius: 12px; padding: 6px 12px; flex: 1; text-align: center; }
+.nums b { font-family: var(--font-head); font-size: 1.9rem; font-weight: 400; display: block; line-height: 1.1; }
+.bar-row { display: grid; grid-template-columns: 7.5em 1fr 2.6em; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; margin: 6px 0; }
+.bar { height: 14px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); border-radius: 999px; }
+.crown { font-size: 13px; }
+.comments { list-style: none; padding: 0; margin: 10px 0 0; }
+.comments li { background: #FFFBEA; border-left: 4px solid var(--marker); padding: 6px 10px; margin-bottom: 8px; border-radius: 6px; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.leaders { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.leaders div { background: var(--surface); border: 2px solid var(--line-strong); border-radius: 12px; padding: 8px 12px; font-weight: 700; }
+.test-item { border-bottom: 1px dashed var(--line); padding: 8px 0; font-size: 15px; }
+.test-item p { margin: 2px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="topbar">
+  <a class="back" href="../">← ポータル</a>
+  <span class="title">みんなの評価ボード</span>
+  <button class="toggle" id="reload" type="button">↻ 更新</button>
+</div>
+<div class="wrap">
+  <p id="demo" class="demo" hidden>お試しモード：この端末の記録だけで集計しています。スプレッドシートにつなぐと、全員の結果が集まります。</p>
+  <main id="main">
+    <h1><span class="mark">みんなの評価ボード</span></h1>
+    <p>3つのアプリの体験者数とアンケート（5点満点）の結果。どの班のどんな工夫が高評価なのか、学び合おう！ <span class="small muted" id="updated"></span></p>
+
+    <section aria-labelledby="lead-h">
+      <h2 id="lead-h">👑 項目ごとのトップ</h2>
+      <div class="leaders" id="leaders"></div>
+    </section>
+
+    <div class="board3" id="board3"></div>
+
+    <section class="card tape" style="margin-top: 30px;" aria-labelledby="team-h">
+      <h2 id="team-h">🌿 アンプラグ チーム対抗</h2>
+      <div id="teams"></div>
+    </section>
+
+    <section class="card" aria-labelledby="test-h">
+      <h2 id="test-h">🔍 相互テスト会の書きこみ</h2>
+      <p class="small">ほかの2班のアプリを遊んで、「使いにくい点」と「面白い工夫」を書き合おう。書きこみは先生が確認してから表示されます。</p>
+      <form id="test-form" novalidate>
+        <fieldset><legend>どのアプリ？</legend><div class="seg" id="t-app"></div></fieldset>
+        <fieldset><legend>あなたの班</legend><div class="seg" id="t-team"></div></fieldset>
+        <label>使いにくい点 <small>（なくてもOK）</small>
+          <textarea name="hard" maxlength="200" style="min-height: 4em;"></textarea>
+          <span class="count" data-count="hard">0 / 200</span>
+        </label>
+        <label>面白い工夫・まねしたい点 <small>（なくてもOK）</small>
+          <textarea name="good" maxlength="200" style="min-height: 4em;"></textarea>
+          <span class="count" data-count="good">0 / 200</span>
+        </label>
+        <button class="btn primary" type="submit">書きこむ</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+      <div id="tests" style="margin-top: 16px;"></div>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <details>
+      <summary>このボードのルール</summary>
+      <ul>
+        <li>相手の班へのリスペクトを忘れずに。人を傷つける言葉は使いません。</li>
+        <li>名前や連絡先は書きません。書きこみは先生が確認してから表示されます。</li>
+        <li>困ったことがあったら、先生に直接伝えてください。</li>
+      </ul>
+    </details>
+    <p class="small muted" id="ver"></p>
+  </footer>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/sample-data.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>
+const { h, $, setMsg } = KOBO;
+const ITEMS = [['fun', '楽しさ'], ['clear', 'わかりやすさ'], ['local', '地域への関心'], ['again', 'また使いたい']];
+const TEAMS = ['防災班', 'アンプラグ班', 'すごろく班', '先生・その他'];
+const appName = id => (KOBO.APPS.find(a => a.id === id) || { name: id }).name;
+const appEmoji = id => (KOBO.APPS.find(a => a.id === id) || { emoji: '' }).emoji;
+
+async function load() {
+  try {
+    const st = await KOBO.api('stats');
+    $('#updated').textContent = '更新：' + KOBO.fmtTime(st.updated);
+    // 項目ごとのトップ
+    $('#leaders').replaceChildren(...ITEMS.map(([k, label]) => {
+      const ranked = KOBO.APPS.map(a => ({ id: a.id, v: st.apps[a.id].avg[k] || 0, n: st.apps[a.id].surveys })).sort((a, b) => b.v - a.v);
+      const top = ranked[0];
+      return h('div', {}, label, '：', top && top.n ? `${appEmoji(top.id)} ${appName(top.id)}（${top.v}）` : 'まだ回答なし');
+    }));
+    // アプリごと
+    $('#board3').replaceChildren(...KOBO.APPS.map((a, i) => {
+      const s = st.apps[a.id];
+      return h('section', { class: `card tape app-col ${a.id} ` + (i % 2 ? 'tilt-r' : 'tilt-l') },
+        h('h2', {}, h('span', { class: 'sticker', 'aria-hidden': 'true' }, a.emoji), a.name),
+        h('div', { class: 'nums' },
+          h('div', {}, h('b', {}, s.plays), '体験'),
+          h('div', {}, h('b', {}, s.surveys), 'アンケート')),
+        ITEMS.map(([k, label]) => {
+          const v = s.avg[k] || 0;
+          const best = Math.max(...KOBO.APPS.map(x => st.apps[x.id].avg[k] || 0));
+          return h('div', { class: 'bar-row' }, h('span', {}, label, v && v === best ? h('span', { class: 'crown' }, ' 👑') : null),
+            h('div', { class: 'bar', role: 'img', 'aria-label': `${label} ${v}点` }, h('span', { style: { width: (v / 5 * 100) + '%' } })),
+            h('span', {}, v ? v.toFixed(1) : '−'));
+        }),
+        h('h3', { style: { marginTop: '12px' } }, '💬 コメント'),
+        s.comments.length ? h('ul', { class: 'comments' }, s.comments.slice(0, 6).map(c => h('li', {}, c.comment, h('div', { class: 'small muted' }, c.who || '')))) : h('p', { class: 'small muted' }, 'まだありません'),
+        h('a', { class: 'btn small', href: '../' + a.path }, 'このアプリを体験'));
+    }));
+    // チーム
+    const max = Math.max(1, ...st.teams.map(t => t.minutes));
+    $('#teams').replaceChildren(...st.teams.map((t, i) => h('div', { class: 'bar-row', style: { gridTemplateColumns: '9em 1fr 4em' } },
+      h('span', {}, (t.minutes > 0 && ['🥇', '🥈', '🥉'][i]) || '　', ' ', `${t.emoji || ''} ${t.team}`),
+      h('div', { class: 'bar' }, h('span', { style: { width: (t.minutes / max * 100) + '%', background: '#2B8A3E' } })),
+      h('span', {}, `${t.minutes}分`))));
+    // 相互テスト
+    $('#tests').replaceChildren(...(st.tests.length ? st.tests.map(t => h('div', { class: 'test-item' },
+      h('span', { class: 'chip' }, `${appEmoji(t.app)} ${appName(t.app)}`), ' ', h('span', { class: 'small muted' }, `${t.team}・${KOBO.fmtTime(t.at)}`),
+      t.hard ? h('p', {}, '😣 ', t.hard) : null,
+      t.good ? h('p', {}, '✨ ', t.good) : null)) : [h('p', { class: 'small muted' }, 'まだ書きこみはありません')]));
+  } catch (e) {
+    $('#updated').textContent = '読み込めませんでした：' + e.message;
+  }
+}
+
+function radios(name, items) {
+  return items.map(([value, label], i) => [h('input', { type: 'radio', name, id: `${name}${i}`, value }), h('label', { for: `${name}${i}` }, label)]).flat();
+}
+
+KOBO.ready(() => {
+  $('#t-app').replaceChildren(...radios('app', KOBO.APPS.map(a => [a.id, `${a.emoji} ${a.name}`])));
+  $('#t-team').replaceChildren(...radios('team', TEAMS.map(t => [t, t])));
+  KOBO.bindCounters($('#test-form'));
+  $('#test-form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const form = ev.target, msg = $('.msg', form);
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (!data.app || !data.team) return setMsg(msg, 'アプリと班をえらんでください', 'err');
+    if (!(data.hard || '').trim() && !(data.good || '').trim()) return setMsg(msg, 'どちらか1つは書いてください', 'err');
+    try {
+      const r = await KOBO.api('add', { table: 'tests', data });
+      setMsg(msg, r.status === 'published' ? '書きこみました！' : '書きこみました。先生が確認してから表示されます。', 'ok');
+      form.querySelectorAll('textarea').forEach(t => { t.value = ''; t.dispatchEvent(new Event('input')); });
+      load();
+    } catch (e) { setMsg(msg, e.message, 'err'); }
+  });
+  $('#reload').addEventListener('click', load);
+  load();
+  setInterval(() => { if (document.visibilityState === 'visible') load(); }, 30000);
+});
+</script>
+</body>
+</html>

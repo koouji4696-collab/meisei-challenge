@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>アンプラグ・チャレンジ｜明星チャレンジ</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="../assets/kobo.css">
+<style>
+.team-bar { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 14px; }
+.mission { display: flex; gap: 12px; align-items: flex-start; }
+.mission h3 { margin: 0 0 4px; }
+.mission .body { flex: 1; }
+.ring-wrap { position: relative; width: min(78vw, 320px); aspect-ratio: 1; margin: 10px auto 16px; }
+.ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-wrap .bg { stroke: var(--line); }
+.ring-wrap .fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
+.ring-wrap .time { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring-wrap .time b { font-family: var(--font-head); font-size: clamp(2.6rem, 14vw, 4rem); font-weight: 400; display: block; line-height: 1; }
+.tip { background: var(--accent-soft); border-radius: var(--radius); padding: 12px 14px; min-height: 4.5em; }
+.rank-row { display: grid; grid-template-columns: 2.2em 1fr auto; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.rank-row.me { background: #FFF8CC; border-radius: 10px; padding: 8px; }
+.rank-row .bar { height: 12px; background: var(--line); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.rank-row .bar span { display: block; height: 100%; background: var(--accent); }
+.medal { font-size: 1.5rem; text-align: center; }
+.badges { display: flex; flex-wrap: wrap; gap: 10px; }
+.badge { display: grid; justify-items: center; gap: 2px; width: 92px; text-align: center; font-size: 13px; font-weight: 700; }
+.badge .sticker { width: 64px; height: 64px; font-size: 34px; }
+.badge.off { opacity: .35; filter: grayscale(1); }
+.minutes .seg label { min-width: 64px; justify-content: center; }
+</style>
+</head>
+<body data-app="unplug">
+<a class="skip" href="#view">本文へ移動</a>
+<div class="topbar">
+  <a class="back" href="../">← ポータル</a>
+  <span class="title">アンプラグ・チャレンジ</span>
+  <button class="toggle" id="furigana" type="button" aria-pressed="false">ふりがな</button>
+</div>
+<div class="wrap narrow">
+  <p id="demo" class="demo" hidden>お試しモード：記録はこの端末の中だけに保存されます。中身はアンプラグ班がスプレッドシートで書きかえます。</p>
+  <div class="tabs" role="tablist" aria-label="メニュー" id="tabs"></div>
+  <main id="view" aria-live="polite"></main>
+
+  <footer class="site-foot">
+    <details>
+      <summary>このアプリのルール</summary>
+      <ul>
+        <li>ランキングはチームの合計時間だけを表示します。本名は使いません。</li>
+        <li>Webアプリなので、ほかのアプリの利用時間は読み取りません。タイマーと自分の申告で記録します。</li>
+        <li>外に出るミッションは、明るい時間に、家の人に伝えてから行こう。</li>
+        <li>困ったことがあったら、先生に直接伝えてください。</li>
+      </ul>
+    </details>
+    <div class="row">
+      <a class="btn small" href="../survey/?app=unplug">📝 アンケート</a>
+      <p class="small muted" id="ver"></p>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/sample-data.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>
+const { h, $, text, store, toast, confetti, api } = KOBO;
+let DATA = null;
+let tab = 'missions';
+let tickTimer = null, tipTimer = null;
+const MINUTE_CHOICES = [5, 15, 25, 30, 60];
+const TEST_SECONDS = 10;
+
+const BADGES = [
+  { id: 'first', emoji: '🌱', name: 'はじめの一歩', test: s => s.done >= 1 },
+  { id: 'm30', emoji: '⏳', name: '合計30分', test: s => s.minutes >= 30 },
+  { id: 'm60', emoji: '🏅', name: '合計1時間', test: s => s.minutes >= 60 },
+  { id: 'm180', emoji: '👑', name: '合計3時間', test: s => s.minutes >= 180 },
+  { id: 'kinds', emoji: '🌈', name: '3種類の\nミッション', test: s => (s.kinds || []).length >= 3 },
+  { id: 'fuchu', emoji: '🗺', name: '府中さんぽ', test: s => s.fuchu >= 1 },
+];
+function myStats() { return store.get('unplug_stats', { done: 0, minutes: 0, points: 0, kinds: [], fuchu: 0, badges: [] }); }
+function myTeam() { return store.get('unplug_team', ''); }
+
+function show(...nodes) { KOBO.mount($('#view'), ...nodes); }
+function render() {
+  const tabs = [['missions', '🌿 ミッション'], ['timer', '⏱ タイマー'], ['ranking', '🏆 ランキング'], ['info', '💡 豆知識・ごほうび']];
+  $('#tabs').replaceChildren(...tabs.map(([id, label]) =>
+    h('button', { class: 'btn small', type: 'button', role: 'tab', 'aria-selected': String(tab === id), onclick: () => { if (!running()) { tab = id; render(); } else toast('タイマーが動いています'); } }, label)));
+  if (!myTeam()) return chooseTeam();
+  ({ missions, timer, ranking, info })[tab]();
+}
+
+function teamBar() {
+  const t = DATA.teams.find(x => x['チーム名'] === myTeam());
+  return h('div', { class: 'team-bar' },
+    h('span', {}, 'チーム：', h('strong', {}, (t ? t['絵文字'] + ' ' : '') + myTeam())),
+    h('button', { class: 'btn small', type: 'button', onclick: () => { store.set('unplug_team', ''); render(); } }, 'チームを変える'));
+}
+
+function chooseTeam() {
+  show(h('section', { class: 'card tape' },
+    h('h2', {}, 'まず、チームをえらぼう'),
+    h('p', { class: 'small muted' }, 'ランキングはチームの合計時間で競います。本名は使いません。'),
+    h('div', { class: 'stack' }, DATA.teams.map(t =>
+      h('button', { class: 'btn big', type: 'button', onclick: () => { store.set('unplug_team', t['チーム名']); render(); } }, `${t['絵文字']} ${t['チーム名']}`)))));
+}
+
+// ===== ミッション =====
+function missions() {
+  show(teamBar(),
+    h('h1', {}, h('span', { class: 'mark' }, 'オフラインミッション')),
+    h('p', {}, text('スマホを置いて、ミッションに挑戦《ちょうせん》！ 終わったら、チームに時間が入るよ。')),
+    DATA.missions.map((m, k) => h('article', { class: 'card ' + (k % 2 ? 'tilt-r' : 'tilt-l') },
+      h('div', { class: 'mission' },
+        h('span', { class: 'sticker', 'aria-hidden': 'true' }, m['絵文字'] || '🌿'),
+        h('div', { class: 'body' },
+          h('h3', {}, text(m['ミッション'])),
+          h('p', { class: 'small' }, text(m['説明'])),
+          h('p', { class: 'small' }, h('span', { class: 'chip' }, `めやす ${m['めやす分']}分`), ' ',
+            m['つながる府中スポット'] ? h('a', { class: 'chip', href: '../sugoroku/' }, '📍 ' + m['つながる府中スポット']) : null),
+          h('button', { class: 'btn primary', type: 'button', onclick: () => { store.set('unplug_pick', { mission: m['ミッション'], minutes: Number(m['めやす分']) || 15, spot: m['つながる府中スポット'] || '' }); tab = 'timer'; render(); } }, 'このミッションに挑戦'))))));
+}
+
+// ===== タイマー =====
+function running() { return !!store.get('unplug_run', null); }
+function timer() {
+  clearInterval(tickTimer); clearInterval(tipTimer);
+  const run = store.get('unplug_run', null);
+  if (run) return runningView(run);
+  const pick = store.get('unplug_pick', { mission: '自由にオフライン', minutes: 15, spot: '' });
+  let minutes = pick.minutes;
+  const seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': '時間' },
+    [...new Set([...MINUTE_CHOICES, minutes])].sort((a, b) => a - b).map(n => {
+      const id = 'min' + n;
+      const input = h('input', { type: 'radio', name: 'min', id, value: n, checked: n === minutes, onchange: () => { minutes = n; } });
+      return [input, h('label', { for: id }, `${n}分`)];
+    }),
+    [h('input', { type: 'radio', name: 'min', id: 'mintest', value: 0, onchange: () => { minutes = 0; } }), h('label', { for: 'mintest' }, `${TEST_SECONDS}秒（ためし）`)]);
+  show(teamBar(),
+    h('section', { class: 'card tape' },
+      h('h2', {}, '⏱ タイマー'),
+      h('p', {}, 'ミッション：', h('strong', {}, text(pick.mission))),
+      h('div', { class: 'minutes' }, h('p', { style: { fontWeight: 700, margin: '0 0 6px' } }, '時間をえらぶ'), seg),
+      h('p', { class: 'small muted' }, `「${TEST_SECONDS}秒（ためし）」は動きを確かめる用で、記録はされません。`),
+      h('button', { class: 'btn big primary', type: 'button', style: { marginTop: '14px' }, onclick: () => {
+        const ms = minutes === 0 ? TEST_SECONDS * 1000 : minutes * 60000;
+        store.set('unplug_run', { mission: pick.mission, spot: pick.spot, minutes, startAt: Date.now(), endAt: Date.now() + ms });
+        timer();
+      } }, 'スタート'),
+      h('p', { class: 'small', style: { marginTop: '10px' } }, h('button', { class: 'btn small', type: 'button', onclick: () => { store.set('unplug_pick', { mission: '自由にオフライン', minutes: 15, spot: '' }); timer(); } }, 'ミッションを選ばずに使う'))));
+}
+
+function runningView(run) {
+  const total = run.endAt - run.startAt;
+  const R = 52, C = 2 * Math.PI * R;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 120 120'); svg.setAttribute('aria-hidden', 'true');
+  const mk = (cls) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('cx', 60); c.setAttribute('cy', 60); c.setAttribute('r', R); c.setAttribute('fill', 'none'); c.setAttribute('stroke-width', 10); c.setAttribute('class', cls); return c; };
+  const bg = mk('bg'), ring = mk('fg');
+  ring.setAttribute('stroke-dasharray', C);
+  svg.append(bg, ring);
+  const timeB = h('b', {}, '');
+  const tipBox = h('p', { class: 'tip', 'aria-live': 'polite' }, '');
+  show(
+    h('p', { class: 'center', style: { fontWeight: 700 } }, text(run.mission)),
+    h('div', { class: 'ring-wrap' }, svg, h('div', { class: 'time' }, h('div', {}, timeB, h('span', { class: 'small muted' }, 'のこり')))),
+    h('p', { class: 'center' }, 'スマホを置いて、ミッションに集中！', h('br'), h('span', { class: 'small muted' }, '画面を消しても時間は進みます')),
+    tipBox,
+    h('p', { class: 'center', style: { marginTop: '18px' } }, h('button', { class: 'btn', type: 'button', onclick: () => {
+      if (confirm('タイマーをやめますか？（記録されません）')) { store.set('unplug_run', null); clearInterval(tickTimer); clearInterval(tipTimer); document.title = 'アンプラグ・チャレンジ｜明星チャレンジ'; timer(); }
+    } }, 'やめる')));
+  let tipIndex = Math.floor(Math.random() * Math.max(DATA.tips.length, 1));
+  const nextTip = () => { if (DATA.tips.length) { tipBox.replaceChildren('💡 ', text(DATA.tips[tipIndex % DATA.tips.length]['豆知識'])); tipIndex++; } };
+  nextTip();
+  tipTimer = setInterval(nextTip, 30000);
+  const tick = () => {
+    const left = Math.max(0, run.endAt - Date.now());
+    const s = Math.ceil(left / 1000);
+    const mm = String(Math.floor(s / 60)).padStart(2, '0'), ss = String(s % 60).padStart(2, '0');
+    timeB.textContent = `${mm}:${ss}`;
+    document.title = `${mm}:${ss}｜アンプラグ`;
+    ring.setAttribute('stroke-dashoffset', String(C * (1 - left / total)));
+    if (left <= 0) { clearInterval(tickTimer); clearInterval(tipTimer); document.title = 'アンプラグ・チャレンジ｜明星チャレンジ'; beep(); finishView(run); }
+  };
+  tick();
+  tickTimer = setInterval(tick, 1000);
+}
+
+function beep() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .25, .5].forEach(t => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + .15); });
+  } catch (e) { /* 音が出せない環境 */ }
+}
+
+function finishView(run) {
+  const isTest = run.minutes === 0;
+  const msg = h('p', { class: 'msg', role: 'status' });
+  const answer = async (full) => {
+    store.set('unplug_run', null);
+    if (isTest) { toast('ためしなので記録はしません'); tab = 'timer'; return render(); }
+    const minutes = full ? run.minutes : Math.max(1, Math.floor(run.minutes / 2));
+    const s = myStats();
+    s.done++; s.minutes += minutes; s.points += minutes;
+    if (!s.kinds.includes(run.mission)) s.kinds.push(run.mission);
+    if (run.spot) s.fuchu++;
+    const before = new Set(s.badges);
+    s.badges = BADGES.filter(b => b.test(s)).map(b => b.id);
+    store.set('unplug_stats', s);
+    const fresh = BADGES.filter(b => s.badges.includes(b.id) && !before.has(b.id));
+    confetti();
+    try {
+      await api('add', { table: 'records', data: { team: myTeam(), minutes: String(minutes), mission: KOBO.plain(run.mission).slice(0, 40) } });
+      toast(`${myTeam()} に ${minutes}分 入りました！`);
+    } catch (e) {
+      toast('記録を送れませんでした：' + e.message, 3500);
+    }
+    show(h('section', { class: 'card tape center' },
+      h('h2', {}, full ? '🎉 ミッション達成！' : '👍 よくがんばった！'),
+      h('p', {}, `${minutes}ポイント ゲット（合計 ${s.points}ポイント）`),
+      fresh.length ? h('div', {}, h('p', { style: { fontWeight: 700 } }, '新しいバッジ！'),
+        h('div', { class: 'badges', style: { justifyContent: 'center' } }, fresh.map(b => h('div', { class: 'badge pop' }, h('span', { class: 'sticker' }, b.emoji), b.name)))) : null,
+      h('div', { class: 'stack', style: { marginTop: '14px' } },
+        h('button', { class: 'btn big primary', type: 'button', onclick: () => { tab = 'ranking'; render(); } }, '🏆 ランキングを見る'),
+        h('button', { class: 'btn', type: 'button', onclick: () => { tab = 'missions'; render(); } }, 'ほかのミッション'),
+        h('a', { class: 'btn', href: '../survey/?app=unplug' }, '📝 アンケートに答える'))));
+  };
+  show(h('section', { class: 'card tape center' },
+    h('h2', {}, '⏰ 時間になりました'),
+    h('p', {}, 'スマホを触らずにできた？ 正直にえらんでね。'),
+    h('div', { class: 'stack' },
+      h('button', { class: 'btn big primary', type: 'button', onclick: () => answer(true) }, 'できた！'),
+      h('button', { class: 'btn big', type: 'button', onclick: () => answer(false) }, 'ちょっと触っちゃった（半分の時間で記録）')),
+    msg));
+}
+
+// ===== ランキング =====
+async function ranking() {
+  show(teamBar(), h('h1', {}, h('span', { class: 'mark' }, 'チーム対抗ランキング')), h('p', { class: 'muted' }, '読み込み中…'));
+  try {
+    const st = await api('stats');
+    const max = Math.max(1, ...st.teams.map(t => t.minutes));
+    const medal = (i, t) => (t.minutes > 0 && ['🥇', '🥈', '🥉'][i]) || String(i + 1);
+    show(teamBar(),
+      h('h1', {}, h('span', { class: 'mark' }, 'チーム対抗ランキング')),
+      h('p', { class: 'small muted' }, 'チームの合計時間（分）。更新：', KOBO.fmtTime(st.updated)),
+      h('section', { class: 'card' }, st.teams.map((t, i) =>
+        h('div', { class: 'rank-row' + (t.team === myTeam() ? ' me' : '') },
+          h('span', { class: 'medal' }, medal(i, t)),
+          h('div', {}, h('strong', {}, `${t.emoji || ''} ${t.team}`), h('div', { class: 'bar' }, h('span', { style: { width: (t.minutes / max * 100) + '%' } }))),
+          h('span', {}, h('strong', {}, t.minutes), '分')))),
+      h('button', { class: 'btn', type: 'button', onclick: ranking }, '↻ 最新にする'));
+  } catch (e) {
+    show(teamBar(), h('p', { class: 'msg err' }, 'ランキングを読み込めませんでした：' + e.message));
+  }
+}
+
+// ===== 豆知識・ごほうび =====
+function info() {
+  const s = myStats();
+  show(teamBar(),
+    h('section', { class: 'card tape' },
+      h('h2', {}, '🎖 わたしのバッジ'),
+      h('p', {}, `合計 ${s.minutes}分 ／ ${s.points}ポイント（この端末の記録）`),
+      h('div', { class: 'badges' }, BADGES.map(b => h('div', { class: 'badge' + (s.badges.includes(b.id) ? '' : ' off') }, h('span', { class: 'sticker' }, b.emoji), b.name)))),
+    h('section', { class: 'card' },
+      h('h2', {}, '🎁 ポイント交換'),
+      h('table', { class: 'list' },
+        h('thead', {}, h('tr', {}, h('th', {}, 'ポイント'), h('th', {}, 'ごほうび'), h('th', {}, 'メモ'))),
+        h('tbody', {}, DATA.rewards.map(r => h('tr', {}, h('td', {}, r['ポイント']), h('td', {}, text(r['ごほうび'])), h('td', { class: 'text' }, text(r['説明']))))))),
+    h('section', { class: 'card' },
+      h('h2', {}, '💡 デトックス豆知識'),
+      DATA.tips.map(t => h('p', {}, '・', text(t['豆知識']), t['出典'] ? h('span', { class: 'small muted' }, `（出典：${t['出典']}）`) : null))));
+}
+
+KOBO.ready(async () => {
+  KOBO.bindFuriganaToggle($('#furigana'), () => { if (!running()) render(); });
+  try {
+    DATA = await KOBO.loadContent('unplug');
+    KOBO.track('unplug');
+    if (running()) tab = 'timer';
+    render();
+  } catch (e) {
+    show(h('p', { class: 'msg err' }, '読み込めませんでした：' + e.message));
+  }
+});
+</script>
+</body>
+</html>

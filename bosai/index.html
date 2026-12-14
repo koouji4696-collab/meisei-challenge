@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ふちゅう防災クエスト｜明星チャレンジ</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="../assets/kobo.css">
+<style>
+.menu { display: grid; gap: 14px; }
+.menu .btn.big { justify-content: flex-start; padding: 0 20px; }
+.menu .btn.big .emo { font-size: 1.8rem; }
+.q-head { display: flex; justify-content: space-between; align-items: center; font-weight: 700; color: var(--muted); }
+.question { font-size: 1.25rem; font-weight: 700; margin: 6px 0 16px; }
+.src { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.danger-card .top { display: flex; gap: 12px; align-items: center; }
+.danger-card h3 { margin: 0; }
+.danger-card .detail { margin-top: 12px; padding-top: 10px; border-top: 2px dashed var(--line); }
+.danger-card .detail p { margin: 0 0 6px; }
+.scene { background: var(--accent-soft); border-radius: var(--radius); padding: 14px 16px; font-size: 1.15rem; font-weight: 700; margin: 0 0 16px; }
+.rank { font-family: var(--font-head); font-size: 2rem; margin: 8px 0; }
+</style>
+</head>
+<body data-app="bosai">
+<a class="skip" href="#view">本文へ移動</a>
+<div class="topbar">
+  <a class="back" href="../">← ポータル</a>
+  <span class="title">ふちゅう防災クエスト</span>
+  <button class="toggle" id="furigana" type="button" aria-pressed="false">ふりがな</button>
+  <button class="toggle" id="bigtext" type="button" aria-pressed="false">文字大</button>
+</div>
+<div class="wrap narrow">
+  <p id="demo" class="demo" hidden>お試しモード：試作用のサンプルデータで動いています。中身は防災班がスプレッドシートで書きかえます。</p>
+  <main id="view" aria-live="polite"></main>
+
+  <footer class="site-foot">
+    <details>
+      <summary>このアプリのルール</summary>
+      <ul>
+        <li>クイズや解説は、防災班が公式の資料で確かめてから公開します（いまは試作用）。</li>
+        <li>実際の災害のときは、府中市や学校、まわりの大人の指示を優先してください。</li>
+        <li>困ったこと・まちがいを見つけたら、先生に直接伝えてください。</li>
+      </ul>
+    </details>
+    <div class="row">
+      <a class="btn small" href="../survey/?app=bosai">📝 アンケート</a>
+      <p class="small muted" id="ver"></p>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/sample-data.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>
+const { h, $, text, plain, store, toast, confetti } = KOBO;
+let DATA = null;
+let render = () => {};
+
+function show(...nodes) {
+  KOBO.mount($('#view'), ...nodes);
+  window.scrollTo({ top: 0 });
+}
+
+// ===== ホーム =====
+function home() {
+  render = home;
+  const best = store.get('bosai_best', null);
+  const seen = store.get('bosai_seen', []);
+  show(
+    h('header', {},
+      h('h1', {}, h('span', { class: 'mark' }, 'ふちゅう防災クエスト')),
+      h('p', {}, text('身近《みぢか》な危険《きけん》を知って、いざというときに動ける人になろう！'))),
+    h('div', { class: 'menu' },
+      h('button', { class: 'btn big primary', type: 'button', onclick: () => quiz() }, h('span', { class: 'emo' }, '❓'), text('防災《ぼうさい》クイズ')),
+      h('button', { class: 'btn big', type: 'button', onclick: () => danger() }, h('span', { class: 'emo' }, '🃏'), text('身近な危険カード')),
+      h('button', { class: 'btn big', type: 'button', onclick: () => lessons() }, h('span', { class: 'emo' }, '📖'), text('ミニ講座《こうざ》'))),
+    h('section', { class: 'card tape', style: { marginTop: '28px' } },
+      h('h2', {}, 'きろく'),
+      h('p', {}, 'クイズの最高点：', best == null ? 'まだ' : `${best.score} / ${best.total}`),
+      h('p', {}, '見た危険カード：', `${seen.length} / ${DATA.danger.length}`)));
+}
+
+// ===== クイズ =====
+function quiz() {
+  const qs = DATA.quiz.slice().sort((a, b) => Number(a['番号']) - Number(b['番号']));
+  let i = 0, score = 0, answered = false, pick = 0;
+  render = draw;
+  function draw() {
+    const q = qs[i];
+    const correct = Number(q['正解']);
+    const choices = [1, 2, 3, 4].map(n => q['選択肢' + n]).filter(Boolean);
+    show(
+      h('div', { class: 'q-head' }, h('span', {}, `第${i + 1}問 / ${qs.length}`), h('span', {}, `正解 ${score}`)),
+      h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': qs.length, 'aria-valuenow': i },
+        h('span', { style: { width: (i / qs.length * 100) + '%' } })),
+      h('p', { class: 'question' }, text(q['問題'])),
+      h('div', {}, choices.map((c, k) => h('button', {
+        class: 'choice' + (answered ? (k + 1 === correct ? ' correct' : (k + 1 === pick ? ' wrong' : '')) : ''),
+        type: 'button', disabled: answered,
+        onclick: () => { answered = true; pick = k + 1; if (pick === correct) score++; draw(); },
+      }, h('span', { class: 'num' }, k + 1), text(c)))),
+      answered ? h('div', { class: 'result-box ' + (pick === correct ? 'ok' : 'ng') },
+        h('div', { class: 'head' }, pick === correct ? '⭕ 正解！' : `❌ ざんねん。正解は ${correct}`),
+        h('p', {}, text(q['解説'])),
+        q['出典'] ? h('p', { class: 'src' }, '出典：', q['出典']) : null) : null,
+      answered ? h('button', { class: 'btn big primary', type: 'button', onclick: next }, i + 1 < qs.length ? '次の問題へ' : '結果を見る') : null,
+      h('p', { class: 'center', style: { marginTop: '18px' } }, h('button', { class: 'btn small', type: 'button', onclick: home }, 'メニューにもどる')));
+  }
+  function next() {
+    if (i + 1 < qs.length) { i++; answered = false; pick = 0; draw(); } else finish();
+  }
+  function finish() {
+    render = finish;
+    const best = store.get('bosai_best', null);
+    if (!best || score > best.score) store.set('bosai_best', { score, total: qs.length });
+    const r = score / qs.length;
+    const rank = r === 1 ? '🏆 防災マスター' : r >= .7 ? '🥇 防災リーダー' : r >= .4 ? '🥈 防災見習い' : '🌱 これから一緒に学ぼう';
+    if (r >= .7) confetti();
+    show(
+      h('section', { class: 'card tape center' },
+        h('h2', {}, 'けっか'),
+        h('p', { class: 'rank pop' }, rank),
+        h('p', {}, `${qs.length}問中 ${score}問 正解`),
+        h('div', { class: 'stack' },
+          h('button', { class: 'btn big primary', type: 'button', onclick: () => quiz() }, 'もう一度ちょうせん'),
+          h('a', { class: 'btn big', href: '../survey/?app=bosai' }, '📝 アンケートに答える'),
+          h('button', { class: 'btn', type: 'button', onclick: home }, 'メニューにもどる'))));
+  }
+  draw();
+}
+
+// ===== 身近な危険カード（エリアを選ぶ形。自由投稿の地図にはしない） =====
+function danger(area) {
+  render = () => danger(area);
+  const areas = ['すべて', ...new Set(DATA.danger.map(d => d['エリア']))];
+  const cur = area || 'すべて';
+  const seen = new Set(store.get('bosai_seen', []));
+  const list = DATA.danger.filter(d => cur === 'すべて' || d['エリア'] === cur);
+  show(
+    h('h1', {}, h('span', { class: 'mark' }, '身近な危険カード')),
+    h('p', {}, text('場所をえらんで、カードをめくろう。どうして危険《きけん》なのか、どう動けばいいのかがわかるよ。')),
+    h('div', { class: 'tabs', role: 'group', 'aria-label': 'エリア' }, areas.map(a =>
+      h('button', { class: 'btn small', type: 'button', 'aria-pressed': String(a === cur), onclick: () => danger(a) }, a))),
+    h('div', { class: 'stack' }, list.map((d, k) => {
+      const key = d['エリア'] + '/' + plain(d['危険']);
+      const detail = h('div', { class: 'detail', hidden: !seen.has(key) },
+        h('p', {}, h('strong', {}, '⚠ なぜ危ない？ '), text(d['なぜ危ない'])),
+        h('p', {}, h('strong', {}, '✅ どう動く？ '), text(d['正しい行動'])));
+      const btn = h('button', { class: 'btn small', type: 'button', 'aria-expanded': String(seen.has(key)), onclick: () => {
+        detail.hidden = !detail.hidden;
+        btn.setAttribute('aria-expanded', String(!detail.hidden));
+        if (!seen.has(key)) { seen.add(key); store.set('bosai_seen', [...seen]); }
+      } }, 'めくる');
+      return h('article', { class: 'card danger-card ' + (k % 2 ? 'tilt-r' : 'tilt-l') },
+        h('div', { class: 'top' }, h('span', { class: 'sticker', 'aria-hidden': 'true' }, d['絵文字'] || '⚠'),
+          h('div', { style: { flex: 1 } }, h('span', { class: 'chip' }, d['エリア']), h('h3', {}, text(d['危険']))), btn),
+        detail);
+    })),
+    h('p', { class: 'center' }, h('button', { class: 'btn', type: 'button', onclick: home }, 'メニューにもどる')));
+}
+
+// ===== ミニ講座（場面を選んで進むお話） =====
+function lessons() {
+  render = lessons;
+  const names = [...new Set(DATA.lesson.map(r => r['講座名']))];
+  show(
+    h('h1', {}, h('span', { class: 'mark' }, 'ミニ講座')),
+    h('p', {}, text('お話の場面で、どう動くかをえらぼう。')),
+    h('div', { class: 'menu' }, names.map(n =>
+      h('button', { class: 'btn big', type: 'button', onclick: () => lesson(n) }, h('span', { class: 'emo' }, '📖'), text(n)))),
+    h('p', { class: 'center', style: { marginTop: '18px' } }, h('button', { class: 'btn', type: 'button', onclick: home }, 'メニューにもどる')));
+}
+function lesson(name) {
+  const steps = DATA.lesson.filter(r => r['講座名'] === name).sort((a, b) => Number(a['順番']) - Number(b['順番']));
+  let i = 0, pick = 0;
+  render = draw;
+  function draw() {
+    const s = steps[i];
+    const correct = Number(s['正解']);
+    const choices = [1, 2, 3].map(n => s['選択肢' + n]).filter(Boolean);
+    show(
+      h('p', { class: 'q-head' }, h('span', {}, text(name)), h('span', {}, `${i + 1} / ${steps.length}`)),
+      h('p', { class: 'scene' }, text(s['場面'])),
+      h('p', { style: { fontWeight: 700 } }, 'あなたなら、どうする？'),
+      choices.map((c, k) => h('button', {
+        class: 'choice' + (pick ? (k + 1 === correct ? ' correct' : (k + 1 === pick ? ' wrong' : '')) : ''),
+        type: 'button', disabled: !!pick, onclick: () => { pick = k + 1; draw(); },
+      }, h('span', { class: 'num' }, k + 1), text(c))),
+      pick ? h('div', { class: 'result-box ' + (pick === correct ? 'ok' : 'ng') },
+        h('div', { class: 'head' }, pick === correct ? '⭕ いい判断！' : '🤔 ほかの動き方がよさそう'),
+        h('p', {}, text(s['解説']))) : null,
+      pick ? h('button', { class: 'btn big primary', type: 'button', onclick: () => {
+        if (i + 1 < steps.length) { i++; pick = 0; draw(); }
+        else { confetti(); toast('講座クリア！'); lessons(); }
+      } }, i + 1 < steps.length ? 'お話の続きへ' : '講座をおえる') : null);
+  }
+  draw();
+}
+
+// ===== 起動 =====
+KOBO.ready(async () => {
+  KOBO.bindFuriganaToggle($('#furigana'), () => render());
+  const big = $('#bigtext');
+  const syncBig = () => { const on = store.get('kobo_bigtext', false); document.body.classList.toggle('big-text', on); big.setAttribute('aria-pressed', String(on)); };
+  big.addEventListener('click', () => { store.set('kobo_bigtext', !store.get('kobo_bigtext', false)); syncBig(); });
+  syncBig();
+  try {
+    DATA = await KOBO.loadContent('bosai');
+    KOBO.track('bosai');
+    home();
+  } catch (e) {
+    show(h('p', { class: 'msg err' }, '読み込めませんでした：' + e.message));
+  }
+});
+</script>
+</body>
+</html>

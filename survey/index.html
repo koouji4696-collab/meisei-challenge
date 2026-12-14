@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>共通アンケート｜明星チャレンジ</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Yusei+Magic&display=swap">
+<link rel="stylesheet" href="../assets/kobo.css">
+<style>
+.q { margin-bottom: 22px; }
+.q legend { font-size: 1.05rem; }
+.faces label { flex-direction: column; min-width: 56px; justify-content: center; line-height: 1.2; }
+.faces label small { font-size: 11px; font-weight: 700; color: inherit; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<div class="topbar">
+  <a class="back" href="../">← ポータル</a>
+  <span class="title">共通アンケート</span>
+</div>
+<div class="wrap narrow">
+  <p id="demo" class="demo" hidden>お試しモード：回答はこの端末の中だけに保存されます。</p>
+  <main id="main">
+    <h1><span class="mark">アンケート</span></h1>
+    <p>3つのアプリ共通の質問です。1分で終わります。あなたの答えが、アプリをもっとよくします。</p>
+    <form id="form" class="card" novalidate>
+      <fieldset class="q">
+        <legend>どのアプリを体験しましたか？</legend>
+        <div class="seg" id="apps"></div>
+      </fieldset>
+      <fieldset class="q">
+        <legend>あなたは？</legend>
+        <div class="seg" id="who"></div>
+      </fieldset>
+      <div id="scales"></div>
+      <label>よかった点・改善してほしい点 <small>（なくてもOK。名前や連絡先は書かないでね）</small>
+        <textarea name="comment" maxlength="200" style="min-height: 5em;"></textarea>
+        <span class="count" data-count="comment">0 / 200</span>
+      </label>
+      <button class="btn big primary" type="submit">送る</button>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <footer class="site-foot">
+    <details>
+      <summary>このアンケートのルール</summary>
+      <ul>
+        <li>名前は聞きません。数字の結果は「みんなの評価ボード」に表示されます。</li>
+        <li>書いてくれたコメントは、先生が確認してからボードに表示されます。</li>
+        <li>困ったことがあったら、先生に直接伝えてください。</li>
+      </ul>
+    </details>
+    <p class="small muted" id="ver"></p>
+  </footer>
+</div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/sample-data.js"></script>
+<script src="../assets/kobo.js"></script>
+<script>
+const { h, $, $$, store, setMsg, confetti } = KOBO;
+const WHO = ['小学生', '中学生', '高校生', '先生', '大人・市民', 'その他'];
+const SCALES = [
+  ['fun', '楽しかった？'],
+  ['clear', 'わかりやすかった？'],
+  ['local', '府中や地域のことに興味がわいた？'],
+  ['again', 'また使いたい？'],
+];
+const FACES = [['1', '😢', 'ぜんぜん'], ['2', '😕', 'あまり'], ['3', '😐', 'ふつう'], ['4', '🙂', 'まあまあ'], ['5', '😆', 'とても']];
+
+function radios(name, items, picked) {
+  return items.map(([value, label, sub], i) => {
+    const id = `${name}-${i}`;
+    return [h('input', { type: 'radio', name, id, value, checked: value === picked, required: true }),
+      h('label', { for: id }, label, sub ? h('small', {}, sub) : null)];
+  });
+}
+
+KOBO.ready(() => {
+  const params = new URLSearchParams(location.search);
+  const pre = params.get('app');
+  $('#apps').replaceChildren(...radios('app', KOBO.APPS.map(a => [a.id, `${a.emoji} ${a.name}`]), pre).flat());
+  $('#who').replaceChildren(...radios('who', WHO.map(w => [w, w])).flat());
+  $('#scales').replaceChildren(...SCALES.map(([key, q]) =>
+    h('fieldset', { class: 'q' }, h('legend', {}, q), h('div', { class: 'seg faces' }, radios(key, FACES).flat()))));
+  KOBO.bindCounters($('#form'));
+
+  $('#form').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const form = ev.target;
+    const msg = $('.msg', form);
+    const data = Object.fromEntries(new FormData(form).entries());
+    const need = ['app', 'who', ...SCALES.map(s => s[0])];
+    const miss = need.find(k => !data[k]);
+    if (miss) { setMsg(msg, 'まだ答えていない質問があります', 'err'); return; }
+    const done = store.get('survey_done', []);
+    if (done.includes(data.app) && !confirm('このアプリには、この端末から一度答えています。もう一度送りますか？')) return;
+    const btn = $('button[type=submit]', form);
+    btn.disabled = true;
+    setMsg(msg, '送っています…');
+    try {
+      await KOBO.api('add', { table: 'survey', data });
+      store.set('survey_done', [...new Set([...done, data.app])]);
+      confetti();
+      const others = KOBO.APPS.filter(a => a.id !== data.app && !store.get('survey_done', []).includes(a.id));
+      $('#main').replaceChildren(h('section', { class: 'card tape center' },
+        h('h1', {}, h('span', { class: 'mark' }, 'ありがとう！')),
+        h('p', {}, 'あなたの答えは、アプリをよくするために使います。'),
+        h('div', { class: 'stack' },
+          others.map(a => h('a', { class: 'btn big', href: '../' + a.path }, `${a.emoji} ${a.name} も体験する`)),
+          h('a', { class: 'btn big primary', href: '../dashboard/' }, '🏆 みんなの評価ボードを見る'),
+          h('a', { class: 'btn', href: '../' }, 'ポータルにもどる'))));
+    } catch (e) {
+      setMsg(msg, e.message, 'err');
+      btn.disabled = false;
+    }
+  });
+});
+</script>
+</body>
+</html>
